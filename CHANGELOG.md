@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-30 – License: AGPL-3.0
+
+- **The configurator is now licensed under the GNU Affero General Public License v3.0** (was MIT). Free to use and change, also for building racks for your own company; whoever runs a modified version as a website must publish its source code. Services that only talk to the app through an interface (e.g. an order endpoint) are not covered.
+- Versions up to and including commit `e7540b8` stay available under the MIT License.
+- New file `NOTICE` (copyright, third-party licenses); footer links the license next to the source code and the exact commit.
+
 ## 2026-11-27 – Wiring: 3D view with routed cables (experimental)
 
 - **3D view** in step 3 next to front, side and rear view (three.js r149, local in `public/assets/vendor/`). Every rack item becomes a body: front plate with the front view as texture, housing up to the mounting depth with the rear view as texture on its back; shelves show their devices as separate bodies. The case is drawn semi-transparent and can be hidden.

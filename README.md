@@ -130,4 +130,9 @@ Code comments are partly still German; see [docs/TASKS.md](docs/TASKS.md).
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Fonts (OFL 1.1) and jsPDF (MIT) keep their own licenses. Brand and product names belong to their owners.
+GNU Affero General Public License v3.0 (AGPL-3.0), see [LICENSE](LICENSE) and [NOTICE](NOTICE). Copyright (C) 2026 Bachmann, Schmidt & Seerig GbR (TD Media).
+
+- Free to use, change and share – also for building racks for your own company.
+- Whoever runs a **modified** version as a website must offer its users the complete source code of that version (AGPL section 13). Services that only talk to the app through an interface (e.g. an order endpoint) are separate programs and not covered.
+- Versions up to and including commit `e7540b8` were released under the MIT License and remain available under it.
+- Fonts (OFL 1.1) and jsPDF (MIT) keep their own licenses. Product data comes from the Stagecraft Library under its own license. Brand and product names belong to their owners.

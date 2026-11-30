@@ -1,0 +1,25 @@
+Rack Manufaktur
+Copyright (C) 2026 Bachmann, Schmidt & Seerig GbR (TD Media)
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, version 3 (see LICENSE).
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+
+If you run a modified version of this program as a network service, you must
+offer its users the complete corresponding source code (AGPL-3.0, section 13).
+The official site links the source code and the exact commit in its footer.
+
+Versions published before the license change (up to and including commit
+e7540b8) were released under the MIT License and remain available under it.
+
+Third-party components keep their own licenses:
+- public/assets/fonts/*  – SIL Open Font License 1.1 (see public/assets/fonts/LICENSES.md)
+- public/assets/vendor/jspdf-2.5.1.umd.min.js – MIT, (c) James Hall, yWorks GmbH and contributors
+
+Product data (devices, views, connectors, parts) is not part of this repository;
+it is loaded at runtime from the Stagecraft Library and covered by its own license.
+Brand and product names belong to their owners.
