@@ -6,11 +6,12 @@ Web configurator for 19″ rack cases with connector panels, devices and rack pa
 
 Cases: **ProCase Pro rack modules** and **ProCase QSD racks** (procaseshop.de) and **Thon** racks from Thomann. Connector panels, blank/vent panels, rack shelves and drawers from Adam Hall, D-size inserts from Seetronic and Neutrik. All product data (devices, views, connectors, cases, rack parts, weights) comes from the [Stagecraft Library](https://library.stagecraft.solutions/) – this repository holds no product data.
 
-## Three steps
+## Four steps
 
 1. **Project & case:** project name, client, note. Choose a rack case from cards (filter ProCase / Thomann / with rear rail), height, depth, rear rail, lids.
 2. **Configurator:** live view with front, side and rear view. Add elements via a popup with the tabs **Modules**, **Devices** and **Custom elements**, or with the **+** that appears when hovering over a free spot. "In the rack" list, inspector on the right.
-3. **Order & build:** overview with front and rear view for printing, bill of materials with suppliers and total weight, order lists per supplier, build notes, label PDF, loose parts.
+3. **Wiring:** connect ports, choose cables, 3D view with routed cables.
+4. **Overview:** everything needed to build the rack yourself – finished front, rear and side view (no selection), **modules by panel** from top to bottom (view, parts, connectors with their rear connection: soldered, screwed, plugged …, DXF and drill template for custom panels), case, **devices by mounting location**, cables and small parts, sourcing per supplier with shop links, **build notes in chronological order** (order → build panels → prepare case → shelves and drawers → mount devices → wire → label → test, incl. testing by a qualified electrician for mains panels). Per panel: build yourself, request a kit or request it assembled; per device: procure yourself, request or owned. Requested items leave the sourcing list and appear under "Request" (price on request).
 
 ## Features
 
@@ -24,7 +25,7 @@ Cases: **ProCase Pro rack modules** and **ProCase QSD racks** (procaseshop.de) a
 - **Devices** from the Stagecraft Library (Blackmagic, Ubiquiti, Shure, Behringer, Midas, d&b, L-Acoustics, Powersoft, dBTechnologies, MA Lighting, Swisson, NovaStar, Eurolite, Netgear, APC, Stairville, GLP, Showtec, RF Venue, Botex, the t.amp). Devices with a scale view are drawn from dimensional drawings or photos; every connector has an English function label (tooltip, e.g. "SDI In 1", "Headphones"). Devices without a view appear as placeholders with name, height and depth.
 - **Label panel:** divisions, lines, pitch, offset, strip size; PDF export at actual size with cut marks.
 - **Bill of materials** with part numbers, suppliers, prices, sources and **weight**; prices, part numbers and suppliers can be overridden and are saved in the project file. Devices can be marked as "owned".
-- **Build notes:** drilling, mounting direction, rack shelf cutting (angle grinder), MA front panels, label strips.
+- **Build notes** in chronological phases: ordering, panels (drilling, mounting direction, connector rear connections), case, rack shelves (cutting with an angle grinder), devices, wiring, labels, testing (electrical test by a qualified electrician for mains panels, function and mechanics).
 - **Projects:** "Projects" window with all cases (new, open, duplicate, delete, search), stored in IndexedDB; optional **project folder** (File System Access API, Chrome/Edge), e.g. in Nextcloud, one `.json` file per project; back up all projects as one package.
 - **Review editor:** overlay a manufacturer photo or drawing (stays local), correct elements by dragging, approve front/rear/data; the result is applied in the Stagecraft Library.
 - **Export:** project PDF (views, BOM, orders, build notes), front/rear view as PNG, project file (.json). Exports follow the selected language.

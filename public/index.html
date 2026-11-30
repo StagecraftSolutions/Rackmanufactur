@@ -592,6 +592,42 @@ button.opt:hover, .opt .chip:hover { border-color: var(--accent); }
 @media (max-width: 1100px) { .s3 { grid-template-columns: minmax(0, 1fr); } }
 .views2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 700px) { .views2 { grid-template-columns: minmax(0, 1fr); } }
+/* Übersicht (Schritt 4) */
+.step[data-step="4"] { max-width: 1600px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.ovgrid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 1100px) { .ovgrid { grid-template-columns: minmax(0, 1fr); } }
+.ovhead .views2 { gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .8fr); align-items: start; }
+@media (max-width: 900px) { .ovhead .views2 { grid-template-columns: minmax(0, 1fr); } }
+.ovmore > summary { display: flex; align-items: baseline; gap: 12px; padding: 10px 14px; cursor: pointer; list-style: none; }
+.ovmore > summary::-webkit-details-marker { display: none; }
+.ovmore > summary::before { content: '▸'; color: var(--muted); }
+.ovmore[open] > summary::before { content: '▾'; }
+.ovmore > summary h2 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 17px; text-transform: uppercase; letter-spacing: .04em; }
+.ovmore[open] > summary { border-bottom: 1px solid var(--line); }
+.cardacts { display: flex; gap: 8px; justify-content: flex-end; padding: 10px 14px 0; }
+.ovmods { display: flex; flex-direction: column; gap: 12px; }
+.ovmod { border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.ovmod > header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.ovmod > header b { font-family: var(--f-display); font-weight: 600; font-size: 16px; letter-spacing: .02em; }
+.ovmod > header .pos { font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.ovmod > header .seg { margin-left: auto; }
+.ovmod .face { background: var(--stage); border-radius: 6px; padding: 6px; }
+.ovmod .face svg { display: block; width: 100%; height: auto; max-height: 150px; }
+.ovlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
+.ovlist li { display: grid; grid-template-columns: 2.6em minmax(0, 1fr) auto; gap: 8px; align-items: baseline; }
+.ovlist li .q { font-family: var(--f-mono); color: var(--muted); text-align: right; }
+.ovlist li small { display: block; color: var(--muted); font-size: 11.5px; }
+.ovlist li .p { font-family: var(--f-mono); font-size: 11.5px; white-space: nowrap; }
+.ovlist li a { font-size: 11.5px; }
+.ovsub { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 4px 0 0; }
+.ovacts { display: flex; flex-wrap: wrap; gap: 6px; }
+.ovgrp + .ovgrp { margin-top: 6px; }
+.phases { margin: 0; padding: 0; list-style: none; counter-reset: ph; display: flex; flex-direction: column; gap: 14px; }
+.phases > li { counter-increment: ph; }
+.phases > li > h3 { margin: 0 0 6px; font-family: var(--f-display); font-weight: 600; font-size: 16px; letter-spacing: .03em; text-transform: uppercase; }
+.phases > li > h3::before { content: counter(ph) '. '; color: var(--muted); }
+.phases > li.test > h3 { color: var(--danger); }
+@media print { .ovmod > header .seg, .ovacts { display: none; } .ovmore { display: block; } }
 .views2 figure { margin: 0; }
 .views2 figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
 .shopgrp { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
@@ -758,7 +794,7 @@ dialog.add.libdlg { width: min(640px, calc(100vw - 32px)); }
   <button type="button" data-step="1"><span class="num">1</span><span class="lbl"><b>Projekt &amp; Case</b><small>Name, Rackcase wählen</small></span></button>
   <button type="button" data-step="2"><span class="num">2</span><span class="lbl"><b>Konfigurator</b><small>Module, Zubehör, Geräte platzieren</small></span></button>
   <button type="button" data-step="3"><span class="num">3</span><span class="lbl"><b>Verkabelung</b><small>Anschlüsse verbinden, Kabel wählen</small></span></button>
-  <button type="button" data-step="4"><span class="num">4</span><span class="lbl"><b>Bestellen &amp; Fertigen</b><small>Stückliste, Lieferanten, Arbeitsschritte</small></span></button>
+  <button type="button" data-step="4"><span class="num">4</span><span class="lbl"><b>Übersicht</b><small>Ansichten, Module, Fertigung, Bezug</small></span></button>
 </nav>
 
 <!-- Stufe 1: Projekt & Case -->
@@ -873,47 +909,75 @@ dialog.add.libdlg { width: min(640px, calc(100vw - 32px)); }
 <!-- Stufe 3: Verkabelung -->
 <div class="step" data-step="3">
   <div class="s3w" id="wiring"></div>
-  <div class="stepnav"><button type="button" class="btn lg" data-goto="2">← Konfigurator</button><button type="button" class="btn primary lg" data-goto="4">Weiter: Bestellen &amp; Fertigen →</button></div>
+  <div class="stepnav"><button type="button" class="btn lg" data-goto="2">← Konfigurator</button><button type="button" class="btn primary lg" data-goto="4">Weiter: Übersicht →</button></div>
 </div>
 
-<!-- Stufe 4: Bestellen & Fertigen -->
+<!-- Stufe 4: Übersicht – alles zum Nachbauen: Ansichten, Module nach Blenden, Case, Geräte, Kabel, Bezug, Fertigung -->
 <div class="step" data-step="4">
-  <div class="s3">
+  <section class="card ovhead">
+    <header><h2>Übersicht</h2><div class="actions"><button type="button" class="btn sm primary" id="btnPdf">Projekt als PDF</button><button type="button" class="btn sm" data-png="front">PNG vorn</button><button type="button" class="btn sm" data-png="rear">PNG hinten</button><button type="button" class="btn sm" id="jsonSave3">Projektdatei speichern</button></div></header>
+    <div class="body" id="overview"></div>
+  </section>
+  <div class="ovgrid">
     <div class="col">
       <section class="card">
-        <header><h2>Übersicht</h2><div class="actions"><button type="button" class="btn sm primary" id="btnPdf">Projekt als PDF</button><button type="button" class="btn sm" data-png="front">PNG vorn</button><button type="button" class="btn sm" data-png="rear">PNG hinten</button><button type="button" class="btn sm" id="jsonSave3">Projektdatei speichern</button></div></header>
-        <div class="body" id="overview"></div>
-      </section>
-      <section class="card">
-        <header><h2>Stückliste</h2><button type="button" class="btn sm" id="copyBom">Als Tabelle kopieren</button></header>
-        <div class="tablewrap"><table id="bom"></table></div>
-        <div class="body"><p class="hint">„Warenkorb“ = Preis aus deiner Liste. „Webpreis 11/2026“ = Händlerpreis aus der Recherche; vor der Bestellung prüfen. Art.-Nr., Lieferant und leere Preise kannst du direkt eintragen, sie bleiben in diesem Browser gespeichert.</p></div>
+        <header><h2>Module</h2><span class="eyebrow">nach Blenden, von oben nach unten</span></header>
+        <div class="body" id="ovModules"></div>
       </section>
     </div>
     <div class="col">
       <section class="card">
-        <header><h2>Geräte &amp; Anschlüsse</h2><span class="eyebrow">Ein- und Ausgänge, Links</span></header>
-        <div class="body devwrap" id="devlist"></div>
+        <header><h2>Case</h2></header>
+        <div class="body" id="ovCase"></div>
       </section>
       <section class="card">
-        <header><h2>Bestellen</h2><span class="eyebrow">nach Lieferant</span></header>
+        <header><h2>Geräte</h2><span class="eyebrow">nach Einbauort</span></header>
+        <div class="body" id="ovDevices"></div>
+      </section>
+      <section class="card">
+        <header><h2>Kabel &amp; Kleinmaterial</h2></header>
+        <div class="body" id="ovSmall"></div>
+      </section>
+      <section class="card">
+        <header><h2>Anfrage</h2><span class="eyebrow">Bausatz, montiert, Geräte · Preis auf Anfrage</span></header>
+        <div class="body" id="ovRequest"></div>
+      </section>
+    </div>
+  </div>
+  <section class="card">
+    <header><h2>Fertigungshinweise</h2><div class="actions"><button type="button" class="btn sm" id="labelPdfAll">Beschriftungen als PDF</button><button type="button" class="btn sm" id="copyNotes">Kopieren</button></div></header>
+    <div class="body"><ol class="phases" id="notes"></ol></div>
+  </section>
+  <div class="ovgrid">
+    <div class="col">
+      <section class="card">
+        <header><h2>Bezugsquellen</h2><span class="eyebrow">Kaufteile nach Lieferant</span></header>
         <div class="body" id="orders"></div>
       </section>
-      <section class="card">
-        <header><h2>Fertigung</h2><div class="actions"><button type="button" class="btn sm" id="labelPdfAll">Beschriftungen als PDF</button><button type="button" class="btn sm" id="copyNotes">Kopieren</button></div></header>
-        <div class="body"><ul class="notes" id="notes"></ul></div>
-      </section>
-      <section class="card" id="cableCard">
-        <header><h2>Kabelliste</h2><div class="actions"><button type="button" class="btn sm" id="copyCables">Als Tabelle kopieren</button><button type="button" class="btn sm" id="csvCables">CSV</button></div></header>
-        <div class="tablewrap"><table class="wtab" id="cables"></table></div>
-        <div class="body"><p class="hint" id="cablesHint"></p></div>
-      </section>
+    </div>
+    <div class="col">
       <section class="card no-print">
         <header><h2>Lose Teile</h2><span class="eyebrow">Schrauben, Zubehör</span></header>
         <div class="body" data-accbox></div>
       </section>
     </div>
   </div>
+  <details class="card ovmore">
+    <summary><h2>Stückliste komplett</h2><span class="eyebrow">Art.-Nr., Lieferant und Preise bearbeiten</span></summary>
+    <div class="cardacts"><button type="button" class="btn sm" id="copyBom">Als Tabelle kopieren</button></div>
+    <div class="tablewrap"><table id="bom"></table></div>
+    <div class="body"><p class="hint">„Warenkorb“ = Preis aus deiner Liste. „Webpreis 11/2026“ = Händlerpreis aus der Recherche; vor der Bestellung prüfen. Art.-Nr., Lieferant und leere Preise kannst du direkt eintragen, sie bleiben in diesem Browser gespeichert.</p></div>
+  </details>
+  <details class="card ovmore" id="cableCard">
+    <summary><h2>Kabelliste</h2><span class="eyebrow">alle Verbindungen aus Schritt 3</span></summary>
+    <div class="cardacts"><button type="button" class="btn sm" id="copyCables">Als Tabelle kopieren</button><button type="button" class="btn sm" id="csvCables">CSV</button></div>
+    <div class="tablewrap"><table class="wtab" id="cables"></table></div>
+    <div class="body"><p class="hint" id="cablesHint"></p></div>
+  </details>
+  <details class="card ovmore">
+    <summary><h2>Geräte &amp; Anschlüsse</h2><span class="eyebrow">Ein- und Ausgänge, Links</span></summary>
+    <div class="body devwrap" id="devlist"></div>
+  </details>
   <div class="stepnav"><button type="button" class="btn lg" data-goto="3">← Verkabelung</button><span></span></div>
 </div>
 
@@ -1039,6 +1103,7 @@ document.documentElement.lang = LANG;
   "{0} HE frei": "{0} U free",
   "{0} hinten, {1} vorn": "{0} rear, {1} front",
   "{0} ist {1} mm hoch und ragt aus der Wanne ({2}).": "{0} is {1} mm high and sticks out of the shelf ({2}).",
+  "{0} Kabel aus der Verkabelung (Kabelliste unten).": "{0} cables from the wiring (cable list below).",
   "{0} Kabel ohne kollisionsfreien Weg (rot gestrichelt) – Anschluss eingebaut (Kollision?) oder kein Durchgang: Bürstenblende oder freie HE vorsehen": "{0} cables without a collision-free route (dashed red) – port enclosed (collision?) or no passage: provide a brush panel or a free U",
   "{0} liegt unter dem Flansch von {1}.": "{0} lies under the flange of {1}.",
   "{0} m für {1} Kabel, auf volle Meter aufgerundet": "{0} m for {1} cables, rounded up to full metres",
@@ -1049,6 +1114,7 @@ document.documentElement.lang = LANG;
   "{0} Stk. für die Frontbleche": "{0} pcs for the front plates",
   "{0} Teilungen à {1} mm, {2} Zeile{3}. Streifen {4} × {5} mm als PDF drucken (100 %), schneiden, einschieben.": "{0} divisions of {1} mm, {2} line(s). Print strip {4} × {5} mm as PDF (100 %), cut, slide in.",
   "{0} und {1} überlappen.": "{0} and {1} overlap.",
+  "{0} Verbindung{1} – Details in der Kabelliste unten.": "{0} connection(s) – details in the cable list below.",
   "{0} von {1} mm": "{0} of {1} mm",
   "{0} von {1} Projekten übernommen": "{0} of {1} projects imported",
   "{0}: {1}. Freie Felder mit den Blindplatten (1/3, 1/6) schließen.": "{0}: {1}. Close free cells with the blank plates (1/3, 1/6).",
@@ -1105,6 +1171,8 @@ document.documentElement.lang = LANG;
   "Alle Geräte zeigen": "Show all devices",
   "Alle Projekte": "All projects",
   "Alle Projekte sichern": "Back up all projects",
+  "Alle Rack- und Geräteschrauben nachziehen. Signalverbindungen laut Kabelliste mit einem Kabeltester auf Durchgang und Belegung prüfen. Kabel zugentlastet, nicht gequetscht; Deckel lassen sich schließen. Gewicht und Tragegriffe prüfen.": "Retighten all rack and device screws. Check signal connections against the cable list with a cable tester for continuity and pinout. Cables strain-relieved and not pinched; lids close. Check weight and handles.",
+  "alle Verbindungen aus Schritt 3": "all connections from step 3",
   "alle von hinten": "all from the rear",
   "Alle von hinten": "All from the rear",
   "alle von vorn": "all from the front",
@@ -1117,6 +1185,7 @@ document.documentElement.lang = LANG;
   "Anderen Ordner wählen …": "Choose another folder …",
   "anderes Ende in der anderen Ansicht": "other end in the other view",
   "ändern": "change",
+  "Anfrage": "Request",
   "Anschluss fehlt": "Port missing",
   "Anschluss ist schon verbunden": "Port is already connected",
   "Anschluss ist schon verbunden – Verbindung in der Liste rechts löschen, um ihn neu zu verbinden": "Port is already connected – delete its connection in the list to connect it again",
@@ -1133,6 +1202,7 @@ document.documentElement.lang = LANG;
   "Ansicht prüfen / bearbeiten": "Review / edit view",
   "Ansichten konnten nicht gerendert werden": "Views could not be rendered",
   "Ansichten werden als Texturen gerendert …": "Rendering the views as textures …",
+  "Ansichten, Module, Fertigung, Bezug": "Views, modules, build, sourcing",
   "Antennen nach vorn (BNC an den Seitenteilen)": "Antennas to the front (BNC on the side brackets)",
   "Antennen nach vorn: BNC-Kabel zu den Seitenteilen führen.": "Antennas to the front: route BNC cables to the side brackets.",
   "Arbeitsschritte": "Work steps",
@@ -1141,7 +1211,9 @@ document.documentElement.lang = LANG;
   "Art.-Nr. je Gerätefamilie prüfen": "Check part no. per device family",
   "Art.-Nr. nach Muster 135502D abgeleitet": "Part no. derived from pattern 135502D",
   "Art.-Nr. nach Muster 135502DH abgeleitet": "Part no. derived from pattern 135502DH",
+  "Art.-Nr., Lieferant und Preise bearbeiten": "Edit part numbers, suppliers and prices",
   "Artikel": "Item",
+  "auf Anfrage": "on request",
   "Aus „Meine Elemente“ entfernt": "Removed from “My elements”",
   "Ausschnitt leer lassen (Stecker separat)": "Leave the cutout empty (connector separate)",
   "Ausschnitte mit „Maße prüfen“ vor dem Bohren mit dem Maßblatt des Herstellers abgleichen.": "Compare cutouts marked \"check dimensions\" with the manufacturer drawing before drilling.",
@@ -1149,9 +1221,11 @@ document.documentElement.lang = LANG;
   "Außenmaß ca. {0} (B × H × T).": "Outer size approx. {0} (W × H × D).",
   "Auswahl": "Selection",
   "Basis: {0} · {1} Stecker · Bohrplan in der Fertigung, Bohrschablone (PDF 1:1) im Editor. Doppelklick auf das Steckerfeld öffnet den Editor.": "Base: {0} · {1} connectors · drill plan in the build notes, drill template (PDF 1:1) in the editor. Double-click the panel to open the editor.",
+  "Bausatz, montiert, Geräte · Preis auf Anfrage": "Kit, assembled, devices · price on request",
   "Bearbeitungsmodus:": "Edit mode:",
   "Bedarf {0} Stk.{1} → {2} Pack": "Need {0} pcs{1} → {2} pack",
   "bei {0} mm hinter der Frontschiene": "at {0} mm behind the front rail",
+  "bei {0} suchen": "search at {0}",
   "Beim Ziehen an Kanten, Mitten, Blendenmitte, spiegelbildlich und auf gleiche Abstände ausrichten": "While dragging, align to edges, centres, the panel centre, mirrored positions and equal spacing",
   "Beispiel": "Example",
   "Beispiel · Anschlussrack": "Example · connector rack",
@@ -1162,14 +1236,14 @@ document.documentElement.lang = LANG;
   "Belegung": "Layout",
   "Beschriftung ({0} {1}) gravieren oder lasern – DXF-Datei „Gravur“ aus dem Steckerfeld-Editor.": "Engrave or laser the lettering ({0} {1}) – “engraving” DXF file from the connector panel editor.",
   "Beschriftung {0}: {1} × {2} mm = {3} mm ist breiter als der Streifen ({4} mm).": "Label {0}: {1} × {2} mm = {3} mm is wider than the strip ({4} mm).",
+  "Beschriftung als PDF": "Label as PDF",
   "Beschriftungen als PDF": "Labels as PDF",
   "Beschriftungsblende": "Label panel",
-  "Bestellen": "Order",
-  "Bestellen & Fertigen": "Order & build",
   "Bestellung {0}{1}n": "Order {0}{1}n",
   "Bestellung nach Lieferant": "Order by supplier",
   "Bezeichnung": "Name",
   "Bezugsmaß {0} × {1} mm": "Reference size {0} × {1} mm",
+  "Bezugsquellen": "Sourcing",
   "Bild verschieben": "Move image",
   "Bild x": "Image x",
   "Bitte markierten Text manuell kopieren": "Please copy the selected text manually",
@@ -1181,6 +1255,7 @@ document.documentElement.lang = LANG;
   "Blendenkontur, Ausschnitte und Texte auf getrennten Ebenen (PANEL, CUT, ENGRAVE)": "Panel outline, cutouts and texts on separate layers (PANEL, CUT, ENGRAVE)",
   "Bohrschablone 1:1 · {0} · Vorderseite · Maße in mm ab linker Blendenkante und Oberkante · drucken mit „Tatsächliche Größe“ (100 %) und am Kontrollmaß prüfen": "Drill template 1:1 · {0} · front · dimensions in mm from the left panel edge and the top edge · print at \"Actual size\" (100 %) and check the control dimension",
   "Bohrschablone PDF (1:1)": "Drill template PDF (1:1)",
+  "Bohrschablone PDF 1:1": "Drill template PDF 1:1",
   "Box bearbeiten (Ziehen in der Box)": "Edit box (drag inside the box)",
   "Breite (mm)": "Width (mm)",
   "Bürstenblende": "Brush panel",
@@ -1197,6 +1272,7 @@ document.documentElement.lang = LANG;
   "Deckel vorne": "Front lid",
   "Deckel vorne für Rackmodul {0} HE": "Front lid for rack module {0} U",
   "Deckkraft": "Opacity",
+  "Die 3D-Ansicht mit verlegten Kabeln steht in Schritt 3 (Verkabelung).": "The 3D view with routed cables is in step 3 (wiring).",
   "Die Belegung reicht bis {0}, das Case hat {1}. Case vergrößern oder Module verschieben.": "The layout reaches {0}, the case has {1}. Enlarge the case or move modules.",
   "Die geladene Stagecraft Library enthält noch keine Verkabelungsdaten (wiring.json). Library im Fenster „Library“ aktualisieren.": "The loaded Stagecraft Library has no wiring data yet (wiring.json). Update the library in the \"Library\" window.",
   "Die hintere Rackschiene ({0} mm) liegt hinter der Rückwand ({1} mm).": "The rear rack rail ({0} mm) is behind the rear wall ({1} mm).",
@@ -1232,6 +1308,7 @@ document.documentElement.lang = LANG;
   "Einsetzen ·": "Insert ·",
   "Einspielen": "Restore",
   "Einzel €": "Unit €",
+  "Elektrische Prüfung durch eine Elektrofachkraft": "Electrical test by a qualified electrician",
   "Element": "Element",
   "Element anklicken zum Bearbeiten, ziehen zum Verschieben (mit Umschalt: 0,5-mm-Raster). Pfeiltasten verschieben das gewählte Element um 0,1 mm, mit Umschalt um 1 mm; Entf löscht.": "Click an element to edit, drag to move (with Shift: 0.5 mm grid). Arrow keys move the selected element by 0.1 mm, with Shift by 1 mm; Del deletes.",
   "Element oder Stecker wurde entfernt/geändert": "Element or connector was removed/changed",
@@ -1242,7 +1319,7 @@ document.documentElement.lang = LANG;
   "Ergebnis": "Result",
   "Ersten Anschluss antippen, dann den zweiten – daraus wird eine Verbindung. Blendenstecker zeigen ihre Rückseite (Löt-/Schraubanschluss oder Durchführung).": "Tap the first port, then the second – that makes a connection. Panel connectors show their rear side (solder/screw terminal or feed-through).",
   "Export": "Export",
-  "Fertigung": "Build notes",
+  "Fertigungshinweise": "Build notes",
   "Fett": "Bold",
   "Filter": "Filter",
   "frei": "free",
@@ -1255,12 +1332,15 @@ document.documentElement.lang = LANG;
   "Frontblech in Reihe {12} einsetzen · {13} BE frei": "Insert front plate in row {12} · {13} WU free",
   "Frontblende mit XLR/etherCON: Node-Anschlüsse mit dem Adapterkabelsatz nach vorn führen.": "Front panel with XLR/etherCON: route the node connectors to the front with the adapter cable set.",
   "füllt freie BE automatisch": "fills free WU automatically",
+  "Funktion und Mechanik prüfen": "Check function and mechanics",
+  "Gehäuse-Bausatz nach Sommer-Anleitung montieren: Profile, Seitenteile mit Rackohr, Gewindestreifen und Erdungssatz; bei mehreren Reihen Verbindungsprofile dazwischen. Frontbleche wie in der Ansicht von links einsetzen und mit M2,5-Senkschrauben befestigen, Einbaustecker und D-Einsätze vorher einbauen.": "Assemble the housing kit per the Sommer instructions: profiles, side parts with rack ears, thread strips and earthing set; connecting profiles between rows. Insert the front plates from the left as in the view and fix them with M2.5 countersunk screws; fit panel connectors and D inserts beforehand.",
   "Gehäusebreite hw {0} mm": "Housing width hw {0} mm",
   "geöffnet": "open",
   "Gerät": "Device",
   "Gerät (vorhanden):": "Device (owned):",
   "Gerät {0} einsetzen": "Insert device {0}",
   "Gerät ab {0}/6 einsetzen": "Insert device from {0}/6",
+  "Gerät anfragen": "Request device",
   "Gerät einsetzen · {0} mm frei": "Insert device · {0} mm free",
   "Gerät hinzufügen": "Add device",
   "Gerät suchen": "Search device",
@@ -1268,7 +1348,9 @@ document.documentElement.lang = LANG;
   "Geräte": "Devices",
   "Geräte & Anschlüsse": "Devices & connectors",
   "Geräte bündig zur Vorderkante ausrichten und mit Kabelbinder oder Schrauben sichern: {0}.": "Align devices flush with the front edge and secure with cable ties or screws: {0}.",
+  "Geräte einbauen": "Mount devices",
   "Geräte kommen mit Herstellerpreis in die Bestellung; im Inspektor als „vorhanden“ markieren, wenn sie nicht gekauft werden. Ihre Tiefe zählt für die Kollisionsprüfung. Platzhalter und eigene Geräte: Reiter „Eigene Elemente“. Ist eine Rackwanne ausgewählt und passt das Gerät hinein, landet es dort; sonst wird eine passende Wanne bzw. ein Shure-Rackkit angelegt.": "Devices go into the order at the manufacturer price; mark them as “owned” in the inspector if they are not bought. Their depth counts for the collision check. Placeholders and custom devices: “Custom elements” tab. If a rack shelf is selected and the device fits, it goes there; otherwise a matching shelf or Shure rack kit is created.",
+  "Geräte montieren": "Mount devices",
   "Geräteansichten prüfen": "Review device views",
   "Gerätedaten geprüft (HE, Tiefe, Gewicht, Anschlüsse)": "Device data checked (U, depth, weight, connectors)",
   "geschätzt {9} m": "estimated {9} m",
@@ -1291,7 +1373,10 @@ document.documentElement.lang = LANG;
   "Hinten": "Rear",
   "hinten ·": "rear ·",
   "Hinten an der Rückschiene ({0} mm) montiert, Front zeigt nach hinten. Die Tiefe zählt von der Rückschiene nach vorn.": "Mounted on the rear rail ({0} mm), front facing backwards. Depth counts from the rear rail forward.",
+  "hinten verschraubt": "screwed at the rear",
   "Hinter {0} {1} verschrauben, Tiefe {2} mm, bündig zur Unterkante.": "Fix behind {0} {1}, depth {2} mm, flush with the bottom edge.",
+  "Hintere Rackschiene auf {0} mm ab Frontschiene prüfen bzw. einstellen.": "Check or set the rear rack rail to {0} mm from the front rail.",
+  "Hintere Rackschiene einbauen und auf {0} mm ab Frontschiene einstellen.": "Fit the rear rack rail and set it to {0} mm from the front rail.",
   "Hinweis: beide Anschlüsse am selben Gerät": "Note: both ports are on the same device",
   "Hinzufügen": "Add",
   "Höhe": "Height",
@@ -1307,7 +1392,9 @@ document.documentElement.lang = LANG;
   "In die Zwischenablage kopiert": "Copied to clipboard",
   "In diesem Browser nicht möglich (nur Chrome und Edge). Die Projekte liegen im Browser; sichern mit „Alle Projekte sichern“.": "Not possible in this browser (Chrome and Edge only). Projects are stored in the browser; back up with “Back up all projects”.",
   "in gebohrter Blindplatte im D-Loch": "in a drilled blank plate in the D hole",
+  "In Rackwanne oder Rackkit": "In rack shelf or rack kit",
   "In Reihe {0} ist nicht genug Platz ({1} BE frei)": "Not enough space in row {0} ({1} WU free)",
+  "Inhalt": "Contents",
   "ist verbunden. Änderungen werden automatisch dort gespeichert; neuere Dateien aus dem Ordner (z. B. von einem anderen Rechner) werden beim Öffnen dieses Fensters übernommen.": "is connected. Changes are saved there automatically; newer files from the folder (e.g. from another computer) are imported when this window opens.",
   "je Verbindungsprofil 2 Gewindestreifen": "2 thread strips per connecting profile",
   "Jetzt abgleichen": "Sync now",
@@ -1317,13 +1404,18 @@ document.documentElement.lang = LANG;
   "jsPDF fehlt": "jsPDF missing",
   "jsPDF konnte nicht geladen werden": "jsPDF could not be loaded",
   "Kabel · Länge": "Cable · length",
+  "Kabel & Kleinmaterial": "Cables & small parts",
   "Kabel an der Zugentlastung hinten mit Kabelbindern fixieren.": "Fix cables to the strain relief at the rear with cable ties.",
   "Kabel an die Rückseiten der Stecker anschließen ({0}), Gegenseite konfektionieren. {1}Belegung vor dem Löten mit den Geräten abgleichen.": "Connect the cables to the rear of the connectors ({0}), make up the other end. {1}Check the pinout against the devices before soldering.",
   "Kabel für selbst konfektionierte Verbindungen (Typ offen)": "Cable for self-made connections (type open)",
+  "Kabel ohne Stücklistenposition.": "Cables without a parts list item.",
   "Kabel stecken und beschriften · {0} Verbindungen": "Plug in and label cables · {0} connections",
+  "Kabel und Kabelstecker": "Cables and cable connectors",
   "Kabelliste": "Cable list",
   "Kabelwege werden berechnet …": "Calculating cable routes …",
+  "Käfigmuttern an den Positionen der Module setzen.": "Fit cage nuts at the module positions.",
   "Kann über eine Rackwanne gelegt werden (gleiche HE) – die Wanne mit Geräten liegt dann dahinter.": "Can be placed over a rack shelf (same U) – the shelf with devices then sits behind it.",
+  "Kaufteile nach Lieferant": "Purchased parts by supplier",
   "kein IndexedDB": "no IndexedDB",
   "kein kollisionsfreier Weg": "no collision-free route",
   "Kein Modul ausgewählt. Klicke ein Modul in der Ansicht an oder füge eines hinzu.": "No module selected. Click a module in the view or add one.",
@@ -1334,11 +1426,12 @@ document.documentElement.lang = LANG;
   "Kein Projektordner": "No project folder",
   "Kein Steckerfeld auf dieser Seite gefunden": "No connector panel found on this side",
   "Keine Anschlüsse für diesen Filter.": "No ports for this filter.",
-  "Keine Arbeitsschritte. Steckerfelder, Rackwannen und Beschriftungen erscheinen hier.": "No work steps. Connector panels, rack shelves and labels appear here.",
   "Keine Beschriftungsblende im Rack": "No label panel in the rack",
   "Keine Cases für diesen Filter.": "No cases for this filter.",
+  "Keine Geräte im Rack.": "No devices in the rack.",
   "keine Schiene": "no rail",
   "Keine Texte auf der Blende": "No texts on the panel",
+  "Kleinmaterial": "Small parts",
   "Klick auf ein Modul oder Loch wählt es aus.": "Click a module or hole to select it.",
   "klicken. Module per Ziehen verschieben.": ". Drag modules to move them.",
   "Klinke: Spitze heiß (+), Ring kalt (-), Hülse Schirm": "Jack: tip hot (+), ring cold (-), sleeve shield",
@@ -1391,14 +1484,17 @@ document.documentElement.lang = LANG;
   "Module, Zubehör, Geräte platzieren": "Place modules, accessories, devices",
   "Montageseite": "Mounting side",
   "Nach": "To",
+  "nach Blenden, von oben nach unten": "by panel, top to bottom",
   "Nach dem Neuladen einmal den Zugriff bestätigen": "Confirm access once after reloading",
-  "nach Lieferant": "by supplier",
+  "nach Einbauort": "by mounting location",
+  "Nach Lieferant gruppiert, siehe Bezugsquellen. Preise und Verfügbarkeit vor der Bestellung prüfen; „Offen“ = Lieferant noch frei wählbar.": "Grouped by supplier, see sourcing. Check prices and availability before ordering; “Open” = supplier not chosen yet.",
   "nach rechts →": "move right →",
   "nächsten freien Ausschnitt": "next free cutout",
   "nächstes freie Loch": "next free hole",
   "Name / Bemerkung": "Name / note",
   "Name, Rackcase wählen": "Name, choose rack case",
   "Netz: L braun, N blau, PE grün-gelb": "Mains: L brown, N blue, PE green-yellow",
+  "Netzführende Blenden vor der ersten Inbetriebnahme von einer Elektrofachkraft prüfen lassen: Sichtprüfung, Schutzleiterwiderstand, Isolationswiderstand, Polarität bzw. Drehfeld, Zugentlastung. Prüfung nach DIN VDE 0701-0702 bzw. DGUV Vorschrift 3 im Prüfprotokoll dokumentieren, Prüfplakette anbringen.": "Have mains panels tested by a qualified electrician before first use: visual inspection, protective conductor resistance, insulation resistance, polarity or phase rotation, strain relief. Document the test per DIN VDE 0701-0702 or DGUV regulation 3 in a test report and attach a test label.",
   "Neue Tiefe (mm)": "New depth (mm)",
   "Neuere Fassung dieses Projekts aus dem Projektordner geladen": "Newer version of this project loaded from the project folder",
   "Neues eigenes Element · kommt mit Art.-Nr. und Preis in die Stückliste": "New custom element · goes into the bill of materials with part no. and price",
@@ -1410,12 +1506,15 @@ document.documentElement.lang = LANG;
   "nicht bestellen": "do not order",
   "Nicht rackfähig · nur zur Info": "Not rack-mountable · for information only",
   "nicht verbunden. Wähle einen Ordner, z. B. in Nextcloud – jedes Projekt wird dort als eigene .json-Datei gespeichert und über die Synchronisation auf anderen Rechnern sichtbar.": "not connected. Choose a folder, e.g. in Nextcloud – each project is saved there as its own .json file and becomes visible on other computers through syncing.",
+  "Nichts angefragt. Bei einer Blende „Bausatz anfragen“ oder „Montiert anfragen“ wählen, bei einem Gerät „Anfragen“.": "Nothing requested. Choose “Request kit” or “Request assembled” on a panel, or “Request” on a device.",
   "Noch keine eigenen Elemente gespeichert.": "No custom elements saved yet.",
   "Noch keine Geräte aus der Gerätedatenbank im Rack (Popup → Geräte).": "No devices from the device database in the rack yet (popup → Devices).",
   "Noch keine Geräte oder Steckerfelder im Rack.": "No devices or connector panels in the rack yet.",
+  "Noch keine Module im Rack.": "No modules in the rack yet.",
   "Noch keine Projekte gespeichert.": "No projects saved yet.",
   "Noch keine Stecker – im Editor hinzufügen und frei platzieren.": "No connectors yet – add them in the editor and place them freely.",
   "Noch keine Stecker platziert.": "No connectors placed yet.",
+  "Noch keine Verbindungen – in Schritt 3 verkabeln.": "No connections yet – wire them in step 3.",
   "Noch keine Verbindungen.": "No connections yet.",
   "Noch leer – unten ein Frontblech wählen oder in der Ansicht auf + klicken.": "Still empty – choose a front plate below or click + in the view.",
   "Noch leer.": "Empty so far.",
@@ -1458,6 +1557,9 @@ document.documentElement.lang = LANG;
   "powerCON TRUE1 / Rackwanne": "powerCON TRUE1 / rack shelf",
   "Preis": "Price",
   "Preis €": "Price €",
+  "Preis auf Anfrage": "Price on request",
+  "Preis auf Anfrage. Angefragte Blenden kommen als Bausatz bzw. montiert; ihre Teile stehen nicht in den Bezugsquellen.": "Price on request. Requested panels come as a kit or assembled; their parts are not listed under sourcing.",
+  "Preis auf Anfrage. Das Senden der Anfrage direkt aus dem Konfigurator folgt; bis dahin die Projektdatei speichern.": "Price on request. Sending the request directly from the configurator is coming; until then, save the project file.",
   "Preis eintragen": "Enter price",
   "Preis mit Händler-Login": "Price with dealer login",
   "Preis offen": "Price open",
@@ -1488,6 +1590,7 @@ document.documentElement.lang = LANG;
   "Projektordner:": "Project folder:",
   "Projektverwaltung": "Project management",
   "prüfen": "check",
+  "Prüfen": "Test",
   "Prüfung": "Check",
   "Punkte antippen zum Verbinden": "tap points to connect",
   "Quellcode (GitHub)": "Source code (GitHub)",
@@ -1509,6 +1612,7 @@ document.documentElement.lang = LANG;
   "Rackwanne Adam Hall": "Rack shelf Adam Hall",
   "Rackwanne von {0} mm auf {1} mm Tiefe kürzen: Schnittlinie anreißen, mit Winkelschleifer (Flex, Trennscheibe) trennen, Kante entgraten und mit Lack/Zinkspray schützen.": "Shorten rack shelf from {0} mm to {1} mm depth: mark the cut line, cut with an angle grinder (cutting disc), deburr the edge and protect with paint/zinc spray.",
   "Rackwannen · Geräte lassen sich in jede Wanne setzen": "Rack shelves · devices fit into any shelf",
+  "Rackwannen und Schubladen": "Rack shelves and drawers",
   "Raster": "Grid",
   "Raster + Texte vom Steckerfeld": "Grid + labels from connector panel",
   "Raster 10 mm": "Grid 10 mm",
@@ -1529,6 +1633,7 @@ document.documentElement.lang = LANG;
   "Rückseite (von hinten gesehen)": "Rear (seen from behind)",
   "Rückseite geprüft": "Rear checked",
   "Rückseite:": "Rear:",
+  "Rückseiten der Einbaustecker vorbereiten: löten, schrauben oder klemmen nach Anschlussart; gesteckte Stecker brauchen nur das Kabel aus der Verkabelung. Belegung vor dem Löten mit den Geräten abgleichen, Schrumpfschlauch über die Lötstellen.": "Prepare the rear of the panel connectors: solder, screw or clamp by connection type; plugged connectors only need the cable from the wiring. Check the pinout against the devices before soldering, heat-shrink over solder joints.",
   "RÜCKWAND": "REAR WALL",
   "Schaumstoffeinlage dazu": "Add foam insert",
   "Schiene bei {0} mm": "Rail at {0} mm",
@@ -1546,6 +1651,7 @@ document.documentElement.lang = LANG;
   "schwarz": "black",
   "Seite": "Side",
   "Seitenansicht": "Side view",
+  "Seitenansicht mit Einbautiefen": "Side view with mounting depths",
   "Seitenansicht mit Einbautiefen und Kollisionen": "Side view with mounting depths and collisions",
   "Seitenansicht zur Orientierung (Einbautiefen) – zum Verbinden Vorder- oder Rückansicht wählen.": "Side view for orientation (mounting depths) – choose the front or rear view to connect.",
   "seitenverkehrt · Punkte antippen zum Verbinden": "mirrored · tap points to connect",
@@ -1562,6 +1668,7 @@ document.documentElement.lang = LANG;
   "Start": "Home",
   "Startansicht (Isometrie)": "Home view (isometric)",
   "Startwerte: Streifen {6} × {7} mm, Teilungsabstand = D-Raster der Zeichnung ({8} mm bei 12 Löchern). Maße bitte am Streifen und an der Blende nachmessen. PDF in 100 % drucken.": "Starting values: strip {6} × {7} mm, division pitch = D grid of the drawing ({8} mm for 12 holes). Please measure on the strip and panel. Print the PDF at 100 %.",
+  "Stecker · Anschluss hinten": "Connectors · rear connection",
   "Stecker ({16})": "Connectors ({16})",
   "Stecker für {0} · antippen oder auf ein Loch in der Ansicht ziehen": "Connector for {0} · tap or drag onto a hole in the view",
   "Stecker mit D-Norm passen auch in die fertigen Steckerfelder; CEE, Schuko und Kaltgeräte brauchen einen eigenen Ausschnitt. Die Steckerdatenbank kommt aus der Stagecraft Library.": "D-size connectors also fit the ready-made connector panels; CEE, Schuko and IEC need their own cutout. The connector database comes from the Stagecraft Library.",
@@ -1571,9 +1678,10 @@ document.documentElement.lang = LANG;
   "Streifen Breite (mm)": "Strip width (mm)",
   "Streifen Höhe (mm)": "Strip height (mm)",
   "Stückliste": "Bill of materials",
-  "Stückliste, Lieferanten, Arbeitsschritte": "Bill of materials, suppliers, work steps",
+  "Stückliste komplett": "Full bill of materials",
   "Stufenlos platzieren": "Stepless placement",
   "Stufenlos: Module in 1-mm-Schritten verschiebbar": "Stepless: modules move in 1 mm steps",
+  "Stufenlose Schiene: Module nach Ansicht ausrichten, Gleitmuttern bzw. Geräteschrauben bereitlegen.": "Stepless rail: align modules as in the view, have slide nuts or device screws ready.",
   "Suchen: Gerät, Anschluss, Stecker …": "Search: device, port, connector …",
   "Suchen: Name, Kunde, Case": "Search: name, client, case",
   "Summe": "Total",
@@ -1586,6 +1694,7 @@ document.documentElement.lang = LANG;
   "SYSBOXX bearbeiten: Bleche und Stecker per Ziehen anordnen": "Edit SYSBOXX: arrange plates and connectors by dragging",
   "SYSBOXX bearbeiten: Bleche und Stecker ziehen · Rack-Elemente sind gesperrt": "Editing SYSBOXX: drag plates and connectors · rack items are locked",
   "SYSBOXX-Gehäuse-Bausatz 19″, {0} HE, Tiefe {1} mm (2 Profile, 2 Seitenteile mit Rackohr, 4 Gewindestreifen, Erdung)": "SYSBOXX housing kit 19″, {0} U, depth {1} mm (2 profiles, 2 side parts with rack ears, 4 thread strips, earthing)",
+  "Teile": "Parts",
   "Teilungen": "Divisions",
   "Teilungsabstand (mm)": "Division pitch (mm)",
   "Text": "Text",
@@ -1621,6 +1730,7 @@ document.documentElement.lang = LANG;
   "Von": "From",
   "von hinten": "from the rear",
   "Von hinten gesehen, seitenverkehrt. Hinten montierte Module per Ziehen verschieben; vorne montierte sind abgedunkelt und zeigen ihre Rückseite (bearbeiten in der Vorderansicht).": "Seen from behind, mirrored. Drag rear mounted modules to move them; front mounted ones are dimmed and show their rear (edit in the front view).",
+  "Von unten nach oben einsetzen, schwere Geräte nach unten. Je Gerät vier Geräteschrauben, Rackohren nicht verspannen; Lüftungsöffnungen frei halten.": "Fit from bottom to top, heavy devices at the bottom. Four device screws each, do not strain the rack ears; keep ventilation openings free.",
   "von vorn": "from the front",
   "Vorderansicht": "Front view",
   "Vordere Ebene ausblenden": "Hide front layer",
@@ -1637,9 +1747,10 @@ document.documentElement.lang = LANG;
   "Während der SYSBOXX-Bearbeitung sind Rack-Elemente gesperrt": "Rack items are locked while editing the SYSBOXX",
   "Wanne kürzen (Tiefe anpassen)": "Shorten shelf (adjust depth)",
   "Weiter zum Konfigurator →": "Continue to configurator →",
-  "Weiter: Bestellen & Fertigen →": "Next: Order & build →",
+  "Weiter: Übersicht →": "Next: Overview →",
   "Weiter: Verkabelung →": "Next: wiring →",
   "Wieder verbinden": "Reconnect",
+  "Wird bei Rack Manufaktur angefragt ({0}); die Teile fallen aus den Bezugsquellen. Preis auf Anfrage.": "Requested from Rack Manufaktur ({0}); its parts are removed from sourcing. Price on request.",
   "Wirklich löschen?": "Really delete?",
   "XLR 3-pol: Pin 1 Schirm, 2 heiß (+), 3 kalt (-)": "XLR 3-pin: pin 1 shield, 2 hot (+), 3 cold (-)",
   "z. B. Anschlussrack 8 HE": "e.g. connector rack 8 U",
@@ -1662,99 +1773,127 @@ document.documentElement.lang = LANG;
   "Zusätzlich hinten an der Rückschiene verschrauben": "Also fix at the rear rail",
   "zwei Ausgänge verbunden": "two outputs connected",
   "zwei Eingänge verbunden": "two inputs connected",
-  "Stecker ({8})": "Connectors ({8})",
-  "Stecker hinzufügen": "Add connector",
-  "Vorderseite, Rackblende 482,6 mm × {6} mm. Stecker ziehen (Raster 0,5 mm, mit Umschalt 0,1 mm), Pfeiltasten 0,5 mm (mit Umschalt 5 mm), Entf löscht. Koordinaten = Mittelpunkt ab linker Blendenkante (mit Rackohr) und ab Oberkante.": "Front, rack panel 482.6 mm × {6} mm. Drag connectors (0.5 mm grid, with Shift 0.1 mm), arrow keys 0.5 mm (with Shift 5 mm), Delete removes. Coordinates = centre from the left panel edge (incl. rack ear) and from the top edge.",
+  "(nur von vorn möglich)": "(front mounting only)",
+  "{0} → Reihe {1}, Position {2}": "{0} → row {1}, position {2}",
+  "{0} BE Leerblech automatisch": "{0} WU blank plate (automatic)",
   "{0} von {1} verbunden": "{0} of {1} connected",
+  "{0} von 12 BE belegt": "{0} of 12 WU used",
   "{6} Kabel": "{6} cables",
   "{8} Kabel und Stecker kommen aus der Stagecraft Library.": "{8} Cables and plugs come from the Stagecraft Library.",
-  "geschätzt {8} m": "estimated {8} m",
-  "Löcher · antippen zum Bearbeiten": "Holes · tap to edit",
-  "Stecker für {0} · antippen": "Connector for {0} · tap",
-  "(nur von vorn möglich)": "(front mounting only)",
-  "Beschriftung": "Label",
-  "Loch {1}: {2} · {3} eingebaut": "Hole {1}: {2} · {3} mounted",
-  "Zum Tauschen auf ein anderes Loch ziehen": "Drag onto another hole to swap",
-  "Gesamtgewicht {0}": "Total weight {0}",
-  "Case, Module, Zubehör und Geräte laut Stückliste, auch vorhandene Geräte.": "Case, modules, accessories and devices from the bill of materials, including owned devices.",
-  "Ohne Gewicht: {0}": "Without weight: {0}",
-  "Gewicht {0}": "Weight {0}",
-  "Webpreis: {0}": "Web price: {0}",
-  "Gesamtsumme": "Total",
-  "Steckerfeld {0} · {1} · {2}": "Connector panel {0} · {1} · {2}",
-  "Funktion (englisch)": "Function (English)",
-  "z. B. Input CH1": "e.g. Input CH1",
-  "Das Herstellerbild bleibt in deinem Browser.": "The manufacturer image stays in your browser.",
-  "Maße am Gerät prüfen": "check dimensions on the device",
-  "Eigenes Steckerfeld {0}": "Custom connector panel {0}",
-  "Ausschnitte nach Bohrplan anreißen – Mittelpunkte in mm ab linker Blendenkante (mit Rackohr) und ab Oberkante –, bohren bzw. stanzen und entgraten.": "Mark the cutouts from the drill plan – centres in mm from the left panel edge (incl. rack ear) and from the top edge –, drill or punch and deburr.",
-  "Bohrschablone 1:1 als PDF im Steckerfeld-Editor.": "Drill template 1:1 as PDF in the connector panel editor.",
-  "Bohrschablone 1:1 als PDF und DXF im Steckerfeld-Editor.": "Drill template 1:1 as PDF and DXF in the connector panel editor.",
-  "Texte": "texts",
-  "links": "left",
-  "mittig": "centred",
-  "rechts": "right",
-  "Raster 0,5 HE: Positionen eingerastet": "0.5 U grid: positions snapped",
-  "1 mm": "1 mm",
-  "{0} von 12 BE belegt": "{0} of 12 WU used",
-  "{0} BE Leerblech automatisch": "{0} WU blank plate (automatic)",
-  "Reihe {0} · Blech {1}: {2}": "Row {0} · plate {1}: {2}",
-  "Positionen nach Katalogzeichnung geschätzt": "positions estimated from the catalogue drawing",
-  "Loch {0}": "Hole {0}",
-  "STECKER SEPARAT": "CONNECTOR NOT INCL.",
-  "AUTOMATISCH: {0}": "AUTO: {0}",
-  "✎ Box bearbeiten (Ziehen in der Box)": "✎ Edit box (drag inside the box)",
   "✎ Bearbeitung beenden": "✎ Finish editing",
-  "Bearbeitung beenden": "Finish editing",
-  "leer (Ausschnitt offen)": "empty (cutout open)",
-  "Ausschnitte": "Cutouts",
-  "Ausschnitt {0}": "Cutout {0}",
-  "SYSBOXX-Bearbeitung beendet": "SYSBOXX editing finished",
-  "Stecker für {0}": "Connector for {0}",
+  "✎ Box bearbeiten (Ziehen in der Box)": "✎ Edit box (drag inside the box)",
+  "1 mm": "1 mm",
+  "2 Stück je Profil": "2 pcs per profile",
+  "Alle": "All",
+  "anfragen": "request",
+  "Anfragen": "Request",
+  "Anschlussart offen – Library-Stand aktualisieren": "Connection type open – update the library version",
+  "Anschlüsse · {0}": "Connections · {0}",
   "antippen": "tap",
   "antippen oder auf ein Loch in der Ansicht ziehen": "tap or drag onto a hole in the view",
   "antippen oder auf einen Ausschnitt in der Ansicht ziehen": "tap or drag onto a cutout in the view",
   "antippen zum Bearbeiten": "tap to edit",
   "antippen zum Bearbeiten, in der Ansicht ziehen zum Tauschen": "tap to edit, drag in the view to swap",
+  "Ausgang": "Output",
+  "Ausschnitt {0}": "Cutout {0}",
   "Ausschnitt {0}: {1}": "Cutout {0}: {1}",
-  "Loch {0}: {1}": "Hole {0}: {1}",
-  "{0} → Reihe {1}, Position {2}": "{0} → row {1}, position {2}",
-  "Stecker getauscht": "Connectors swapped",
-  "SYSBOXX {0} – Stecker nicht enthalten (passend: {1})": "SYSBOXX {0} – connector not included (fits: {1})",
-  "SYSBOXX {0} (Stecker siehe eigene Position)": "SYSBOXX {0} (connector: see separate item)",
+  "Ausschnitte": "Cutouts",
+  "Ausschnitte nach Bohrplan anreißen – Mittelpunkte in mm ab linker Blendenkante (mit Rackohr) und ab Oberkante –, bohren bzw. stanzen und entgraten.": "Mark the cutouts from the drill plan – centres in mm from the left panel edge (incl. rack ear) and from the top edge –, drill or punch and deburr.",
+  "AUTOMATISCH: {0}": "AUTO: {0}",
+  "Bausatz": "kit",
+  "Bausatz anfragen": "Request kit",
+  "Bearbeitung beenden": "Finish editing",
+  "Bei Rack Manufaktur anfragen": "Request from Rack Manufaktur",
+  "Belegung: {0}": "Pinout: {0}",
+  "Beschaffung {0}": "Sourcing {0}",
+  "Beschriften": "Label",
+  "Beschriftung": "Label",
+  "Bestellen": "Order",
+  "Bestellen & Fertigen": "Order & build",
+  "Blech {0}": "Plate {0}",
+  "Blenden bauen": "Build panels",
+  "BNC: Innenleiter Signal, Schirm Masse": "BNC: centre conductor signal, shield ground",
+  "Bohrschablone 1:1 als PDF im Steckerfeld-Editor.": "Drill template 1:1 as PDF in the connector panel editor.",
+  "Bohrschablone 1:1 als PDF und DXF im Steckerfeld-Editor.": "Drill template 1:1 as PDF and DXF in the connector panel editor.",
+  "Case vorbereiten": "Prepare the case",
+  "Case, Module, Zubehör und Geräte laut Stückliste, auch vorhandene Geräte.": "Case, modules, accessories and devices from the bill of materials, including owned devices.",
+  "Das Herstellerbild bleibt in deinem Browser.": "The manufacturer image stays in your browser.",
+  "Eigenes Steckerfeld {0}": "Custom connector panel {0}",
+  "Ein/Aus": "In/out",
+  "Eingang": "Input",
+  "Fertigung": "Build notes",
+  "Fertigung {0}": "Build {0}",
   "Flansch {0} × {1} mm": "flange {0} × {1} mm",
-  "SYSBOXX {0}": "SYSBOXX {0}",
-  "2 Stück je Profil": "2 pcs per profile",
+  "Frei": "Free",
+  "Funktion (englisch)": "Function (English)",
+  "Gegenseite": "Other end",
+  "Gesamtgewicht {0}": "Total weight {0}",
+  "Gesamtsumme": "Total",
+  "geschätzt {8} m": "estimated {8} m",
+  "gesteckt": "plugged",
+  "Gewicht {0}": "Weight {0}",
+  "Im Rack verschraubt": "Screwed into the rack",
+  "Kabel": "Cable",
+  "Kabel konfektionieren: {0} + {1}": "Make up cable: {0} + {1}",
+  "Kabelstecker passend zu {0}": "cable plug matching {0}",
+  "Kabelweg 3D {0} m": "3D cable route {0} m",
+  "Kaufteile bestellen": "Order purchased parts",
+  "Keine Arbeitsschritte. Steckerfelder, Rackwannen und Beschriftungen erscheinen hier.": "No work steps. Connector panels, rack shelves and labels appear here.",
+  "leer (Ausschnitt offen)": "empty (cutout open)",
+  "Leitung direkt anschließen: {0} ↔ {1}": "Wire directly: {0} ↔ {1}",
+  "links": "left",
+  "Loch {0}": "Hole {0}",
+  "Loch {0}: {1}": "Hole {0}: {1}",
+  "Loch {1}: {2} · {3} eingebaut": "Hole {1}: {2} · {3} mounted",
+  "Löcher · antippen zum Bearbeiten": "Holes · tap to edit",
+  "Maße am Gerät prüfen": "check dimensions on the device",
+  "mittig": "centred",
+  "Montiert anfragen": "Request assembled",
+  "nach Lieferant": "by supplier",
+  "Nr.": "No.",
+  "Oben": "Top",
+  "Ohne Gewicht: {0}": "Without weight: {0}",
+  "passt nicht: {0} ↔ {1}": "does not fit: {0} ↔ {1}",
+  "Positionen nach Katalogzeichnung geschätzt": "positions estimated from the catalogue drawing",
   "Preis je Stück, VPE 50 prüfen": "price per piece, check pack of 50",
+  "Raster 0,5 HE: Positionen eingerastet": "0.5 U grid: positions snapped",
+  "rechts": "right",
+  "Rechts": "Right",
+  "Reihe {0}": "Row {0}",
+  "Reihe {0} · Blech {1}: {2}": "Row {0} · plate {1}: {2}",
+  "Selbst bauen": "Build yourself",
+  "Selbst beschaffen": "Procure yourself",
   "selbst konfektionieren": "make up yourself",
   "selbst konfektionieren ({0})": "make up yourself ({0})",
-  "Alle": "All",
-  "Frei": "Free",
-  "Verbunden": "Connected",
-  "Kabel konfektionieren: {0} + {1}": "Make up cable: {0} + {1}",
-  "Leitung direkt anschließen: {0} ↔ {1}": "Wire directly: {0} ↔ {1}",
+  "Selbstbau": "Self-build",
   "Signal prüfen: {0} (vorn) ↔ {1}": "Check signal: {0} (front) ↔ {1}",
-  "passt nicht: {0} ↔ {1}": "does not fit: {0} ↔ {1}",
-  "Kabelstecker passend zu {0}": "cable plug matching {0}",
-  "Verbunden, aber: {0}": "Connected, but: {0}",
-  "Eingang": "Input",
-  "Ausgang": "Output",
-  "Ein/Aus": "In/out",
-  "Stecker {0}": "Connector {0}",
-  "Reihe {0}": "Row {0}",
-  "Blech {0}": "Plate {0}",
   "speakON: 1+/1- Weg 1, 2+/2- Weg 2": "speakON: 1+/1- way 1, 2+/2- way 2",
-  "Belegung: {0}": "Pinout: {0}",
-  "BNC: Innenleiter Signal, Schirm Masse": "BNC: centre conductor signal, shield ground",
-  "Gegenseite": "Other end",
-  "Kabel": "Cable",
-  "Nr.": "No.",
-  "Verkabelung · {0}": "Wiring · {0}",
-  "Kabelweg 3D {0} m": "3D cable route {0} m",
-  "Vorne": "Front",
-  "Rechts": "Right",
-  "Oben": "Top",
+  "Stecker ({8})": "Connectors ({8})",
+  "Stecker {0}": "Connector {0}",
+  "Stecker für {0}": "Connector for {0}",
+  "Stecker für {0} · antippen": "Connector for {0} · tap",
+  "Stecker getauscht": "Connectors swapped",
+  "Stecker hinzufügen": "Add connector",
+  "STECKER SEPARAT": "CONNECTOR NOT INCL.",
+  "Steckerfeld {0} · {1} · {2}": "Connector panel {0} · {1} · {2}",
+  "Stückliste, Lieferanten, Arbeitsschritte": "Bill of materials, suppliers, work steps",
+  "SYSBOXX {0}": "SYSBOXX {0}",
+  "SYSBOXX {0} – Stecker nicht enthalten (passend: {1})": "SYSBOXX {0} – connector not included (fits: {1})",
+  "SYSBOXX {0} (Stecker siehe eigene Position)": "SYSBOXX {0} (connector: see separate item)",
+  "SYSBOXX-Bearbeitung beendet": "SYSBOXX editing finished",
+  "Texte": "texts",
   "Unten": "Bottom",
+  "Verbunden": "Connected",
+  "Verbunden, aber: {0}": "Connected, but: {0}",
+  "Verkabeln": "Wire",
+  "Verkabelung · {0}": "Wiring · {0}",
+  "Vorderseite, Rackblende 482,6 mm × {6} mm. Stecker ziehen (Raster 0,5 mm, mit Umschalt 0,1 mm), Pfeiltasten 0,5 mm (mit Umschalt 5 mm), Entf löscht. Koordinaten = Mittelpunkt ab linker Blendenkante (mit Rackohr) und ab Oberkante.": "Front, rack panel 482.6 mm × {6} mm. Drag connectors (0.5 mm grid, with Shift 0.1 mm), arrow keys 0.5 mm (with Shift 5 mm), Delete removes. Coordinates = centre from the left panel edge (incl. rack ear) and from the top edge.",
+  "Vorhanden": "Owned",
+  "Vorne": "Front",
+  "Webpreis: {0}": "Web price: {0}",
+  "Weiter: Bestellen & Fertigen →": "Next: Order & build →",
+  "z. B. Input CH1": "e.g. Input CH1",
+  "Zum Tauschen auf ein anderes Loch ziehen": "Drag onto another hole to swap",
   "110 Ω, 2 × 0,22 mm², geschirmt, für XLR 5-pol/AES3": "110 Ω, 2 × 0.22 mm², shielded, for XLR 5-pin/AES3",
   "12G-Eignung prüfen": "check 12G suitability",
   "2 × 0,22 mm², geschirmt, für XLR 3-pol": "2 × 0.22 mm², shielded, for XLR 3-pin",
@@ -2851,7 +2990,7 @@ function examples() {
   return [funk, licht, video, audio];
 }
 function empty() {
-  return { v: 6, step: 1, project: { name: '', client: '', note: '' }, case: makeCase('pro560', 6), items: [makeItem('dpanel')], acc: ACC_DEFAULT.map(a => ({ ...a })), ov: {}, pack: 48 };
+  return { v: 6, step: 1, project: { name: '', client: '', note: '' }, case: makeCase('pro560', 6), items: [makeItem('dpanel')], wires: [], acc: ACC_DEFAULT.map(a => ({ ...a })), ov: {}, pack: 48 };
 }
 const KEY = 'rackwerk-v1';
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.items && s.case) return normalize(s); } catch (e) {} return null; }
@@ -3116,6 +3255,8 @@ function normalize(s) {
   s.items.forEach(it => {
     it.id = it.id || uid();
     it.side = it.side === 'rear' ? 'rear' : 'front';
+    if (it.make != null && !['diy', 'kit', 'built'].includes(it.make)) delete it.make;   // Übersicht: Blende selbst bauen / Bausatz / montiert
+    if (it.ask != null) it.ask = !!it.ask; if (Array.isArray(it.devs)) it.devs.forEach(o => { if (o && o.ask != null) o.ask = !!o.ask; });
     it.pos = Math.max(0, snapPos(+it.pos || 0, s.case.free));
     if (it.kind === 'dpanel') {
       if (!PANELS[it.variant]) it.variant = 'd12tb';
@@ -3918,11 +4059,13 @@ function weightOf(rows) { let kg = 0; const miss = []; rows.forEach(r => { if (r
 const kgTxt = W => `ca. ${W.kg.toLocaleString(LOC, { maximumFractionDigits: 1 })} kg${W.miss.length ? ` (${W.miss.length} Position${W.miss.length > 1 ? 'en' : ''} ohne Gewicht)` : ''}`;
 function bom() {
   const rows = new Map();
+  // by: Herkunft der Menge – id des Rack-Elements oder Gruppe 'case' / 'wire' / 'small' (für die Übersicht nach Blenden)
+  let cur = 'case';
   const add = (key, base, qty, note) => {
     if (!qty) return;
     const r = rows.get(key);
-    if (r) { r.qty += qty; return; }
-    rows.set(key, { key, n: base.n, art: base.art || '', price: base.price ?? null, src: base.src || 'check', qty, own: !!base.own, kg: base.kg ?? null, shop: base.shop || '', q: base.q || '', note: [note, base.q && (base.src === 'web' ? 'Webpreis: ' + base.q : base.q)].filter(Boolean).join(' · ') });
+    if (r) { r.qty += qty; r.by.set(cur, (r.by.get(cur) || 0) + qty); return; }
+    rows.set(key, { key, n: base.n, art: base.art || '', price: base.price ?? null, src: base.src || 'check', qty, own: !!base.own, kg: base.kg ?? null, shop: base.shop || '', q: base.q || '', url: base.url || '', note: [note, base.q && (base.src === 'web' ? 'Webpreis: ' + base.q : base.q)].filter(Boolean).join(' · '), by: new Map([[cur, qty]]) });
   };
   const c = state.case, ct = CASES[c.type], he2 = String(c.he).padStart(2, '0');
   if (c.type === 'custom') add('case', { n: `Case · ${c.he} HE · ${c.depth} mm Einbautiefe`, art: c.name || '', src: 'user' }, 1);
@@ -3937,6 +4080,7 @@ function bom() {
   // inD: Stecker sitzt im D-Loch (D-Steckerfeld, SYSBOXX-D-Blech) – kleine Einbaustecker mit eigener Bohrung brauchen dort eine Blindplatte
   const addCon = (t, inD = false) => { const cn = CON[t]; if (!cn || cn.nobom) return; add('c_' + t, { n: cn.n, art: cn.art, price: cn.price, src: cn.src, q: cn.q, kg: kgv('con:' + t) }, 1); if (cn.fit === 'dblank' || (inD && cn.fit === 'fp' && dDrill(cn))) add('c_blank', { n: CON.blank.n, art: CON.blank.art, price: CON.blank.price, src: CON.blank.src, kg: kgv('con:blank') }, 1); if (cn.fit !== 'fp' || inD) m3 += 2; };
   state.items.forEach(it => {
+    cur = it.id;
     switch (it.kind) {
       case 'dpanel':
         add('p_' + it.variant, withKg(PANELS[it.variant], 'panel:' + it.variant), 1);
@@ -3968,15 +4112,16 @@ function bom() {
         if (Sh.kit && !Sh.price && Sh.kitType === 'ma') add('shelf_ma_kit', { n: Sh.n, art: Sh.art, price: null, src: 'check', q: Sh.q, shop: Sh.shop, kg: kgv('shelf:ma_kit') }, 1);
         if (Sh.kitType === 'ma') { it.devs.forEach(o => { const n = o.fp ? maPorts(o.dev) : 0; if (n) { add('ma_fp' + n, withKg(ART['ma_fp' + n], 'art:ma_fp' + n), 1); add('ma_cab' + n, withKg(ART['ma_cab' + n], 'art:ma_cab' + n), 1); } }); if (it.devs.length < 2) add('ma_blank', withKg(ART.ma_blank, 'art:ma_blank'), 2 - it.devs.length); }
         if (Sh.kit && it.antFront && it.shelf === 'shure_kit') add('shure_antfront', { n: 'Shure Antennen-Frontmontage-Kit (BNC an den Seitenteilen)', art: '', src: 'check', q: 'Art.-Nr. je Gerätefamilie prüfen' }, 1);
-        it.devs.forEach(o => { const d = devOf(o.dev); add('sdev_' + (o.id || it.id + '_' + o.x), { n: `${o.owned ? 'Gerät (vorhanden): ' : ''}${d.n} (in ${Sh.short}, ${sideTxt(it)})`, art: d.art ? d.mk + ' ' + d.art : '', price: d.price ?? null, src: d.price != null ? 'web' : 'check', q: d.price != null ? 'UVP/Webpreis Hersteller' : 'Preis eintragen', shop: d.mk, own: !!o.owned, kg: d.kg ?? null }, 1); }); break; }
+        it.devs.forEach(o => { const d = devOf(o.dev); add('sdev_' + (o.id || it.id + '_' + o.x), { n: `${o.owned ? 'Gerät (vorhanden): ' : ''}${d.n} (in ${Sh.short}, ${sideTxt(it)})`, art: d.art ? d.mk + ' ' + d.art : '', price: d.price ?? null, src: d.price != null ? 'web' : 'check', q: d.price != null ? 'UVP/Webpreis Hersteller' : 'Preis eintragen', shop: d.mk, own: !!o.owned, kg: d.kg ?? null, url: d.url || '' }, 1); }); break; }
       case 'label': add('label', withKg(ART.label, 'art:label'), 1); break;
       case 'brush': add('brush', withKg(ART.brush, 'art:brush'), 1); break;
       case 'drawer': { const D = drawerOf(it), k = D.key(it.he); add(k, withKg(ART[k], 'art:' + k), 1); if (it.foam && D.foam) add('foam' + it.he, withKg(ART['foam' + it.he], 'art:foam' + it.he), 1); break; }
-      case 'device': { const d = it.dev && devOf(it.dev); add('dev_' + it.id, { n: `${it.owned ? 'Gerät (vorhanden): ' : ''}${it.name || 'Gerät'} (${fmtHE(it.he)}, ${sideTxt(it)})`, art: d && d.art ? d.mk + ' ' + d.art : '', price: d ? d.price ?? null : null, src: d && d.price != null ? 'web' : 'check', q: d ? (d.price != null ? 'UVP/Webpreis Hersteller' : 'Preis eintragen') : 'Platzhalter · Preis eintragen', shop: d ? d.mk : '', own: !!it.owned, kg: d ? d.kg ?? null : it.kg ?? null }, 1); break; }
+      case 'device': { const d = it.dev && devOf(it.dev); add('dev_' + it.id, { n: `${it.owned ? 'Gerät (vorhanden): ' : ''}${it.name || 'Gerät'} (${fmtHE(it.he)}, ${sideTxt(it)})`, art: d && d.art ? d.mk + ' ' + d.art : '', price: d ? d.price ?? null : null, src: d && d.price != null ? 'web' : 'check', q: d ? (d.price != null ? 'UVP/Webpreis Hersteller' : 'Preis eintragen') : 'Platzhalter · Preis eintragen', shop: d ? d.mk : '', own: !!it.owned, kg: d ? d.kg ?? null : it.kg ?? null, url: d ? d.url : '' }, 1); break; }
       case 'custom': add('cus_' + (it.art ? it.art + '|' + it.name : it.id), { n: `${it.name || 'Eigenes Element'} (${fmtHE(it.he)})`, art: it.art, price: it.price, src: it.price != null ? 'user' : 'check', shop: it.shop, kg: it.kg ?? null }, 1); break;
     }
   });
   // Verkabelung (Schritt 3): konfektionierte Kabel je Länge, Meterware und Kabelstecker für selbst konfektionierte Kabel
+  cur = 'wire';
   const meters = new Map();
   wireRows().forEach(r => {
     if (r.broken || r.ck.st === 'bad') return;
@@ -3987,6 +4132,7 @@ function bom() {
       : add('wp_open_' + P.mate.face, { n: tr('Kabelstecker passend zu {0}').replace('{0}', sideName(P.mate)), src: 'check' }, 1));
   });
   meters.forEach(({ c, m, n }, id) => add('wm_' + id, { n: tr(c.n), art: c.art || '', price: c.price ?? null, src: c.src || 'check', q: c.q || '' }, Math.ceil(m), tr('{0} m für {1} Kabel, auf volle Meter aufgerundet').replace('{0}', fmtN(Math.round(m * 10) / 10)).replace('{1}', n)));
+  cur = 'small';
   if (m3) add('m3', withKg(ART.m3, 'art:m3'), Math.ceil(m3 / (state.pack || 48)), `${m3} Schrauben nötig · Pack à ${state.pack} Stk.`);
   state.acc.forEach(a => { if (a.qty > 0) add('acc_' + a.id, { n: a.n, art: a.art, price: a.price ?? null, src: a.src || 'user', q: a.q, kg: kgv('acc:' + a.id) }, a.qty); });
   return [...rows.values()].map(r => {
@@ -4283,24 +4429,7 @@ function renderOrders(rows) {
       <ul>${list.map(r => `<li><span class="q">${r.qty}×</span><span>${esc(r.n)}<span class="a">${esc(r.art || 'Art.-Nr. offen')}</span></span><span class="p">${!own && r.price != null ? EUR.format(r.price * r.qty) : '—'}</span></li>`).join('')}</ul></div>`;
   }).join('') + `<p class="hint">Lieferanten sind aus Art.-Nr. und Preisquelle abgeleitet und lassen sich in der Stückliste ändern. „Offen“ = noch kein Lieferant bekannt. Geräte-Platzhalter stehen unter „Vorhanden“.</p>`;
 }
-function renderOverview(L) {
-  const p = state.project, c = state.case, ct = CASES[c.type], coll = collisions().length;
-  $('#overview').innerHTML = `
-    <dl class="facts">
-      <dt>Projekt</dt><dd><b data-noi18n>${esc(p.name || tr('ohne Namen'))}</b></dd>
-      ${p.client ? `<dt>Kunde</dt><dd>${esc(p.client)}</dd>` : ''}
-      <dt>Case</dt><dd>${esc(ct.n)} · ${c.he} HE · ${c.depth} mm${c.rear ? ` · Schiene hinten bei ${c.railRear} mm` : ''}</dd>
-      <dt>Belegung</dt><dd>vorn ${fmtN(L.front)} HE · hinten ${fmtN(L.rear)} HE${coll ? ` · <span style="color:var(--danger)">${coll} Kollision${coll > 1 ? 'en' : ''}</span>` : ''}</dd>
-      ${p.note ? `<dt>Notiz</dt><dd>${esc(p.note)}</dd>` : ''}
-      <dt>Gewicht</dt><dd>${esc(kgTxt(weightOf(bom())))}</dd>
-      <dt>Stand</dt><dd>${new Date().toLocaleDateString(LOC)}</dd>
-    </dl>
-    <div class="views2">
-      <figure><div class="mini">${rackSVG(L, 'front', { sfx: 'o', still: true })}</div><figcaption>Vorderansicht</figcaption></figure>
-      <figure><div class="mini">${rackSVG(L, 'rear', { sfx: 'o', still: true })}</div><figcaption>Rückansicht (seitenverkehrt)</figcaption></figure>
-    </div>`;
-}
-function notesData() {
+function notesBase() {   // Arbeitsschritte je Element (ph = Phase); notesData() ordnet sie chronologisch
   const out = [];
   const all = [...sideItems('front'), ...sideItems('rear')];
   all.forEach(it => {
@@ -4311,28 +4440,28 @@ function notesData() {
       const fr = it.slots.map((t, i) => t !== 'open' && it.mounts[i] === 'f' ? i + 1 : 0).filter(Boolean);
       const mountTxt = !fr.length ? 'Alle Einsätze von hinten einbauen (Flansch hinter der Blende), M3-Schrauben von vorn.' : fr.length === it.slots.filter(t => t !== 'open').length ? 'Alle Einsätze von vorn einbauen.' : `Einsätze von hinten einbauen, außer Loch ${fr.join(', ')} von vorn.`;
       const bd = it.slots.map((t, i) => dDrill(CON[t]) ? `Loch ${i + 1}: Ø ${String(dDrill(CON[t])).replace('.', ',')} mm (${CON[t].s.replace('*', '')})` : '').filter(Boolean);
-      out.push({ drill: drill || bd.length > 0, h: `Steckerfeld ${it._letter} · ${where} · ${PANELS[it.variant].art}`, t: (drill ? `Loch ${drills.join(', ')} für powerCON TRUE1 Out (SAC3FPX-LY TR1) aufbohren. ` : '') + (bd.length ? `Blindplatten mittig bohren – ${bd.join(', ')}. ` : '') + mountTxt + (PANELS[it.variant].art.match(/872215|872225/) ? ' Kabel an der Zugentlastung hinten mit Kabelbindern fixieren.' : '') + (it.side === 'rear' ? ' Blende hinten an die Rückschiene, Front nach hinten.' : ''), map });
+      out.push({ ph: 'panel', id: it.id,  drill: drill || bd.length > 0, h: `Steckerfeld ${it._letter} · ${where} · ${PANELS[it.variant].art}`, t: (drill ? `Loch ${drills.join(', ')} für powerCON TRUE1 Out (SAC3FPX-LY TR1) aufbohren. ` : '') + (bd.length ? `Blindplatten mittig bohren – ${bd.join(', ')}. ` : '') + mountTxt + (PANELS[it.variant].art.match(/872215|872225/) ? ' Kabel an der Zugentlastung hinten mit Kabelbindern fixieren.' : '') + (it.side === 'rear' ? ' Blende hinten an die Rückschiene, Front nach hinten.' : ''), map });
     }
     if (it.kind === 'cpanel') {
       const cs = it.cons.slice().sort((a, b) => a.x - b.x || a.y - b.y), nD = cs.filter(c => CON[c.k].fit !== 'fp').length, nF = cs.length - nD;
       const fr = cs.filter(c => CON[c.k].fit !== 'fp' && c.mount === 'f').length, nT = (it.texts || []).filter(t => t.s.trim()).length;
-      out.push({ drill: cs.length > 0, h: `${title(it)} · ${where} · ${(ART[artKey('blank', it.he)] || {}).art || 'Rackblende'} (eigenes Steckerfeld)`,
+      out.push({ ph: 'panel', id: it.id,  drill: cs.length > 0, h: `${title(it)} · ${where} · ${(ART[artKey('blank', it.he)] || {}).art || 'Rackblende'} (eigenes Steckerfeld)`,
         t: (cs.length ? `Ausschnitte nach Bohrplan anreißen – Mittelpunkte in mm ab linker Blendenkante (mit Rackohr) und ab Oberkante –, bohren bzw. stanzen und entgraten. Bohrschablone 1:1 als PDF und DXF im Steckerfeld-Editor.${nD ? ` D-Einsätze ${fr === 0 ? 'von hinten' : fr === nD ? 'von vorn' : 'wie angegeben'} einbauen, je 2 × M3.` : ''}${nF ? ' Einbausteckdosen/-stecker mit Schrauben nach Herstellerangabe befestigen.' : ''}${cs.some(c => CON[c.k].chk) ? ' Ausschnitte mit „Maße prüfen“ vor dem Bohren mit dem Maßblatt des Herstellers abgleichen.' : ''}` : 'Noch keine Stecker platziert.') + (nT ? ` Beschriftung (${nT} ${nT === 1 ? 'Text' : 'Texte'}) gravieren oder lasern – DXF-Datei „Gravur“ aus dem Steckerfeld-Editor.` : ''),
         map: cs.map((c, i) => `${i + 1} ${CON[c.k].s}${c.label ? ' „' + c.label + '“' : ''}: x ${fmtN(c.x)} / y ${fmtN(c.y)} mm, ${cutTxt(c.k)}${CON[c.k].fit !== 'fp' && c.mount === 'f' ? ', von vorn' : ''}`).join(' · ') });
     }
-    if ((it.kind === 'vent' || it.kind === 'blank') && it.tray) out.push({ h: `Rackwanne ${fmtHE(it.tray.he)} · ${where}`, t: `Hinter ${it.kind === 'vent' ? 'Gitterblende' : 'Rackblende'} ${fmtHE(it.he)} verschrauben, Tiefe ${it.tray.depth} mm, bündig zur Unterkante.` });
-    if (it.kind === 'shelf' && shelfOf(it).kit) { out.push({ h: `${shelfOf(it).short} · ${where}`, t: `${it.devs.map(o => `${devOf(o.dev).n} ${o.x ? 'rechts' : 'links'}`).join(', ') || 'leer'}: mit Verbindungsblech mittig verschrauben, Seitenteile als Rackohren.${it.antFront ? ' Antennen nach vorn: BNC-Kabel zu den Seitenteilen führen.' : ''}${it.devs.length < 2 ? (it.shelf === 'ma_kit' ? ' Freie Hälfte mit Leerblende MA 130281 schließen.' : ' Freie Hälfte mit Blindblech schließen.') : ''}${it.devs.some(o => o.fp) ? ' Frontblende mit XLR/etherCON: Node-Anschlüsse mit dem Adapterkabelsatz nach vorn führen.' : ''}` }); }
-    if (it.kind === 'shelf' && it.cut && it.cutLen && it.cutLen < shelfOf(it).depth) out.push({ drill: true, h: `${shelfOf(it).short} kürzen · ${where}`, t: `Rackwanne von ${shelfOf(it).depth} mm auf ${it.cutLen} mm Tiefe kürzen: Schnittlinie anreißen, mit Winkelschleifer (Flex, Trennscheibe) trennen, Kante entgraten und mit Lack/Zinkspray schützen.` });
-    else if (it.kind === 'shelf') { const Sh = shelfOf(it); out.push({ h: `${Sh.short} · ${where}`, t: Sh.mode === 'grid' ? `${Sh.art}: ${it.devs.map(o => `${devOf(o.dev).n} ab ${o.x + 1}/6`).join(', ') || 'leer'}. Freie Felder mit den Blindplatten (1/3, 1/6) schließen.` : `Geräte bündig zur Vorderkante ausrichten und mit Kabelbinder oder Schrauben sichern: ${it.devs.map(o => `${devOf(o.dev).n} bei ${Math.round(o.x)} mm von links`).join(', ') || 'noch leer'}.` }); }
-    if (it.kind === 'tray') out.push({ h: `Rackwanne ${fmtHE(it.he)} · ${where}`, t: `${ART['tray' + it.he].art} an der ${it.side === 'rear' ? 'Rück' : 'Front'}schiene verschrauben, ${it.depth} mm tief.` });
-    if (isDev(it) && it.rearFix && state.case.rear && it.side === 'front') out.push({ h: `${it.name || 'Gerät'} · ${where}`, t: `Zusätzlich hinten an der Rackschiene bei ${state.case.railRear} mm verschrauben (Rackohren oder Stützwinkel). Gerätetiefe ${it.depth} mm.` });
-    if (it.kind === 'label' && it.cells.some(r => r.some(Boolean))) out.push({ h: `Beschriftung · ${where}`, t: `${it.div} Teilungen à ${fmtN(it.pitch)} mm, ${it.lines} Zeile${it.lines > 1 ? 'n' : ''}. Streifen ${it.stripW} × ${it.stripH} mm als PDF drucken (100 %), schneiden, einschieben.`, map: it.cells.map((r, i) => `${i + 1} ${r.filter(Boolean).join(' / ') || '–'}`).join(' · ') });
+    if ((it.kind === 'vent' || it.kind === 'blank') && it.tray) out.push({ ph: 'shelf',  h: `Rackwanne ${fmtHE(it.tray.he)} · ${where}`, t: `Hinter ${it.kind === 'vent' ? 'Gitterblende' : 'Rackblende'} ${fmtHE(it.he)} verschrauben, Tiefe ${it.tray.depth} mm, bündig zur Unterkante.` });
+    if (it.kind === 'shelf' && shelfOf(it).kit) { out.push({ ph: 'shelf',  h: `${shelfOf(it).short} · ${where}`, t: `${it.devs.map(o => `${devOf(o.dev).n} ${o.x ? 'rechts' : 'links'}`).join(', ') || 'leer'}: mit Verbindungsblech mittig verschrauben, Seitenteile als Rackohren.${it.antFront ? ' Antennen nach vorn: BNC-Kabel zu den Seitenteilen führen.' : ''}${it.devs.length < 2 ? (it.shelf === 'ma_kit' ? ' Freie Hälfte mit Leerblende MA 130281 schließen.' : ' Freie Hälfte mit Blindblech schließen.') : ''}${it.devs.some(o => o.fp) ? ' Frontblende mit XLR/etherCON: Node-Anschlüsse mit dem Adapterkabelsatz nach vorn führen.' : ''}` }); }
+    if (it.kind === 'shelf' && it.cut && it.cutLen && it.cutLen < shelfOf(it).depth) out.push({ ph: 'shelf',  drill: true, h: `${shelfOf(it).short} kürzen · ${where}`, t: `Rackwanne von ${shelfOf(it).depth} mm auf ${it.cutLen} mm Tiefe kürzen: Schnittlinie anreißen, mit Winkelschleifer (Flex, Trennscheibe) trennen, Kante entgraten und mit Lack/Zinkspray schützen.` });
+    else if (it.kind === 'shelf') { const Sh = shelfOf(it); out.push({ ph: 'shelf',  h: `${Sh.short} · ${where}`, t: Sh.mode === 'grid' ? `${Sh.art}: ${it.devs.map(o => `${devOf(o.dev).n} ab ${o.x + 1}/6`).join(', ') || 'leer'}. Freie Felder mit den Blindplatten (1/3, 1/6) schließen.` : `Geräte bündig zur Vorderkante ausrichten und mit Kabelbinder oder Schrauben sichern: ${it.devs.map(o => `${devOf(o.dev).n} bei ${Math.round(o.x)} mm von links`).join(', ') || 'noch leer'}.` }); }
+    if (it.kind === 'tray') out.push({ ph: 'shelf',  h: `Rackwanne ${fmtHE(it.he)} · ${where}`, t: `${ART['tray' + it.he].art} an der ${it.side === 'rear' ? 'Rück' : 'Front'}schiene verschrauben, ${it.depth} mm tief.` });
+    if (isDev(it) && it.rearFix && state.case.rear && it.side === 'front') out.push({ ph: 'dev',  h: `${it.name || 'Gerät'} · ${where}`, t: `Zusätzlich hinten an der Rackschiene bei ${state.case.railRear} mm verschrauben (Rackohren oder Stützwinkel). Gerätetiefe ${it.depth} mm.` });
+    if (it.kind === 'label' && it.cells.some(r => r.some(Boolean))) out.push({ ph: 'label',  h: `Beschriftung · ${where}`, t: `${it.div} Teilungen à ${fmtN(it.pitch)} mm, ${it.lines} Zeile${it.lines > 1 ? 'n' : ''}. Streifen ${it.stripW} × ${it.stripH} mm als PDF drucken (100 %), schneiden, einschieben.`, map: it.cells.map((r, i) => `${i + 1} ${r.filter(Boolean).join(' / ') || '–'}`).join(' · ') });
   });
   // Verkabelung: Lötanschlüsse je Blende/Gerät, Prüfhinweise, Beschriften
   const wr = wireRows();
   if (wr.length) {
     const bad = wr.filter(r => r.broken || r.ck.st === 'bad');
-    if (bad.length) out.push({ drill: true, h: 'Verkabelung prüfen', t: 'Diese Verbindungen passen nicht oder verweisen auf entfernte Anschlüsse – in Schritt 3 korrigieren, sie stehen nicht in der Stückliste.',
+    if (bad.length) out.push({ ph: 'wire',  drill: true, h: 'Verkabelung prüfen', t: 'Diese Verbindungen passen nicht oder verweisen auf entfernte Anschlüsse – in Schritt 3 korrigieren, sie stehen nicht in der Stückliste.',
       map: bad.map(r => r.broken ? `${r.no}: ${tr('Anschluss fehlt')}` : `${r.no}: ${wireEndTxt(r.A)} → ${wireEndTxt(r.B)} – ${r.ck.msg}`).join(' · ') });
     const by = new Map();
     wr.filter(r => !r.broken && r.ck.st !== 'bad' && !r.cable).forEach(r => [[r.A, r.B], [r.B, r.A]].forEach(([P, O]) => {
@@ -4341,20 +4470,173 @@ function notesData() {
     }));
     by.forEach(({ P, list }) => {
       const pins = [...new Set(list.map(x => W_PINS[x.P.front && x.P.front.face]).filter(Boolean))];
-      out.push({ drill: true, h: `Verkabelung · ${P.owner} · ${P.where}`,
+      out.push({ ph: 'wire',  drill: true, h: `Verkabelung · ${P.owner} · ${P.where}`,
         t: `Kabel an die Rückseiten der Stecker anschließen (${[...new Set(list.map(x => sideName(x.P.mate)))].join(', ')}), Gegenseite konfektionieren. ${pins.length ? tr('Belegung: {0}').replace('{0}', pins.map(x => tr(x)).join(' · ')) + '. ' : ''}Belegung vor dem Löten mit den Geräten abgleichen.`,
         map: list.map(({ r, P: Q, O }) => { const pl = r.plugs.find(x => x.P === O); return `${r.no}${r.w.label ? ' „' + r.w.label + '“' : ''}: ${Q.lbl} → ${wireEndTxt(O)} · ${r.bulk ? tr(r.bulk.n) : tr('Kabel')} ${fmtN(r.len)} m${O.mate && O.mate.term ? ', ' + tr('Gegenseite') + ': ' + sideName(O.mate) : pl ? ', ' + tr('Gegenseite') + ': ' + (pl.plug ? tr(pl.plug.n) + (pl.plug.art ? ' (' + pl.plug.art + ')' : '') : sideName(O.mate)) : ''}`; }).join(' · ') });
     });
     const ok = wr.filter(r => !r.broken && r.ck.st !== 'bad');
-    if (ok.length) out.push({ h: `Kabel stecken und beschriften · ${ok.length} Verbindungen`, t: 'Laut Kabelliste stecken. Jedes Kabel an beiden Enden mit Nummer und Bezeichnung beschriften; Kabel an Zugentlastung und Schienen mit Kabelbindern führen.',
+    if (ok.length) out.push({ ph: 'wire',  h: `Kabel stecken und beschriften · ${ok.length} Verbindungen`, t: 'Laut Kabelliste stecken. Jedes Kabel an beiden Enden mit Nummer und Bezeichnung beschriften; Kabel an Zugentlastung und Schienen mit Kabelbindern führen.',
       map: ok.map(r => `${r.no}${r.w.label ? ' „' + r.w.label + '“' : ''}: ${wireEndTxt(r.A)} → ${wireEndTxt(r.B)} (${wireName(r)}, ${fmtN(r.len)} m)`).join(' · ') });
   }
   return out;
 }
+/* ---------- Übersicht (Schritt 4): fertige Ansichten, Module nach Blenden, Case, Geräte, Kabel, Anfrage ----------
+   Blenden (D-Steckerfeld, eigenes Steckerfeld, SYSBOXX): it.make = 'diy' selbst bauen · 'kit' Bausatz anfragen · 'built' montiert anfragen.
+   Geräte: owned = vorhanden · ask = anfragen · sonst selbst beschaffen. Was angefragt wird, fällt aus den Bezugsquellen. */
+const MAKE = [['diy', 'Selbst bauen'], ['kit', 'Bausatz anfragen'], ['built', 'Montiert anfragen']];
+const MAKE_TXT = Object.fromEntries(MAKE);
+const isBlende = it => it.kind === 'dpanel' || it.kind === 'cpanel' || it.kind === 'sysboxx';
+const makeOf = it => !isBlende(it) ? null : it.make === 'kit' || it.make === 'built' ? it.make : 'diy';
+const PHASES = [['order', 'Bestellen'], ['panel', 'Blenden bauen'], ['case', 'Case vorbereiten'], ['shelf', 'Rackwannen und Schubladen'], ['dev', 'Geräte montieren'], ['wire', 'Verkabeln'], ['label', 'Beschriften'], ['test', 'Prüfen']];
+// fertige Ansicht: ohne Auswahl, Plus und Stift · crop = viewBox-Ausschnitt für ein einzelnes Modul
+function stillSVG(L, mode, sfx, crop) {
+  const ks = sel, kss = selSlot; sel = null; selSlot = null;
+  let s; try { s = mode === 'side' ? sideSVG(L) : rackSVG(L, mode, { sfx, still: true }); } finally { sel = ks; selSlot = kss; }
+  return crop ? s.replace(/viewBox="[^"]*"/, `viewBox="${crop}"`) : s;
+}
+// Stecker eines Moduls (ohne Blindplatten und offene Löcher) und ihre Anschlussart hinten (Library: sides.rear)
+function modCons(it) {
+  const out = [], use = (k, lbl) => { const C = CON[k]; if (C && C.g !== 'blank' && C.g !== 'open') out.push({ k, lbl }); };
+  if (it.kind === 'dpanel') it.slots.forEach((k, i) => use(k, `${tr('Loch')} ${i + 1}${it.labels[i] ? ' „' + it.labels[i] + '“' : ''}`));
+  if (it.kind === 'cpanel') it.cons.forEach(c => use(c.k, c.label ? '„' + c.label + '“' : ''));
+  if (it.kind === 'sysboxx') it.rows.forEach((row, r) => row.forEach(p => p.slots.forEach((k, h) => { if (k) use(k, `${tr('Reihe')} ${r + 1} · ${sbxP(p.k).s} ${h + 1}${p.labels[h] ? ' „' + p.labels[h] + '“' : ''}`); })));
+  return out;
+}
+const conRear = k => CON[k] && CON[k].sides && CON[k].sides.rear;
+const termTxt = k => { const r = conRear(k); return !r ? tr('Anschlussart offen – Library-Stand aktualisieren') : r.face ? `${tr('gesteckt')}: ${sideName(r)}` : sideName(r); };
+const isPower = k => { const C = CON[k] || {}, f = (C.sides && C.sides.front && C.sides.front.face) || ''; return /schuko|cee|powercon|true1|pcon|iec|powerlock|han/i.test(`${C.type || ''} ${f}`); };
+// Links: Produktseite (Geräte) oder Suche beim Händler (Art.-Nr.)
+const SHOP_SEARCH = { Thomann: 'https://www.thomann.de/de/search_dir.html?sw=', 'Music Store': 'https://www.musicstore.de/de_DE/EUR/search?SearchTerm=', 'Sommer Cable': 'https://www.sommercable.com/de-de/search?search=', ProCase: 'https://www.procaseshop.de/search?sSearch=' };
+function shopLink(r) {
+  if (r.url) return { href: r.url, t: tr('Produktseite') };
+  const base = SHOP_SEARCH[r.shop]; if (!base || !r.art) return null;
+  const m = r.art.match(/Thomann (\d+)/), q = m ? m[1] : r.art.replace(/^(Sommer Cable|ProCase) /, '');
+  return { href: base + encodeURIComponent(q), t: tr('bei {0} suchen').replace('{0}', r.shop) };
+}
+const askKeys = () => { const s = new Set(); state.items.forEach(it => { if (it.kind === 'device' && it.ask && !it.owned) s.add('dev_' + it.id); if (it.kind === 'shelf') it.devs.forEach(o => { if (o.ask && !o.owned) s.add('sdev_' + (o.id || it.id + '_' + o.x)); }); }); return s; };
+// Kaufteile, die man selbst bestellt: ohne Teile angefragter Blenden (Bausatz/montiert) und ohne angefragte Geräte
+function buyRows(rows) {
+  const off = new Set(state.items.filter(it => makeOf(it) && makeOf(it) !== 'diy').map(it => it.id)), ask = askKeys();
+  return rows.map(r => { if (ask.has(r.key)) return null; let q = 0; (r.by || new Map([['', r.qty]])).forEach((v, k) => { if (!off.has(k)) q += v; }); return q ? (q === r.qty ? r : { ...r, qty: q }) : null; }).filter(Boolean);
+}
+const rowLi = (r, q = r.qty) => { const L2 = shopLink(r); return `<li><span class="q">${q}×</span><span>${esc(r.n)}<small>${esc(r.art || tr('Art.-Nr. offen'))}${r.shop && r.shop !== 'Offen' ? ' · ' + esc(r.shop) : ''}${L2 ? ` · <a href="${esc(L2.href)}" target="_blank" rel="noopener">${esc(L2.t)}</a>` : ''}</small></span><span class="p">${r.own ? '—' : r.price != null ? EUR.format(r.price * q) : '—'}</span></li>`; };
+const rowsOf = (rows, k) => rows.filter(r => r.by && r.by.has(k) && !/^s?dev_/.test(r.key)).map(r => rowLi(r, r.by.get(k))).join('');
+const ovItems = () => [...sideItems('front'), ...sideItems('rear')];
+function renderOverview(L) {
+  const p = state.project, c = state.case, ct = CASES[c.type], coll = collisions().length, rows = bom(), rear = c.rear || state.items.some(i => i.side === 'rear');
+  $('#overview').innerHTML = `
+    <dl class="facts">
+      <dt>Projekt</dt><dd><b data-noi18n>${esc(p.name || tr('ohne Namen'))}</b></dd>
+      ${p.client ? `<dt>Kunde</dt><dd>${esc(p.client)}</dd>` : ''}
+      <dt>Case</dt><dd>${esc(ct.n)} · ${c.he} HE · ${c.depth} mm${c.rear ? ` · Schiene hinten bei ${c.railRear} mm` : ''}</dd>
+      <dt>Belegung</dt><dd>vorn ${fmtN(L.front)} HE · hinten ${fmtN(L.rear)} HE${coll ? ` · <span style="color:var(--danger)">${coll} Kollision${coll > 1 ? 'en' : ''}</span>` : ''}</dd>
+      ${p.note ? `<dt>Notiz</dt><dd>${esc(p.note)}</dd>` : ''}
+      <dt>Gewicht</dt><dd>${esc(kgTxt(weightOf(rows)))}</dd>
+      <dt>Stand</dt><dd>${new Date().toLocaleDateString(LOC)}</dd>
+    </dl>
+    <div class="views2">
+      <figure><div class="mini">${stillSVG(L, 'front', 'o')}</div><figcaption>Vorderansicht</figcaption></figure>
+      ${rear ? `<figure><div class="mini">${stillSVG(L, 'rear', 'or')}</div><figcaption>Rückansicht (seitenverkehrt)</figcaption></figure>` : ''}
+      <figure><div class="mini">${stillSVG(L, 'side', 'os')}</div><figcaption>Seitenansicht mit Einbautiefen</figcaption></figure>
+    </div>
+    <p class="hint">Die 3D-Ansicht mit verlegten Kabeln steht in Schritt 3 (Verkabelung).</p>`;
+  renderOvModules(L, rows); renderOvCase(rows); renderOvDevices(rows); renderOvSmall(rows); renderOvRequest();
+}
+function renderOvModules(L, rows) {
+  const list = ovItems().filter(it => !isDev(it)), wr = wireRows();
+  $('#ovModules').innerHTML = list.length ? `<div class="ovmods">${list.map((it, n) => {
+    const y = CW + it.pos * HE, crop = `${CW - 3} ${(y - 3).toFixed(2)} ${W19 + 6} ${(it.he * HE + 6).toFixed(2)}`, m = makeOf(it);
+    const cons = modCons(it), byK = new Map(); cons.forEach(x => { const g = byK.get(x.k) || { k: x.k, lbls: [] }; g.lbls.push(x.lbl); byK.set(x.k, g); });
+    const wires = wr.filter(r => !r.broken && ((r.A.item && r.A.item.id === it.id) || (r.B.item && r.B.item.id === it.id))).length;
+    const parts = rowsOf(rows, it.id);
+    let h = `<article class="ovmod"><header><b>${esc(title(it))}</b><span class="pos">${heRange(it)} · ${sideTxt(it)}</span>${m ? `<span class="badge${m !== 'diy' ? ' o' : ''}">${esc(m === 'diy' ? tr('Selbstbau') : tr('Preis auf Anfrage'))}</span><span class="seg" role="group" aria-label="Fertigung ${esc(title(it))}">${MAKE.map(([k, t]) => `<button type="button" data-make="${it.id}:${k}" aria-pressed="${m === k}">${t}</button>`).join('')}</span>` : ''}</header>
+      <div class="face">${stillSVG(L, it.side === 'rear' ? 'rear' : 'front', 'm' + n, crop)}</div>`;
+    if (parts) h += `<p class="ovsub">Teile</p><ul class="ovlist">${parts}</ul>`;
+    if (it.kind === 'shelf' && it.devs.length) h += `<p class="ovsub">Inhalt</p><ul class="ovlist">${it.devs.map(o => `<li><span class="q">1×</span><span>${esc(devOf(o.dev).n)}<small>${esc(fitTxt(devOf(o.dev)))}</small></span><span class="p"></span></li>`).join('')}</ul>`;
+    if (byK.size) h += `<p class="ovsub">Stecker · Anschluss hinten</p><ul class="ovlist">${[...byK.values()].map(g => `<li><span class="q">${g.lbls.length}×</span><span>${esc(CON[g.k].n)}<small>${esc(termTxt(g.k))}${g.lbls.filter(Boolean).length ? ' · ' + esc(g.lbls.filter(Boolean).join(', ')) : ''}</small></span><span class="p">${isPower(g.k) ? '<span class="badge o">230/400 V</span>' : ''}</span></li>`).join('')}</ul>`;
+    if (wires) h += `<p class="hint">${wires} Kabel aus der Verkabelung (Kabelliste unten).</p>`;
+    const acts = [];
+    if (it.kind === 'cpanel') acts.push(`<button type="button" class="btn sm" data-ovact="dxf:${it.id}">DXF Ausschnitte + Text</button>`, `<button type="button" class="btn sm" data-ovact="dxftxt:${it.id}">DXF nur Text (Gravur)</button>`, `<button type="button" class="btn sm" data-ovact="pdf:${it.id}">Bohrschablone PDF 1:1</button>`);
+    if (it.kind === 'label') acts.push(`<button type="button" class="btn sm" data-ovact="label:${it.id}">Beschriftung als PDF</button>`);
+    if (acts.length) h += `<div class="ovacts">${acts.join('')}</div>`;
+    if (m && m !== 'diy') h += `<p class="hint">Wird bei Rack Manufaktur angefragt (${esc(MAKE_TXT[m])}); die Teile fallen aus den Bezugsquellen. Preis auf Anfrage.</p>`;
+    return h + '</article>';
+  }).join('')}</div>` : '<p class="hint">Noch keine Module im Rack.</p>';
+}
+function renderOvCase(rows) {
+  const c = state.case, ct = CASES[c.type], parts = rowsOf(rows, 'case');
+  $('#ovCase').innerHTML = `<p class="hint">${esc(ct.n)} · ${c.he} HE · ${c.depth} mm${ct.outer ? ' · ' + tr('Außenmaß ca. {0}').replace('{0}', ct.outer(c.he)) : ''}</p>${parts ? `<ul class="ovlist">${parts}</ul>` : ''}`;
+}
+function devLine(d, name, where, key, owned, ask, rows) {
+  const r = rows.find(x => x.key === key) || {}, st = owned ? 'own' : ask ? 'ask' : 'buy', L2 = shopLink({ ...r, url: d && d.url });
+  return `<li><span class="q">1×</span><span>${esc(name)}<small>${esc(where)}${d && d.art ? ' · ' + esc(d.mk + ' ' + d.art) : ''}${L2 ? ` · <a href="${esc(L2.href)}" target="_blank" rel="noopener">${esc(L2.t)}</a>` : ''}</small>
+    <span class="seg" role="group" aria-label="Beschaffung ${esc(name)}">${[['buy', 'Selbst beschaffen'], ['ask', 'Anfragen'], ['own', 'Vorhanden']].map(([k, t]) => `<button type="button" data-proc="${key}:${k}" aria-pressed="${st === k}">${t}</button>`).join('')}</span></span>
+    <span class="p">${st === 'buy' && d && d.price != null ? EUR.format(d.price) : st === 'ask' ? esc(tr('auf Anfrage')) : '—'}</span></li>`;
+}
+function renderOvDevices(rows) {
+  const rack = [], shelf = [], own = [];
+  ovItems().forEach(it => {
+    const where = `${heRange(it)} · ${sideTxt(it)}`;
+    if (it.kind === 'device') rack.push(devLine(it.dev && devOf(it.dev), it.name || 'Gerät', `${where} · ${fmtHE(it.he)}${it.rearFix ? ' · ' + tr('hinten verschraubt') : ''}`, 'dev_' + it.id, it.owned, it.ask, rows));
+    if (it.kind === 'custom') own.push(rowLi(rows.find(r => r.by && r.by.has(it.id)) || { n: it.name, qty: 1 }, 1));
+    if (it.kind === 'shelf') it.devs.forEach(o => { const d = devOf(o.dev); shelf.push(devLine(d, d.n, `${where} · ${shelfOf(it).short}`, 'sdev_' + (o.id || it.id + '_' + o.x), o.owned, o.ask, rows)); });
+  });
+  const grp = (h, l) => l.length ? `<div class="ovgrp"><p class="ovsub">${h}</p><ul class="ovlist">${l.join('')}</ul></div>` : '';
+  $('#ovDevices').innerHTML = (grp('Im Rack verschraubt', rack) + grp('In Rackwanne oder Rackkit', shelf) + grp('Eigene Elemente', own)) || '<p class="hint">Keine Geräte im Rack.</p>';
+}
+function renderOvSmall(rows) {
+  const w = rowsOf(rows, 'wire'), s = rowsOf(rows, 'small'), n = state.wires.length;
+  $('#ovSmall').innerHTML = (w ? `<p class="ovsub">Kabel und Kabelstecker</p><ul class="ovlist">${w}</ul>` : `<p class="hint">${n ? 'Kabel ohne Stücklistenposition.' : 'Noch keine Verbindungen – in Schritt 3 verkabeln.'}</p>`)
+    + (s ? `<p class="ovsub">Kleinmaterial</p><ul class="ovlist">${s}</ul>` : '')
+    + (n ? `<p class="hint">${n} Verbindung${n > 1 ? 'en' : ''} – Details in der Kabelliste unten.</p>` : '');
+}
+function renderOvRequest() {
+  const mods = ovItems().filter(it => makeOf(it) && makeOf(it) !== 'diy'), devs = [];
+  state.items.forEach(it => { if (it.kind === 'device' && it.ask && !it.owned) devs.push(it.name || 'Gerät'); if (it.kind === 'shelf') it.devs.forEach(o => { if (o.ask && !o.owned) devs.push(devOf(o.dev).n); }); });
+  $('#ovRequest').innerHTML = mods.length || devs.length
+    ? `<ul class="ovlist">${mods.map(it => `<li><span class="q">1×</span><span>${esc(title(it))}<small>${esc(MAKE_TXT[makeOf(it)])} · ${heRange(it)} · ${sideTxt(it)}</small></span><span class="p">${esc(tr('auf Anfrage'))}</span></li>`).join('')}${devs.map(n => `<li><span class="q">1×</span><span>${esc(n)}<small>${esc(tr('Gerät anfragen'))}</small></span><span class="p">${esc(tr('auf Anfrage'))}</span></li>`).join('')}</ul>
+      <p class="hint">Preis auf Anfrage. Das Senden der Anfrage direkt aus dem Konfigurator folgt; bis dahin die Projektdatei speichern.</p>`
+    : '<p class="hint">Nichts angefragt. Bei einer Blende „Bausatz anfragen“ oder „Montiert anfragen“ wählen, bei einem Gerät „Anfragen“.</p>';
+}
+// Arbeitsschritte chronologisch: Bestellen → Blenden bauen → Case → Wannen/Schubladen → Geräte → Verkabeln → Beschriften → Prüfen
+function notesData() {
+  const base = notesBase(), out = [], items = ovItems(), rows = bom(), c = state.case, ct = CASES[c.type];
+  const shops = orderGroups(buyRows(rows)).filter(([s]) => s !== 'Vorhanden');
+  if (shops.length) out.push({ ph: 'order', h: 'Kaufteile bestellen', t: 'Nach Lieferant gruppiert, siehe Bezugsquellen. Preise und Verfügbarkeit vor der Bestellung prüfen; „Offen“ = Lieferant noch frei wählbar.', map: shops.map(([s, l]) => `${s}: ${l.length} Pos.`).join(' · ') });
+  const req = items.filter(it => makeOf(it) && makeOf(it) !== 'diy'), ask = [];
+  state.items.forEach(it => { if (it.kind === 'device' && it.ask && !it.owned) ask.push(it.name || 'Gerät'); if (it.kind === 'shelf') it.devs.forEach(o => { if (o.ask && !o.owned) ask.push(devOf(o.dev).n); }); });
+  if (req.length || ask.length) out.push({ ph: 'order', h: 'Bei Rack Manufaktur anfragen', t: 'Preis auf Anfrage. Angefragte Blenden kommen als Bausatz bzw. montiert; ihre Teile stehen nicht in den Bezugsquellen.', map: [...req.map(it => `${title(it)}: ${tr(MAKE_TXT[makeOf(it)])}`), ...ask.map(n => `${n}: ${tr('anfragen')}`)].join(' · ') });
+  base.filter(n => n.ph === 'panel').forEach(n => { const it = items.find(i => i.id === n.id), m = it ? makeOf(it) : 'diy'; if (m === 'built') return; out.push(m === 'kit' ? { ...n, h: `${n.h} · ${tr('Bausatz')}` } : n); });
+  items.filter(it => it.kind === 'sysboxx' && makeOf(it) !== 'built').forEach(it => out.push({ ph: 'panel', id: it.id, h: `${title(it)} · ${heRange(it)} · ${sideTxt(it)}${makeOf(it) === 'kit' ? ' · ' + tr('Bausatz') : ''}`,
+    t: 'Gehäuse-Bausatz nach Sommer-Anleitung montieren: Profile, Seitenteile mit Rackohr, Gewindestreifen und Erdungssatz; bei mehreren Reihen Verbindungsprofile dazwischen. Frontbleche wie in der Ansicht von links einsetzen und mit M2,5-Senkschrauben befestigen, Einbaustecker und D-Einsätze vorher einbauen.',
+    map: it.rows.map((row, r) => `${tr('Reihe')} ${r + 1}: ${row.map(p => sbxP(p.k).art).join(', ') || '—'}${12 - sbxUsed(row) ? ` + ${sbxFill(12 - sbxUsed(row)).map(k => sbxP(k).art).join(', ')}` : ''}`).join(' · ') }));
+  items.filter(it => makeOf(it) && makeOf(it) !== 'built').forEach(it => {
+    const cs = modCons(it); if (!cs.length) return;
+    const g = new Map(); cs.forEach(x => { const t = termTxt(x.k); if (!g.has(t)) g.set(t, []); g.get(t).push(`${CON[x.k].s}${x.lbl ? ' ' + x.lbl : ''}`); });
+    out.push({ ph: 'panel', drill: cs.some(x => !conRear(x.k) || conRear(x.k).term === 'solder'), h: `Anschlüsse · ${title(it)}`,
+      t: 'Rückseiten der Einbaustecker vorbereiten: löten, schrauben oder klemmen nach Anschlussart; gesteckte Stecker brauchen nur das Kabel aus der Verkabelung. Belegung vor dem Löten mit den Geräten abgleichen, Schrumpfschlauch über die Lötstellen.',
+      map: [...g.entries()].map(([t, l]) => `${t}: ${l.join(', ')}`).join(' · ') });
+  });
+  const cs = [`${ct.n}, ${c.he} HE, Einbautiefe ${c.depth} mm.`];
+  if (c.rear && ct.rear === 'opt') cs.push(`Hintere Rackschiene einbauen und auf ${c.railRear} mm ab Frontschiene einstellen.`);
+  else if (c.rear) cs.push(`Hintere Rackschiene auf ${c.railRear} mm ab Frontschiene prüfen bzw. einstellen.`);
+  if (ct.rail === 'steel' || ct.rail === 'hole') cs.push('Käfigmuttern an den Positionen der Module setzen.');
+  if (ct.rail === 'alu' || ct.rail === 'rss') cs.push('Stufenlose Schiene: Module nach Ansicht ausrichten, Gleitmuttern bzw. Geräteschrauben bereitlegen.');
+  out.push({ ph: 'case', h: 'Case vorbereiten', t: cs.join(' ') });
+  out.push(...base.filter(n => n.ph === 'shelf'));
+  const devs = items.filter(it => it.kind === 'device' || it.kind === 'custom');
+  if (devs.length) out.push({ ph: 'dev', h: 'Geräte einbauen', t: 'Von unten nach oben einsetzen, schwere Geräte nach unten. Je Gerät vier Geräteschrauben, Rackohren nicht verspannen; Lüftungsöffnungen frei halten.', map: devs.map(it => `${heRange(it)} ${sideTxt(it)}: ${it.name || title(it)}`).join(' · ') });
+  out.push(...base.filter(n => n.ph === 'dev' || n.ph === 'wire' || n.ph === 'label'));
+  const power = items.filter(it => makeOf(it) && makeOf(it) !== 'built').flatMap(it => modCons(it).filter(x => isPower(x.k)).map(x => `${title(it)}: ${CON[x.k].s}${x.lbl ? ' ' + x.lbl : ''}`));
+  if (power.length) out.push({ ph: 'test', drill: true, h: 'Elektrische Prüfung durch eine Elektrofachkraft', t: 'Netzführende Blenden vor der ersten Inbetriebnahme von einer Elektrofachkraft prüfen lassen: Sichtprüfung, Schutzleiterwiderstand, Isolationswiderstand, Polarität bzw. Drehfeld, Zugentlastung. Prüfung nach DIN VDE 0701-0702 bzw. DGUV Vorschrift 3 im Prüfprotokoll dokumentieren, Prüfplakette anbringen.', map: power.join(' · ') });
+  out.push({ ph: 'test', h: 'Funktion und Mechanik prüfen', t: 'Alle Rack- und Geräteschrauben nachziehen. Signalverbindungen laut Kabelliste mit einem Kabeltester auf Durchgang und Belegung prüfen. Kabel zugentlastet, nicht gequetscht; Deckel lassen sich schließen. Gewicht und Tragegriffe prüfen.' });
+  return PHASES.flatMap(([k]) => out.filter(n => n.ph === k));
+}
 function renderNotes() {
   const n = notesData(), W = weightOf(bom());
-  const kgLi = `<li class="kgnote"><b>Gesamtgewicht ${esc(kgTxt(W))}</b>Case, Module, Zubehör und Geräte laut Stückliste, auch vorhandene Geräte.${W.miss.length ? ` Ohne Gewicht: ${esc(W.miss.slice(0, 6).map(r => r.n).join(', '))}${W.miss.length > 6 ? ' …' : ''}.` : ''} <button type="button" class="btn sm" data-kgcsv>Gewichte-Liste (CSV)</button></li>`;
-  $('#notes').innerHTML = kgLi + (n.length ? n.map(x => `<li class="${x.drill ? 'drillnote' : ''}"><b>${esc(x.h)}</b>${esc(x.t)}${x.map ? `<span class="map">${esc(x.map)}</span>` : ''}</li>`).join('') : '<li>Keine Arbeitsschritte. Steckerfelder, Rackwannen und Beschriftungen erscheinen hier.</li>');
+  const li = x => `<li class="${x.drill ? 'drillnote' : ''}"><b>${esc(x.h)}</b>${esc(x.t)}${x.map ? `<span class="map">${esc(x.map)}</span>` : ''}</li>`;
+  $('#notes').innerHTML = PHASES.map(([k, h]) => { const l = n.filter(x => x.ph === k); return l.length ? `<li class="${k}"><h3>${h}</h3><ul class="notes">${l.map(li).join('')}</ul></li>` : ''; }).join('')
+    + `<li><h3>Gewicht</h3><ul class="notes"><li class="kgnote"><b>Gesamtgewicht ${esc(kgTxt(W))}</b>Case, Module, Zubehör und Geräte laut Stückliste, auch vorhandene Geräte.${W.miss.length ? ` Ohne Gewicht: ${esc(W.miss.slice(0, 6).map(r => r.n).join(', '))}${W.miss.length > 6 ? ' …' : ''}.` : ''} <button type="button" class="btn sm" data-kgcsv>Gewichte-Liste (CSV)</button></li></ul></li>`;
   $('#labelPdfAll').disabled = !state.items.some(i => i.kind === 'label');
 }
 const HINTS = {
@@ -4521,7 +4803,7 @@ const W_PINS = {
 // Verbindungen ausgewertet: Kabel, Länge, Meterware und Kabelstecker zum Selbstkonfektionieren (Stückliste, Fertigung, Kabelliste)
 function wireRows() {
   const idx = new Map(); wireEnds().forEach(g => g.ports.forEach(p => idx.set(p.key, p)));
-  return state.wires.map((w, i) => {
+  return (state.wires || []).map((w, i) => {
     const A = idx.get(w.a), B = idx.get(w.b), no = i + 1;
     if (!A || !B) return { w, no, broken: true };
     const ck = wireCheck(A, B), cable = w.cable && WIRE.cables && WIRE.cables[w.cable] ? { id: w.cable, ...WIRE.cables[w.cable] } : null;
@@ -5167,7 +5449,7 @@ function renderSoft() {
   renderNotes();
   const B = renderBom(); renderSummary(L, B);
   if (state.step === 3) renderWiring();
-  if (state.step === 4) { renderOrders(B.rows); renderOverview(L); renderDevList(); renderCables(); }
+  if (state.step === 4) { renderOrders(buyRows(B.rows)); renderOverview(L); renderDevList(); renderCables(); }
   const it = state.items.find(i => i.id === sel);
   $('#inspTag').textContent = it ? `${heRange(it)} · ${sideTxt(it)}` : '';
   if (document.activeElement !== $('#json')) $('#json').value = JSON.stringify(stripped(), null, 1);
@@ -5572,7 +5854,8 @@ async function exportProjectPdf() {
   const notes = notesData();
   if (notes.length) {
     h2('Fertigung');
-    notes.forEach(n => { need(12); para(n.h, 9.5, 'bold'); para(n.t, 8.5); if (n.map) { doc.setTextColor(90); para(n.map, 7.5); doc.setTextColor(0); } y += 2.5; });
+    let ph0 = '';
+    notes.forEach(n => { if (n.ph !== ph0) { ph0 = n.ph; need(14); y += 1.5; para(`${PHASES.findIndex(([k]) => k === n.ph) + 1}. ${tr((PHASES.find(([k]) => k === n.ph) || [, ''])[1])}`, 10.5, 'bold'); y += 1; } need(12); para(n.h, 9.5, 'bold'); para(n.t, 8.5); if (n.map) { doc.setTextColor(90); para(n.map, 7.5); doc.setTextColor(0); } y += 2.5; });
   }
   // Kabelliste
   const cl = cableLines();
@@ -5990,6 +6273,14 @@ document.addEventListener('click', e => {
   if (t.id === 'addDlg') { closeAdd(); return; }   // Klick auf den Hintergrund
   const op = t.closest('[data-open]'); if (op) { openAdd(op.dataset.open); return; }
   if (t.closest('[data-loadfile]')) { $('#fileIn').click(); return; }
+  const mk = t.closest('[data-make]'); if (mk) { const [id, v] = mk.dataset.make.split(':'), it = state.items.find(i => i.id === id); if (it) { it.make = v; renderSoft(); } return; }
+  const pr = t.closest('[data-proc]'); if (pr) {
+    const v = pr.dataset.proc.split(':').pop(), key = pr.dataset.proc.slice(0, -v.length - 1);
+    const set = o => { o.owned = v === 'own'; o.ask = v === 'ask'; };
+    state.items.forEach(it => { if (key === 'dev_' + it.id) set(it); if (it.kind === 'shelf') it.devs.forEach(o => { if (key === 'sdev_' + (o.id || it.id + '_' + o.x)) set(o); }); });
+    renderSoft(); return;
+  }
+  const oa = t.closest('[data-ovact]'); if (oa) { const [a, id] = oa.dataset.ovact.split(':'), it = state.items.find(i => i.id === id); if (!it) return; if (a === 'dxf' || a === 'dxftxt') cpDxf(it, a === 'dxftxt'); if (a === 'pdf') cpPdf(it); if (a === 'label') exportLabels([it]); return; }
   const png = t.closest('[data-png]'); if (png) { exportPng(png.dataset.png === 'view' ? view : png.dataset.png); return; }
   const sf = t.closest('[data-shfree]'); if (sf) { const [id, k] = sf.dataset.shfree.split(':'); const it = state.items.find(i => i.id === id); if (it) { sel = it.id; openAdd('geraete', it.side, it.pos, { id, x: +k }); } return; }
   const fr = t.closest('[data-free]'); if (fr) { openAdd(null, view, +fr.dataset.free); return; }
@@ -5998,7 +6289,7 @@ document.addEventListener('click', e => {
   const cf = t.closest('[data-cfilter]'); if (cf) { caseFilter = cf.dataset.cfilter; renderPicker(); return; }
   const cty = t.closest('[data-ctype]'); if (cty) { setCaseType(cty.dataset.ctype); render(); return; }
   const si = t.closest('[data-selid]'); if (si) { const it = state.items.find(i => i.id === si.dataset.selid); if (it) { sel = it.id; selSlot = null; if (view !== 'side') view = it.side; render(); } return; }
-  const cs = t.closest('[data-copyshop]'); if (cs) { const g = orderGroups(bom()).find(([s]) => s === cs.dataset.copyshop); if (g) copy(orderText(g[0], g[1])); return; }
+  const cs = t.closest('[data-copyshop]'); if (cs) { const g = orderGroups(buyRows(bom())).find(([s]) => s === cs.dataset.copyshop); if (g) copy(orderText(g[0], g[1])); return; }
   if (t.closest('[data-accadd]')) { const inp = t.closest('.row').querySelector('.accNew'); const v = inp.value.trim(); if (!v) return; state.acc.push({ id: uid(), n: v, art: '', qty: 1 }); renderAcc(); renderSoft(); toast('Position hinzugefügt'); return; }
   const sbE = t.closest('[data-sbxedit]'); if (sbE) { const it = state.items.find(i => i.id === sbE.dataset.sbxedit); if (it) sbxToggleEdit(it); return; }
   const sbA = t.closest('[data-sbxadd]');
@@ -6096,7 +6387,7 @@ document.addEventListener('input', e => {
   if (t.dataset.acc) {
     const a = state.acc.find(x => x.id === t.dataset.acc); a.qty = Math.max(0, parseInt(t.value, 10) || 0);
     document.querySelectorAll(`[data-acc="${a.id}"]`).forEach(el => { if (el !== t) el.value = a.qty; });
-    const L = layout(); const B = renderBom(); renderSummary(L, B); if (state.step === 4) renderOrders(B.rows); save(); return;
+    const L = layout(); const B = renderBom(); renderSummary(L, B); if (state.step === 4) renderOrders(buyRows(B.rows)); save(); return;
   }
 });
 // Eigenschaften eines Steckers übernehmen (Loch im D-Steckerfeld oder Stecker im eigenen Steckerfeld)

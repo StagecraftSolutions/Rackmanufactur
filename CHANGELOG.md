@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-11-30 – Step 4 becomes "Overview"
+
+- **"Order & build" is now "Overview"** – the page for building the rack yourself:
+  - Finished **front, rear and side view** without selection frames, plus sign or SYSBOXX pencil (also fixes the blue frame of the selected module in the old overview).
+  - **Modules by panel**, top to bottom: cropped view, parts with shop links, connectors with their rear connection from the library (soldered, screwed, plugged …, mains connectors marked 230/400 V), number of cables, DXF and 1:1 drill template for custom panels, label PDF for label panels.
+  - Per connector panel (D panel, custom panel, SYSBOXX): **build yourself / request kit / request assembled** (price on request). Requested panels leave the sourcing list.
+  - **Case**, **devices by mounting location** (in the rack, in a shelf or kit, own items) with **procure yourself / request / owned**, **cables and small parts**, **request** summary.
+  - **Sourcing** per supplier with links (product page or search at Thomann, Music Store, Sommer Cable, ProCase).
+  - **Build notes in chronological phases:** order → build panels → prepare case → shelves and drawers → mount devices → wire → label → test. New: SYSBOXX assembly, connector rear connections per panel, case preparation, device mounting, electrical test by a qualified electrician (DIN VDE 0701-0702 / DGUV regulation 3) for mains panels, function test. The project PDF uses the same phases.
+  - Full bill of materials, cable list and device connectors as collapsible sections.
+- Fix: a new project had no wire list, which broke the build notes.
+
 ## 2026-11-30 – License: AGPL-3.0
 
 - **The configurator is now licensed under the GNU Affero General Public License v3.0** (was MIT). Free to use and change, also for building racks for your own company; whoever runs a modified version as a website must publish its source code. Services that only talk to the app through an interface (e.g. an order endpoint) are not covered.
