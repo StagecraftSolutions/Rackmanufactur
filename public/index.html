@@ -4854,7 +4854,7 @@ function devPorts(d, base, owner, where, item, depth) {
 function conPort(k, key, owner, where, lbl, item) {
   const c = CON[k]; if (!c || c.nobom || c.g === 'blank' || c.g === 'open') return null;
   const sd = c.sides || {};
-  return { key, item, owner, where, lbl: `${lbl} · ${c.s || c.n}`, front: sd.front || null, mate: sd.rear || null, panel: true, z: portZ(item, 'f', 0) };
+  return { key, item, owner, where, lbl: `${lbl} · ${c.s || c.n}`, front: sd.front || null, mate: sd.rear || null, panel: true, con: k, z: portZ(item, 'f', 0) };
 }
 // alle Anschlusspunkte, gruppiert nach Rackelement bzw. Gerät
 function wireEnds() {
@@ -5095,6 +5095,20 @@ const W3G = 10;   // Rasterweite der Kabelwege (mm)
 const W3 = { wrap: null, r: null, scene: null, cam: null, tgt: null, sph: { th: .55, ph: 1.05, r: 1500 }, sigGeo: '', sigW: '', model: null,
   gItems: null, gPorts: null, gCables: null, gCase: null, ports: [], cables: [], len: new Map(), showCase: true, busy: false, tex: null, ctx: null, fitDone: false, build: 0, route: 0 };
 const PANEL_KINDS = ['dpanel', 'cpanel', 'sysboxx', 'label', 'brush', 'vent', 'blank'];
+// Steckerkörper aus der Library (b3d: Körpermaße aus Herstellerzeichnungen). Teile entlang der Einbauachse, r = Abstand
+// zur Blendenvorderseite (+ hinter der Blende). Kontur rund (d) oder eckig (w × h); fehlt sie, Ersatz aus dem Flansch.
+// Ohne b3d: heller Ersatzkörper (gen), Ende 22 mm wie bisher.
+function conParts(k) {
+  const C = CON[k] || {}, B = C.b3d, F = fpOf(k), fl = { w: F.w, h: F.h };
+  const shape = (o, fb) => o && o.d ? { d: o.d } : o && o.w && o.h ? { w: o.w, h: o.h } : fb;
+  if (!B) return { gen: true, end: 22, parts: [{ r0: -2, r1: 0, ...fl, m: 'flange' }, { r0: 0, r1: 22, d: Math.min(22, fl.w, fl.h), m: 'body' }] };
+  const fh = (B.front && B.front.height) || 2, fd = Math.min(fh, (B.front && B.front.flange) || 2), bd = (B.body && B.body.depth) || 20;
+  const parts = [{ r0: -fd, r1: 0, ...fl, m: 'flange' }];
+  if (fh > fd + .1) parts.push({ r0: -fh, r1: -fd, ...shape(B.front, { w: fl.w * .75, h: fl.h * .75 }), m: 'front' });
+  parts.push({ r0: 0, r1: bd, ...shape(B.body, { w: Math.min(fl.w, 26) * .85, h: Math.min(fl.h, 26) * .85 }), m: 'body' });
+  if (B.rear && B.rear.depth) parts.push({ r0: Math.max(0, B.rear.depth - 6), r1: B.rear.depth + .5, ...shape(B.rear, { w: 9, h: 7 }), m: 'rear' });
+  return { end: Math.max(bd, (B.rear && B.rear.depth) || 0), parts, chk: !!B.chk };
+}
 // Geometriemodell (ohne three.js): Körper mit Texturflächen, Anschlüsse mit Richtung
 function w3Model(groups) {
   const L = layout(), c = state.case, rows = Math.max(c.he, L.maxEnd), RR = +c.railRear || railZ(), D = +c.depth || 450;
@@ -5128,17 +5142,21 @@ function w3Model(groups) {
     if (z1 - z0 > 4) add(it, bx, bx + hw, y0 + .6, y1 - .6, z0, z1, { o: null, b: [V2, [W_RV - bx - hw, y0, hw, h]] });
   });
   // Anschlüsse: Punkt aus der Ansicht, Tiefe aus dem Port, Richtung nach außen (vorn −z, hinten +z)
-  const pts = wirePoints(groups), ports = [];
+  const pts = wirePoints(groups), ports = [], cons = [];
   groups.forEach(g => g.ports.forEach(P => {
     const p = pts.get(P.key); if (!p) return;
     const n = p.v === 'f' ? -1 : 1, x = p.v === 'r' ? W_RV - p.x : p.x, rear = P.item.side === 'rear';
     let z = P.z || 0;
-    if (P.panel) z += n * 22;   // Löt-/Schraubseite hinter der Blende
+    if (P.panel && P.con) {   // Einbaustecker: Körper aus der Library, Kabel setzt am Ende der Löt-/Klemm-/Steckseite an
+      const B = conParts(P.con), zF = rear ? RR + T : -T, s = rear ? -1 : 1;   // Blendenvorderseite, Richtung „hinter die Blende“
+      cons.push({ id: P.item.id, k: P.con, x, y: p.y, zF, s, ...B });
+      z = zF + s * (B.end + 2);
+    } else if (P.panel) z += n * 22;
     else if (P.item.kind !== 'shelf' && ((n < 0 && !rear) || (n > 0 && rear))) z += n * T;   // vor der Frontplatte
     ports.push({ key: P.key, P, x, y: p.y, z, n });
   }));
   const zMin = -40, zMax = Math.max(D, ...boxes.map(b => b.z1)) + 10;
-  return { boxes, ports, rows, D, RR, zMin, zMax, yTop: CW, yBot: CW + rows * HE, he: c.he };
+  return { boxes, ports, cons, rows, D, RR, zMin, zMax, yTop: CW, yBot: CW + rows * HE, he: c.he };
 }
 // Raster mit Hindernissen
 function w3Grid(M) {
@@ -5156,6 +5174,11 @@ function w3Grid(M) {
     }
   };
   M.boxes.forEach(b => { if (!b.pass) mark(b.x0, b.x1, b.y0, b.y1, b.z0, b.z1); });
+  // Steckerkörper hinter der Blende sind Hindernisse (Kabel laufen außen herum, nicht durch)
+  (M.cons || []).forEach(c => c.parts.filter(q => q.r1 > 0).forEach(q => {
+    const w = q.d || q.w, h = q.d || q.h, za = c.zF + c.s * Math.max(0, q.r0), zb = c.zF + c.s * q.r1;
+    mark(c.x - w / 2, c.x + w / 2, c.y - h / 2, c.y + h / 2, Math.min(za, zb), Math.max(za, zb), 1);
+  }));
   // Schienen (vorn, ggf. hinten) – nur in der Höhe des Cases
   const yR = [CW, CW + M.he * HE];
   [[CW, CW + EAR], [W_RV - CW - EAR, W_RV - CW]].forEach(([a, b]) => { mark(a, b, ...yR, -3, 2, 1); if (state.case.rear) mark(a, b, ...yR, M.RR - 2, M.RR + 3, 1); });
@@ -5275,6 +5298,18 @@ function w3Build(THREE, groups) {
     }
     if (body && !b.plain) m.renderOrder = 0;
   });
+  // Einbaustecker als Körper (Library b3d): Flansch und Überstand metallisch, Körper dunkel, Rückseitenbuchse grau; ohne Maße hell
+  const CM = { flange: new THREE.MeshLambertMaterial({ color: 0xa9b0b8 }), front: new THREE.MeshLambertMaterial({ color: 0x8e959d }),
+    body: new THREE.MeshLambertMaterial({ color: 0x2a2e34 }), rear: new THREE.MeshLambertMaterial({ color: 0x5d6873 }),
+    gen: new THREE.MeshLambertMaterial({ color: 0xc9ced4, transparent: true, opacity: .45, depthWrite: false }) };
+  (M.cons || []).forEach(c => c.parts.forEach(q => {
+    const len = Math.abs(q.r1 - q.r0); if (len <= .05) return;
+    const geo = q.d ? new THREE.CylinderGeometry(q.d / 2, q.d / 2, len, 28) : new THREE.BoxGeometry(q.w, q.h, len);
+    if (q.d) geo.rotateX(Math.PI / 2);
+    const m = new THREE.Mesh(geo, c.gen ? CM.gen : CM[q.m]);
+    m.position.set(w3X(c.x), Y(c.y), -(c.zF + c.s * (q.r0 + q.r1) / 2));
+    m.userData = { item: c.id, con: c.k }; gI.add(m);
+  }));
   // Case: Wände, Boden, Deckel halbtransparent, Schienen dunkel
   const shell = new THREE.MeshLambertMaterial({ color: 0x9aa6b4, transparent: true, opacity: .13, depthWrite: false, side: THREE.DoubleSide });
   const cEdge = new THREE.LineBasicMaterial({ color: 0x5b6573, transparent: true, opacity: .7 });

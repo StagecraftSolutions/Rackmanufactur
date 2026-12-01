@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-01 – 3D connectors from the library
+
+- **Panel connectors as 3D bodies:** the 3D view (step 3) now draws every panel connector from the library's body dimensions (`b3d`, from manufacturer drawings): flange and front protrusion, body behind the panel and, for plugged connectors, the rear socket – round or rectangular, also for rear-mounted panels. Connectors without dimensions get a light placeholder body.
+- **Cables start at the real end of the connector** (end of solder cups, terminals or rear socket) instead of a fixed 22 mm behind the panel; the bodies are obstacles for cable routing.
+- Existing projects show the bodies after updating the library version in the project.
+
 ## 2026-12-01 – Requests to Rack Manufaktur
 
 - **"Send request …"** in the overview: panels as kit or assembled, requested devices and the new rack services **"Assemble rack"** and **"Wire rack"** go to the order page of TD Solutions (`order.stagecraft.solutions`). A dialog shows what is transferred (project file without "client" and "note", requests, BOM, cable list, DXF of requested custom panels) and asks for consent; contact details are entered only on the order page. If the endpoint cannot be reached, the dialog says so and suggests saving the project file.
