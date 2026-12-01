@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-01 – Requests to Rack Manufaktur
+
+- **"Send request …"** in the overview: panels as kit or assembled, requested devices and the new rack services **"Assemble rack"** and **"Wire rack"** go to the order page of TD Solutions (`order.stagecraft.solutions`). A dialog shows what is transferred (project file without "client" and "note", requests, BOM, cable list, DXF of requested custom panels) and asks for consent; contact details are entered only on the order page. If the endpoint cannot be reached, the dialog says so and suggests saving the project file.
+- Open request format **`rackmanufaktur-request` v1** in [docs/request-v1.md](docs/request-v1.md); the endpoint is a separate private program. `?order=<url>` points the configurator to another endpoint (`?order=default` resets).
+- Privacy policy: new section on the request; the open-source site is run privately by Marcel Seerig (imprint and privacy policy adjusted). CSP in `.htaccess` allows `order.stagecraft.solutions`.
+
 ## 2026-11-30 – Step 4 becomes "Overview"
 
 - **"Order & build" is now "Overview"** – the page for building the rack yourself:

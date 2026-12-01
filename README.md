@@ -108,9 +108,13 @@ node scripts/i18n.mjs import
 | `public/assets/vendor/` | jsPDF 2.5.1 (MIT) |
 | `scripts/` | translation tools |
 
-The public instance runs as a Docker container on Stagecraft Solutions' own server; the deployment setup is not part of this repository. The old address td-media.eu/rackwerk redirects (301) to rack.stagecraft.solutions; that redirect lives in the td-media.eu website repository.
+The public instance runs as a Docker container on its own server; the deployment setup is not part of this repository. The old address td-media.eu/rackwerk redirects (301) to rack.stagecraft.solutions; that redirect lives in the td-media.eu website repository.
 
-The public instance is run by Stagecraft Solutions (represented by Marcel Seerig), Chemnitz, on its own server; no cookies, no tracking, no third-party services. If you host your own instance, replace `impressum.html` and `datenschutz.html` with your own legal pages.
+The public instance is run privately by Marcel Seerig, Chemnitz (open-source project, no company), on its own server; no cookies, no tracking, no third-party services. If you host your own instance, replace `impressum.html` and `datenschutz.html` with your own legal pages.
+
+## Requests to Rack Manufaktur (order endpoint)
+
+In the overview, panels can be requested as a kit or assembled, devices can be requested, and the rack can be booked as "assemble" and "wire". "Send request …" shows what will be transferred, asks for consent and sends the project to the order endpoint of **TD Solutions** (`https://order.stagecraft.solutions/v1/requests`), then opens the order page where the contact details are entered. The endpoint is a separate, private program; the interface is public: format `rackmanufaktur-request` v1, see [docs/request-v1.md](docs/request-v1.md). Other endpoint for tests: `index.html?order=http://localhost:56434/v1/requests` (`?order=default` resets).
 
 ## Code structure (`public/index.html`)
 

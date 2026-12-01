@@ -762,6 +762,10 @@ td input.shop { min-width: 110px; }
 .libnote small { display: block; color: var(--muted); }
 .libnote .libico { font-size: 18px; color: var(--accent); }
 dialog.add.libdlg { width: min(640px, calc(100vw - 32px)); }
+dialog.add.reqdlg { width: min(680px, calc(100vw - 32px)); }
+#reqBody .actions { display: flex; gap: 8px; justify-content: flex-end; }
+#reqBody label.check { align-items: flex-start; }
+#reqBody label.check input { margin-top: 3px; }
 .libinfo { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0 0 12px; font-size: 13px; }
 .libinfo dt { color: var(--muted); }
 .libinfo dd { margin: 0; overflow-wrap: anywhere; }
@@ -1018,6 +1022,10 @@ dialog.add.libdlg { width: min(640px, calc(100vw - 32px)); }
   <div class="dlg-head"><h2 id="cpTitle">Eigenes Steckerfeld</h2><button type="button" class="dlg-close" data-cpclose aria-label="Schließen">×</button></div>
   <div class="dlg-body" id="cpBody"></div>
 </dialog>
+<dialog class="add reqdlg" id="reqDlg" aria-labelledby="reqTitleH">
+  <div class="dlg-head"><h2 id="reqTitleH">Anfrage senden</h2><button type="button" class="dlg-close" data-reqact="close" aria-label="Schließen">×</button></div>
+  <div class="dlg-body" id="reqBody"></div>
+</dialog>
 <dialog class="add libdlg" id="libDlg" aria-labelledby="libTitleH">
   <div class="dlg-head"><h2 id="libTitleH">Stagecraft Library</h2><button type="button" class="dlg-close" data-libact="close" aria-label="Schließen">×</button></div>
   <div class="dlg-body" id="libBody"></div>
@@ -1052,9 +1060,11 @@ document.documentElement.lang = LANG;
   "· 1-mm-Schritte statt 0,5-HE-Raster": "· 1 mm steps instead of the 0.5 U grid",
   "· bestückt:": "· fitted:",
   "· Gewicht fehlt": "· weight missing",
+  "· laut Kabelliste aus Schritt 3": "· per the cable list from step 3",
   "· Linie antippen zeigt die Verbindung in der Liste.": "· Tap a line to show the connection in the list.",
   "· Maße am Gerät prüfen": "· check dimensions on the device",
   "· Maße prüfen": "· check dimensions",
+  "· Module und Geräte ins Case einbauen": "· fit modules and devices into the case",
   "· nicht bestellen": "· do not order",
   "· nur von vorn einbaubar": "· front mounting only",
   "· Platzhalter": "· placeholder",
@@ -1074,6 +1084,7 @@ document.documentElement.lang = LANG;
   "„Warenkorb“ = Preis aus deiner Liste. „Webpreis 11/2026“ = Händlerpreis aus der Recherche; vor der Bestellung prüfen. Art.-Nr., Lieferant und leere Preise kannst du direkt eintragen, sie bleiben in diesem Browser gespeichert.": "“Cart” = price from your list. “Web price 11/2026” = dealer price from research; check before ordering. You can enter part no., supplier and missing prices directly; they are stored in this browser.",
   "({0} liegen dem Case bei)": "({0} included with the case)",
   "({0} Position{1} ohne Gewicht)": "({0} item(s) without weight)",
+  "({0}). Danach öffnet sich die Bestellseite; dort gibst du deine Kontaktdaten ein und schickst die Anfrage ab. Preis auf Anfrage, unverbindlich.": "({0}). The order page then opens; enter your contact details there and send the request. Price on request, non-binding.",
   "({2}). Jetzt den zweiten Anschluss antippen – grün umrandet passt direkt, blass passt nicht. Nochmal antippen hebt die Auswahl auf.": "({2}). Now tap the second port – a green outline fits directly, faded ones do not fit. Tap again to clear the selection.",
   "(andere Seite als Platzhalter)": "(other side as placeholder)",
   "(auch im Projektordner)": "(also in the project folder)",
@@ -1157,6 +1168,7 @@ document.documentElement.lang = LANG;
   "3D-Bibliothek (three.js) konnte nicht geladen werden.": "The 3D library (three.js) could not be loaded.",
   "ab {0} mm von links": "from {0} mm from the left",
   "ab Oberkante (mm)": "from top edge (mm)",
+  "Abbrechen": "Cancel",
   "Abstand auf D-Raster": "Spacing on D grid",
   "Abstand links in mm": "Distance from left in mm",
   "Abstand von der linken Innenkante in mm. Geräte bündig zur Vorderkante ausrichten und mit Kabelbinder oder Schrauben sichern.": "Distance from the left inner edge in mm. Align devices flush with the front edge and secure with cable ties or screws.",
@@ -1186,6 +1198,8 @@ document.documentElement.lang = LANG;
   "anderes Ende in der anderen Ansicht": "other end in the other view",
   "ändern": "change",
   "Anfrage": "Request",
+  "Anfrage senden": "Send request",
+  "Anfrage senden …": "Send request …",
   "Anschluss fehlt": "Port missing",
   "Anschluss ist schon verbunden": "Port is already connected",
   "Anschluss ist schon verbunden – Verbindung in der Liste rechts löschen, um ihn neu zu verbinden": "Port is already connected – delete its connection in the list to connect it again",
@@ -1252,6 +1266,7 @@ document.documentElement.lang = LANG;
   "Blende": "Panel",
   "Blende hinten an die Rückschiene, Front nach hinten.": "Panel on the rear rail, front facing backwards.",
   "Blenden": "Panels",
+  "Blenden als Bausatz oder montiert": "Panels as kit or assembled",
   "Blendenkontur, Ausschnitte und Texte auf getrennten Ebenen (PANEL, CUT, ENGRAVE)": "Panel outline, cutouts and texts on separate layers (PANEL, CUT, ENGRAVE)",
   "Bohrschablone 1:1 · {0} · Vorderseite · Maße in mm ab linker Blendenkante und Oberkante · drucken mit „Tatsächliche Größe“ (100 %) und am Kontrollmaß prüfen": "Drill template 1:1 · {0} · front · dimensions in mm from the left panel edge and the top edge · print at \"Actual size\" (100 %) and check the control dimension",
   "Bohrschablone PDF (1:1)": "Drill template PDF (1:1)",
@@ -1261,19 +1276,26 @@ document.documentElement.lang = LANG;
   "Bürstenblende": "Brush panel",
   "Case": "Case",
   "Case-Artikel / Notiz": "Case part / note",
+  "Case, Belegung, alle Module und Geräte (Projektdatei ohne die Felder „Kunde“ und „Notiz“)": "Case, layout, all modules and devices (project file without the fields “client” and “note”)",
   "Cinch: Stift Signal, Hülse Schirm": "RCA: pin signal, sleeve shield",
   "CSV": "CSV",
   "D-Einsätze {0} einbauen, je 2 × M3.": "Mount D inserts {0}, 2 × M3 each.",
+  "Das wird übertragen": "What will be transferred",
   "Datei ist keine gültige Rack Manufaktur-Projektdatei": "File is not a valid Rack Manufaktur project file",
   "Datei konnte nicht gelesen werden": "File could not be read",
   "Datenschutz": "Privacy",
+  "Datenschutz Bestellseite": "Privacy policy of the order page",
+  "Datenschutz Konfigurator": "Privacy policy of the configurator",
   "Deckel hinten": "Rear lid",
   "Deckel hinten für Rackmodul {0} HE": "Rear lid for rack module {0} U",
   "Deckel vorne": "Front lid",
   "Deckel vorne für Rackmodul {0} HE": "Front lid for rack module {0} U",
   "Deckkraft": "Opacity",
   "Die 3D-Ansicht mit verlegten Kabeln steht in Schritt 3 (Verkabelung).": "The 3D view with routed cables is in step 3 (wiring).",
+  "Die Anfrage geht an": "The request goes to",
+  "Die Anfrage konnte nicht zusammengestellt werden.": "The request could not be put together.",
   "Die Belegung reicht bis {0}, das Case hat {1}. Case vergrößern oder Module verschieben.": "The layout reaches {0}, the case has {1}. Enlarge the case or move modules.",
+  "Die Bestellseite ist gerade nicht erreichbar ({0}). Bitte später erneut versuchen oder die Projektdatei speichern und an order@stagecraft.solutions schicken.": "The order page cannot be reached right now ({0}). Please try again later, or save the project file and send it to order@stagecraft.solutions.",
   "Die geladene Stagecraft Library enthält noch keine Verkabelungsdaten (wiring.json). Library im Fenster „Library“ aktualisieren.": "The loaded Stagecraft Library has no wiring data yet (wiring.json). Update the library in the \"Library\" window.",
   "Die hintere Rackschiene ({0} mm) liegt hinter der Rückwand ({1} mm).": "The rear rack rail ({0} mm) is behind the rear wall ({1} mm).",
   "Die hintere Schiene lässt sich bei {0} nur zwischen {1} und {2} mm einstellen (eingetragen: {3} mm).": "For {0} the rear rail can only be set between {1} and {2} mm (entered: {3} mm).",
@@ -1287,6 +1309,7 @@ document.documentElement.lang = LANG;
   "Duplizieren": "Duplicate",
   "DXF Ausschnitte + Text": "DXF cutouts + text",
   "DXF nur Text (Gravur)": "DXF text only (engraving)",
+  "DXF-Dateien eigener Steckerfelder, Stückliste, Kabelliste": "DXF files of custom panels, bill of materials, cable list",
   "eigene Bohrung, passt auch ins D-Loch (gebohrte Blindplatte)": "own hole, also fits a D hole (drilled blank plate)",
   "Eigene Elemente": "Custom elements",
   "Eigene lose Position": "Custom loose item",
@@ -1319,6 +1342,7 @@ document.documentElement.lang = LANG;
   "Ergebnis": "Result",
   "Ersten Anschluss antippen, dann den zweiten – daraus wird eine Verbindung. Blendenstecker zeigen ihre Rückseite (Löt-/Schraubanschluss oder Durchführung).": "Tap the first port, then the second – that makes a connection. Panel connectors show their rear side (solder/screw terminal or feed-through).",
   "Export": "Export",
+  "Fertigungsdaten mit Steckverbindungen und Anschlussarten": "Build data with connectors and connection types",
   "Fertigungshinweise": "Build notes",
   "Fett": "Bold",
   "Filter": "Filter",
@@ -1347,6 +1371,7 @@ document.documentElement.lang = LANG;
   "Gerät suchen, z. B. Teranex, ULXD, UniFi …": "Search device, e.g. Teranex, ULXD, UniFi …",
   "Geräte": "Devices",
   "Geräte & Anschlüsse": "Devices & connectors",
+  "Geräte anfragen": "Requested devices",
   "Geräte bündig zur Vorderkante ausrichten und mit Kabelbinder oder Schrauben sichern: {0}.": "Align devices flush with the front edge and secure with cable ties or screws: {0}.",
   "Geräte einbauen": "Mount devices",
   "Geräte kommen mit Herstellerpreis in die Bestellung; im Inspektor als „vorhanden“ markieren, wenn sie nicht gekauft werden. Ihre Tiefe zählt für die Kollisionsprüfung. Platzhalter und eigene Geräte: Reiter „Eigene Elemente“. Ist eine Rackwanne ausgewählt und passt das Gerät hinein, landet es dort; sonst wird eine passende Wanne bzw. ein Shure-Rackkit angelegt.": "Devices go into the order at the manufacturer price; mark them as “owned” in the inspector if they are not bought. Their depth counts for the collision check. Placeholders and custom devices: “Custom elements” tab. If a rack shelf is selected and the device fits, it goes there; otherwise a matching shelf or Shure rack kit is created.",
@@ -1383,6 +1408,7 @@ document.documentElement.lang = LANG;
   "Höhe (mm)": "Height (mm)",
   "Höhe = Versalhöhe (Großbuchstaben). Für Gravur mind. 2,5 mm, für Lasermarkierung mind. 1,5 mm. Text wird als Umriss exportiert – die Schrift muss in der Werkstatt nicht installiert sein.": "Height = cap height (capital letters). At least 2.5 mm for engraving, 1.5 mm for laser marking. Text is exported as outlines – the font does not need to be installed in the workshop.",
   "Horizontal mittig": "Centre horizontally",
+  "Ich bin einverstanden, dass diese Projektdaten an TD Solutions übertragen werden; das ist technisch nötig, um die Anfrage zu stellen. Details:": "I agree that this project data is transferred to TD Solutions; this is technically necessary to make the request. Details:",
   "Im Rack": "In the rack",
   "Impressum": "Legal notice",
   "In „Meine Elemente“ merken": "Keep in “My elements”",
@@ -1505,8 +1531,8 @@ document.documentElement.lang = LANG;
   "Nicht 19″ · in eine Rackwanne": "Not 19″ · into a rack shelf",
   "nicht bestellen": "do not order",
   "Nicht rackfähig · nur zur Info": "Not rack-mountable · for information only",
+  "Nicht übertragen: deine Kontaktdaten (erst auf der Bestellseite), die Projektfelder „Kunde“ und „Notiz“. Technisch übermittelt dein Browser dabei wie bei jedem Seitenaufruf deine IP-Adresse an den Server der Bestellseite.": "Not transferred: your contact details (only on the order page) and the project fields “client” and “note”. As with any page request, your browser technically sends your IP address to the order page's server.",
   "nicht verbunden. Wähle einen Ordner, z. B. in Nextcloud – jedes Projekt wird dort als eigene .json-Datei gespeichert und über die Synchronisation auf anderen Rechnern sichtbar.": "not connected. Choose a folder, e.g. in Nextcloud – each project is saved there as its own .json file and becomes visible on other computers through syncing.",
-  "Nichts angefragt. Bei einer Blende „Bausatz anfragen“ oder „Montiert anfragen“ wählen, bei einem Gerät „Anfragen“.": "Nothing requested. Choose “Request kit” or “Request assembled” on a panel, or “Request” on a device.",
   "Noch keine eigenen Elemente gespeichert.": "No custom elements saved yet.",
   "Noch keine Geräte aus der Gerätedatenbank im Rack (Popup → Geräte).": "No devices from the device database in the rack yet (popup → Devices).",
   "Noch keine Geräte oder Steckerfelder im Rack.": "No devices or connector panels in the rack yet.",
@@ -1519,6 +1545,7 @@ document.documentElement.lang = LANG;
   "Noch leer – unten ein Frontblech wählen oder in der Ansicht auf + klicken.": "Still empty – choose a front plate below or click + in the view.",
   "Noch leer.": "Empty so far.",
   "noch nicht geprüft": "not checked yet",
+  "Noch nichts angefragt. Bei einer Blende „Bausatz anfragen“ oder „Montiert anfragen“ wählen, bei einem Gerät „Anfragen“ – oder unten eine Rack-Leistung.": "Nothing requested yet. Choose “Request kit” or “Request assembled” on a panel, “Request” on a device – or a rack service below.",
   "Notiz": "Note",
   "Notiz zum Case": "Case note",
   "Nur die Texte als Umrisse (Ebene ENGRAVE) mit Blendenkontur als Bezug (Ebene PANEL)": "Texts only, as outlines (layer ENGRAVE), with the panel outline as reference (layer PANEL)",
@@ -1558,8 +1585,8 @@ document.documentElement.lang = LANG;
   "Preis": "Price",
   "Preis €": "Price €",
   "Preis auf Anfrage": "Price on request",
+  "Preis auf Anfrage, unverbindlich. Vor dem Senden siehst du, welche Daten übertragen werden; deine Kontaktdaten gibst du erst auf der Bestellseite ein.": "Price on request, non-binding. Before sending you see which data will be transferred; you enter your contact details only on the order page.",
   "Preis auf Anfrage. Angefragte Blenden kommen als Bausatz bzw. montiert; ihre Teile stehen nicht in den Bezugsquellen.": "Price on request. Requested panels come as a kit or assembled; their parts are not listed under sourcing.",
-  "Preis auf Anfrage. Das Senden der Anfrage direkt aus dem Konfigurator folgt; bis dahin die Projektdatei speichern.": "Price on request. Sending the request directly from the configurator is coming; until then, save the project file.",
   "Preis eintragen": "Enter price",
   "Preis mit Händler-Login": "Price with dealer login",
   "Preis offen": "Price open",
@@ -1568,6 +1595,7 @@ document.documentElement.lang = LANG;
   "Projekt": "Project",
   "Projekt „{0}“ geladen": "Project “{0}” loaded",
   "Projekt „{0}“ geöffnet": "Project “{0}” opened",
+  "Projekt „{1}“": "Project “{1}”",
   "Projekt & Case": "Project & case",
   "Projekt als PDF": "Project as PDF",
   "Projekt ohne Namen": "Untitled project",
@@ -1599,8 +1627,11 @@ document.documentElement.lang = LANG;
   "Rack Manufaktur Konfigurator": "Rack Manufaktur configurator",
   "Rack Manufaktur-Projekt": "Rack Manufaktur project",
   "Rack mit Kabeln": "Rack with cables",
+  "Rack montieren": "Assemble rack",
+  "Rack verkabeln": "Wire rack",
   "Rack-Elemente lassen sich nicht verschieben. In der Ansicht Bleche ziehen zum Umsortieren (auch in eine andere Reihe), bestückte Löcher auf ein anderes Loch ziehen zum Tauschen, Stecker aus der Palette auf ein Loch oder einen Ausschnitt ziehen. Beenden mit dem Stift oder Esc.": "Rack items cannot be moved. In the view, drag plates to reorder them (also into another row), drag a fitted hole onto another hole to swap, drag connectors from the palette onto a hole or cutout. Finish with the pencil or Esc.",
   "Rack-Elemente sind gesperrt – SYSBOXX-Bearbeitung mit dem Stift oder Esc beenden": "Rack items are locked – finish SYSBOXX editing with the pencil or Esc",
+  "Rack-Leistungen": "Rack services",
   "Rackblende": "Blank panel",
   "Rackblende Stahl mit eigenen Ausschnitten": "Steel rack panel with custom cutouts",
   "Rackcase wählen": "Choose rack case",
@@ -1656,6 +1687,7 @@ document.documentElement.lang = LANG;
   "Seitenansicht zur Orientierung (Einbautiefen) – zum Verbinden Vorder- oder Rückansicht wählen.": "Side view for orientation (mounting depths) – choose the front or rear view to connect.",
   "seitenverkehrt · Punkte antippen zum Verbinden": "mirrored · tap points to connect",
   "selbst konfektionieren / prüfen": "make up yourself / check",
+  "Senden und weiter zur Bestellseite": "Send and continue to the order page",
   "Shockmount": "Shock mount",
   "Shure Antennen-Frontmontage-Kit (BNC an den Seitenteilen)": "Shure antenna front mount kit (BNC on the side brackets)",
   "silber": "silver",
@@ -1694,6 +1726,7 @@ document.documentElement.lang = LANG;
   "SYSBOXX bearbeiten: Bleche und Stecker per Ziehen anordnen": "Edit SYSBOXX: arrange plates and connectors by dragging",
   "SYSBOXX bearbeiten: Bleche und Stecker ziehen · Rack-Elemente sind gesperrt": "Editing SYSBOXX: drag plates and connectors · rack items are locked",
   "SYSBOXX-Gehäuse-Bausatz 19″, {0} HE, Tiefe {1} mm (2 Profile, 2 Seitenteile mit Rackohr, 4 Gewindestreifen, Erdung)": "SYSBOXX housing kit 19″, {0} U, depth {1} mm (2 profiles, 2 side parts with rack ears, 4 thread strips, earthing)",
+  "TD Solutions": "TD Solutions",
   "Teile": "Parts",
   "Teilungen": "Divisions",
   "Teilungsabstand (mm)": "Division pitch (mm)",
@@ -1773,6 +1806,8 @@ document.documentElement.lang = LANG;
   "Zusätzlich hinten an der Rückschiene verschrauben": "Also fix at the rear rail",
   "zwei Ausgänge verbunden": "two outputs connected",
   "zwei Eingänge verbunden": "two inputs connected",
+  "Nichts angefragt. Bei einer Blende „Bausatz anfragen“ oder „Montiert anfragen“ wählen, bei einem Gerät „Anfragen“.": "Nothing requested. Choose “Request kit” or “Request assembled” on a panel, or “Request” on a device.",
+  "Preis auf Anfrage. Das Senden der Anfrage direkt aus dem Konfigurator folgt; bis dahin die Projektdatei speichern.": "Price on request. Sending the request directly from the configurator is coming; until then, save the project file.",
   "(nur von vorn möglich)": "(front mounting only)",
   "{0} → Reihe {1}, Position {2}": "{0} → row {1}, position {2}",
   "{0} BE Leerblech automatisch": "{0} WU blank plate (automatic)",
@@ -1894,6 +1929,8 @@ document.documentElement.lang = LANG;
   "Weiter: Bestellen & Fertigen →": "Next: Order & build →",
   "z. B. Input CH1": "e.g. Input CH1",
   "Zum Tauschen auf ein anderes Loch ziehen": "Drag onto another hole to swap",
+  "Wird gesendet …": "Sending …",
+  "Bitte zuerst zustimmen": "Please agree first",
   "110 Ω, 2 × 0,22 mm², geschirmt, für XLR 5-pol/AES3": "110 Ω, 2 × 0.22 mm², shielded, for XLR 5-pin/AES3",
   "12G-Eignung prüfen": "check 12G suitability",
   "2 × 0,22 mm², geschirmt, für XLR 3-pol": "2 × 0.22 mm², shielded, for XLR 3-pin",
@@ -3242,6 +3279,7 @@ function normalize(s) {
   s.project = s.project || { name: c.name || '', client: '', note: '' };
   if ((s.v || 1) < 6 && s.step === 3) s.step = 4;   // v6: new step 3 "Verkabelung", order & build is step 4
   s.step = [1, 2, 3, 4].includes(s.step) ? s.step : 2;
+  s.req = { assemble: !!(s.req && s.req.assemble), wire: !!(s.req && s.req.wire) };   // Rack-Leistungen für die Anfrage
   s.wires = (Array.isArray(s.wires) ? s.wires : []).filter(w => w && typeof w.a === 'string' && typeof w.b === 'string' && w.a !== w.b)
     .map(w => ({ id: w.id || uid(), a: w.a, b: w.b, cable: typeof w.cable === 'string' ? w.cable : '', len: +w.len > 0 ? +w.len : null, label: String(w.label || '') }));
   // v1–v3: lückenlose Liste mit „gap“-Elementen → feste Positionen, alles vorne
@@ -4591,12 +4629,96 @@ function renderOvSmall(rows) {
     + (n ? `<p class="hint">${n} Verbindung${n > 1 ? 'en' : ''} – Details in der Kabelliste unten.</p>` : '');
 }
 function renderOvRequest() {
-  const mods = ovItems().filter(it => makeOf(it) && makeOf(it) !== 'diy'), devs = [];
+  const mods = reqMods(), devs = [], r = reqOf();
   state.items.forEach(it => { if (it.kind === 'device' && it.ask && !it.owned) devs.push(it.name || 'Gerät'); if (it.kind === 'shelf') it.devs.forEach(o => { if (o.ask && !o.owned) devs.push(devOf(o.dev).n); }); });
-  $('#ovRequest').innerHTML = mods.length || devs.length
-    ? `<ul class="ovlist">${mods.map(it => `<li><span class="q">1×</span><span>${esc(title(it))}<small>${esc(MAKE_TXT[makeOf(it)])} · ${heRange(it)} · ${sideTxt(it)}</small></span><span class="p">${esc(tr('auf Anfrage'))}</span></li>`).join('')}${devs.map(n => `<li><span class="q">1×</span><span>${esc(n)}<small>${esc(tr('Gerät anfragen'))}</small></span><span class="p">${esc(tr('auf Anfrage'))}</span></li>`).join('')}</ul>
-      <p class="hint">Preis auf Anfrage. Das Senden der Anfrage direkt aus dem Konfigurator folgt; bis dahin die Projektdatei speichern.</p>`
-    : '<p class="hint">Nichts angefragt. Bei einer Blende „Bausatz anfragen“ oder „Montiert anfragen“ wählen, bei einem Gerät „Anfragen“.</p>';
+  const list = mods.length || devs.length
+    ? `<ul class="ovlist">${mods.map(it => `<li><span class="q">1×</span><span>${esc(title(it))}<small>${esc(MAKE_TXT[makeOf(it)])} · ${heRange(it)} · ${sideTxt(it)}</small></span><span class="p">${esc(tr('auf Anfrage'))}</span></li>`).join('')}${devs.map(n => `<li><span class="q">1×</span><span>${esc(n)}<small>${esc(tr('Gerät anfragen'))}</small></span><span class="p">${esc(tr('auf Anfrage'))}</span></li>`).join('')}</ul>`
+    : '<p class="hint">Noch nichts angefragt. Bei einer Blende „Bausatz anfragen“ oder „Montiert anfragen“ wählen, bei einem Gerät „Anfragen“ – oder unten eine Rack-Leistung.</p>';
+  $('#ovRequest').innerHTML = list + `<p class="ovsub">Rack-Leistungen</p>
+    <label class="check"><input type="checkbox" data-reqsvc="assemble" ${r.assemble ? 'checked' : ''}> Rack montieren <small style="color:var(--muted)">· Module und Geräte ins Case einbauen</small></label>
+    <label class="check"><input type="checkbox" data-reqsvc="wire" ${r.wire ? 'checked' : ''}> Rack verkabeln <small style="color:var(--muted)">· laut Kabelliste aus Schritt 3</small></label>
+    <div class="ovacts"><button type="button" class="btn primary" data-reqact="open" ${reqWanted() ? '' : 'disabled'}>Anfrage senden …</button></div>
+    <p class="hint">Preis auf Anfrage, unverbindlich. Vor dem Senden siehst du, welche Daten übertragen werden; deine Kontaktdaten gibst du erst auf der Bestellseite ein.</p>`;
+}
+/* ---------- Anfrage an Rack Manufaktur (TD Solutions) ----------
+   Format „rackmanufaktur-request“ v1, beschrieben in docs/request-v1.md. Übertragen wird erst nach Zustimmung im Dialog;
+   ohne Kontaktdaten und ohne die Projektfelder „Kunde“ und „Notiz“. Kontaktdaten gibt man danach auf der Bestellseite ein.
+   ?order=<URL> setzt einen anderen Endpoint (gemerkt), ?order=default stellt zurück. */
+const ORDER_DEFAULT = 'https://order.stagecraft.solutions/v1/requests', ORDER_KEY = 'rm-order-url';
+(() => { try { const q = new URLSearchParams(location.search).get('order'); if (q === 'default') localStorage.removeItem(ORDER_KEY); else if (q && /^https?:\/\/\S+$/.test(q)) localStorage.setItem(ORDER_KEY, q); } catch (e) { /* ohne Speicher: Standard */ } })();
+const orderUrl = () => { try { return localStorage.getItem(ORDER_KEY) || ORDER_DEFAULT; } catch (e) { return ORDER_DEFAULT; } };
+const orderOrigin = () => { try { return new URL(orderUrl()).origin; } catch (e) { return 'https://order.stagecraft.solutions'; } };
+const reqOf = () => state.req || (state.req = { assemble: false, wire: false });
+const reqMods = () => ovItems().filter(it => makeOf(it) && makeOf(it) !== 'diy');
+const reqWanted = () => reqMods().length > 0 || askKeys().size > 0 || reqOf().assemble || reqOf().wire;
+async function buildRequest() {
+  layout();
+  const rows = bom(), items = ovItems(), r = reqOf(), c = state.case, ct = CASES[c.type];
+  const proj = stripped(); if (proj.project) { proj.project.client = ''; proj.project.note = ''; }
+  const nameOf = k => { const it = state.items.find(i => i.id === k); return it ? title(it) : ({ case: 'Case', wire: tr('Kabel'), small: tr('Kleinmaterial') })[k] || k; };
+  const modules = items.filter(it => !isDev(it)).map(it => {
+    const g = new Map(); modCons(it).forEach(x => { const o = g.get(x.k) || { qty: 0, n: CON[x.k].n, art: CON[x.k].art || '', term: termTxt(x.k), lbls: [] }; o.qty++; if (x.lbl) o.lbls.push(x.lbl); g.set(x.k, o); });
+    return { id: it.id, title: title(it), kind: it.kind, where: `${heRange(it)} · ${sideTxt(it)}`, make: makeOf(it),
+      parts: rows.filter(x => x.by && x.by.has(it.id) && !/^s?dev_/.test(x.key)).map(x => ({ qty: x.by.get(it.id), n: x.n, art: x.art })),
+      cons: [...g.values()].map(o => ({ ...o, lbls: o.lbls.join(', ') })) };
+  });
+  const devices = [];
+  items.forEach(it => {
+    const where = `${heRange(it)} · ${sideTxt(it)}`, st = o => o.owned ? 'own' : o.ask ? 'ask' : 'buy';
+    if (it.kind === 'device') { const d = it.dev && devOf(it.dev); devices.push({ n: it.name || (d && d.n) || 'Gerät', mk: d ? d.mk : '', art: d && d.art ? d.art : '', where, proc: st(it) }); }
+    if (it.kind === 'shelf') it.devs.forEach(o => { const d = devOf(o.dev); devices.push({ n: d.n, mk: d.mk, art: d.art || '', where: `${where} · ${shelfOf(it).short}`, proc: st(o) }); });
+  });
+  const files = [];
+  for (const it of reqMods().filter(i => i.kind === 'cpanel')) { const f = await cpDxf(it, false, true); if (f) files.push(f); }
+  const m = (($('#buildRef') || {}).href || '').match(/commit\/([0-9a-f]{7,40})/);
+  return {
+    format: 'rackmanufaktur-request', v: 1,
+    app: { lang: LANG, commit: m ? m[1] : '', sent: new Date().toISOString() },
+    project: proj,
+    summary: {
+      title: state.project.name || tr('Rack Manufaktur-Projekt'),
+      case: { n: ct.n, he: c.he, depth: c.depth, art: ct.he.includes(c.he) && typeof ct.art === 'function' ? ct.art(c.he) : '' },
+      weight: kgTxt(weightOf(rows)), services: { assemble: !!r.assemble, wire: !!r.wire },
+      modules, devices,
+      bom: rows.map(x => ({ qty: x.qty, n: x.n, art: x.art, shop: x.shop, price: x.price, src: x.src, mod: [...(x.by || new Map()).keys()].map(nameOf).join(', ') })),
+      cables: cableLines().map(l => ({ no: l[0], label: l[1], from: l[2], to: l[3], cable: l[4], len: l[5] })),
+    },
+    files,
+  };
+}
+function reqOpen() { const d = $('#reqDlg'); reqRender(); if (!d.open) { if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); } }
+function reqClose() { const d = $('#reqDlg'); if (d.open) { if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); } }
+function reqRender(msg = '', busy = false) {
+  const r = reqOf(), mods = reqMods(), devs = []; state.items.forEach(it => { if (it.kind === 'device' && it.ask && !it.owned) devs.push(it.name || 'Gerät'); if (it.kind === 'shelf') it.devs.forEach(o => { if (o.ask && !o.owned) devs.push(devOf(o.dev).n); }); });
+  const sv = [r.assemble && tr('Rack montieren'), r.wire && tr('Rack verkabeln')].filter(Boolean), dxf = mods.filter(i => i.kind === 'cpanel').length, host = orderOrigin().replace(/^https?:\/\//, '');
+  $('#reqBody').innerHTML = `
+    <p>Die Anfrage geht an <b>TD Solutions</b> (${esc(host)}). Danach öffnet sich die Bestellseite; dort gibst du deine Kontaktdaten ein und schickst die Anfrage ab. Preis auf Anfrage, unverbindlich.</p>
+    <div><p class="ovsub">Das wird übertragen</p><ul class="ovlist">
+      <li><span class="q">·</span><span>Projekt „${esc(state.project.name || tr('ohne Namen'))}“<small>Case, Belegung, alle Module und Geräte (Projektdatei ohne die Felder „Kunde“ und „Notiz“)</small></span><span></span></li>
+      <li><span class="q">${mods.length}</span><span>Blenden als Bausatz oder montiert<small>${esc(mods.map(it => `${title(it)}: ${tr(MAKE_TXT[makeOf(it)])}`).join(' · ') || '—')}</small></span><span></span></li>
+      <li><span class="q">${devs.length}</span><span>Geräte anfragen<small>${esc(devs.join(', ') || '—')}</small></span><span></span></li>
+      <li><span class="q">${sv.length}</span><span>Rack-Leistungen<small>${esc(sv.join(', ') || '—')}</small></span><span></span></li>
+      <li><span class="q">${dxf}</span><span>DXF-Dateien eigener Steckerfelder, Stückliste, Kabelliste<small>Fertigungsdaten mit Steckverbindungen und Anschlussarten</small></span><span></span></li>
+    </ul></div>
+    <p class="hint">Nicht übertragen: deine Kontaktdaten (erst auf der Bestellseite), die Projektfelder „Kunde“ und „Notiz“. Technisch übermittelt dein Browser dabei wie bei jedem Seitenaufruf deine IP-Adresse an den Server der Bestellseite.</p>
+    <label class="check"><input type="checkbox" id="reqConsent"> <span>Ich bin einverstanden, dass diese Projektdaten an TD Solutions übertragen werden; das ist technisch nötig, um die Anfrage zu stellen. Details: <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz Konfigurator</a> · <a href="${esc(orderOrigin())}/datenschutz?lang=${LANG}" target="_blank" rel="noopener">Datenschutz Bestellseite</a></span></label>
+    ${msg ? `<div class="warn err">${esc(msg)}</div>` : ''}
+    <div class="actions"><button type="button" class="btn" data-reqact="close">Abbrechen</button><button type="button" class="btn primary" data-reqact="send" ${busy ? 'disabled' : ''}>${busy ? 'Wird gesendet …' : 'Senden und weiter zur Bestellseite'}</button></div>`;
+}
+async function reqSend() {
+  if (!$('#reqConsent').checked) { toast(tr('Bitte zuerst zustimmen')); $('#reqConsent').focus(); return; }
+  reqRender('', true); $('#reqConsent').checked = true;
+  let body;
+  try { body = JSON.stringify(await buildRequest()); } catch (e) { console.error(e); reqRender(tr('Die Anfrage konnte nicht zusammengestellt werden.')); return; }
+  try {
+    const res = await fetch(orderUrl(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, mode: 'cors', credentials: 'omit' });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || !j.url) throw new Error(j.error ? `${j.error}${j.details ? ': ' + j.details.join('; ') : ''}` : `HTTP ${res.status}`);
+    save(); location.assign(j.url);
+  } catch (e) {
+    console.error(e);
+    reqRender(tr('Die Bestellseite ist gerade nicht erreichbar ({0}). Bitte später erneut versuchen oder die Projektdatei speichern und an order@stagecraft.solutions schicken.').replace('{0}', e.message || 'Netzwerkfehler'));
+  }
 }
 // Arbeitsschritte chronologisch: Bestellen → Blenden bauen → Case → Wannen/Schubladen → Geräte → Verkabeln → Beschriften → Prüfen
 function notesData() {
@@ -6207,7 +6329,7 @@ async function cpPdf(it) {
 function cpEarYs(it) { const H = it.he * HE, ys = H >= HE * .9 ? [6.35, H - 6.35] : [H / 2]; for (let u = 1; u < it.he; u++) ys.push(u * HE + 6.35, u * HE - 6.35); return ys; }
 /* DXF (R12, mm, Ursprung links unten an der Blende): Ebene PANEL = Blendenkontur und Langlöcher (Bezug),
    CUT = Ausschnitte und Bohrungen, ENGRAVE = Texte als geschlossene Umrisse. textOnly → eigene Gravur-Datei. */
-async function cpDxf(it, textOnly) {
+async function cpDxf(it, textOnly, asText = false) {   // asText: { name, text } zurückgeben statt speichern (Anfrage)
   const txts = it.texts.filter(t => t.s.trim());
   if (textOnly && !txts.length) { toast('Keine Texte auf der Blende'); return; }
   const ok = txts.length ? await tfAll(txts) : true;
@@ -6238,6 +6360,7 @@ async function cpDxf(it, textOnly) {
   if (ok) txts.forEach(t => txtGeo(t).polys.forEach(pl => poly(pl.map(([x, y]) => [t.x + x, t.y + y]), 'ENGRAVE')));
   p(0, 'ENDSEC', 0, 'EOF');
   const nm = `${slug()}-${slugOf({ project: { name: title(it) } })}-${textOnly ? (LANG === 'en' ? 'engraving' : 'gravur') : (LANG === 'en' ? 'cutouts' : 'ausschnitte')}.dxf`;
+  if (asText) return { name: nm, text: L.join('\r\n') + '\r\n' };
   await saveFile(nm, new Blob([L.join('\r\n') + '\r\n'], { type: 'application/dxf' }), 'DXF');
 }
 
@@ -6273,6 +6396,8 @@ document.addEventListener('click', e => {
   if (t.id === 'addDlg') { closeAdd(); return; }   // Klick auf den Hintergrund
   const op = t.closest('[data-open]'); if (op) { openAdd(op.dataset.open); return; }
   if (t.closest('[data-loadfile]')) { $('#fileIn').click(); return; }
+  const ra = t.closest('[data-reqact]'); if (ra) { const a = ra.dataset.reqact; if (a === 'open') reqOpen(); if (a === 'close') reqClose(); if (a === 'send') reqSend(); return; }
+  if (t.id === 'reqDlg') { reqClose(); return; }
   const mk = t.closest('[data-make]'); if (mk) { const [id, v] = mk.dataset.make.split(':'), it = state.items.find(i => i.id === id); if (it) { it.make = v; renderSoft(); } return; }
   const pr = t.closest('[data-proc]'); if (pr) {
     const v = pr.dataset.proc.split(':').pop(), key = pr.dataset.proc.slice(0, -v.length - 1);
@@ -6421,6 +6546,7 @@ function cfApply(t, typing) {
 document.addEventListener('change', e => {
   const t = e.target, it = state.items.find(i => i.id === sel);
   if (t.dataset.cf) { cfApply(t); return; }
+  if (t.dataset.reqsvc) { reqOf()[t.dataset.reqsvc] = t.checked; renderSoft(); return; }
   if (t.id === 'f_sbxrow') { sbxRow = +t.value; return; }
   if (t.id === 'f_sbxk') { sbxLastK = t.value; return; }
   if (t.dataset.mount != null && it) { it.mounts[+t.dataset.mount] = t.value; selSlot = +t.dataset.mount; renderInsp(); renderSoft(); return; }
