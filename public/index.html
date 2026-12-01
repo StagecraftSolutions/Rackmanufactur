@@ -626,7 +626,7 @@ button.opt:hover, .opt .chip:hover { border-color: var(--accent); }
 .phases > li { counter-increment: ph; }
 .phases > li > h3 { margin: 0 0 6px; font-family: var(--f-display); font-weight: 600; font-size: 16px; letter-spacing: .03em; text-transform: uppercase; }
 .phases > li > h3::before { content: counter(ph) '. '; color: var(--muted); }
-.phases > li.test > h3 { color: var(--danger); }
+.phases > li.ph-test > h3 { color: var(--danger); }
 @media print { .ovmod > header .seg, .ovacts { display: none; } .ovmore { display: block; } }
 .views2 figure { margin: 0; }
 .views2 figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
@@ -4757,7 +4757,7 @@ function notesData() {
 function renderNotes() {
   const n = notesData(), W = weightOf(bom());
   const li = x => `<li class="${x.drill ? 'drillnote' : ''}"><b>${esc(x.h)}</b>${esc(x.t)}${x.map ? `<span class="map">${esc(x.map)}</span>` : ''}</li>`;
-  $('#notes').innerHTML = PHASES.map(([k, h]) => { const l = n.filter(x => x.ph === k); return l.length ? `<li class="${k}"><h3>${h}</h3><ul class="notes">${l.map(li).join('')}</ul></li>` : ''; }).join('')
+  $('#notes').innerHTML = PHASES.map(([k, h]) => { const l = n.filter(x => x.ph === k); return l.length ? `<li class="ph-${k}"><h3>${h}</h3><ul class="notes">${l.map(li).join('')}</ul></li>` : ''; }).join('')
     + `<li><h3>Gewicht</h3><ul class="notes"><li class="kgnote"><b>Gesamtgewicht ${esc(kgTxt(W))}</b>Case, Module, Zubehör und Geräte laut Stückliste, auch vorhandene Geräte.${W.miss.length ? ` Ohne Gewicht: ${esc(W.miss.slice(0, 6).map(r => r.n).join(', '))}${W.miss.length > 6 ? ' …' : ''}.` : ''} <button type="button" class="btn sm" data-kgcsv>Gewichte-Liste (CSV)</button></li></ul></li>`;
   $('#labelPdfAll').disabled = !state.items.some(i => i.kind === 'label');
 }
