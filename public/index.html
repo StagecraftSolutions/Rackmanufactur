@@ -5205,90 +5205,68 @@ function conParts(k) {
 /* 3D-Teile aus den Ansichtselementen (nur Ansichten mit "real": 1). Lokal: x rechts, y oben, z aus der Fläche heraus (mm).
    Die Ansicht in der Library ist die Beschreibung des Modells; hier wird daraus die Geometrie erzeugt. */
 function w3Kit(THREE) {
-  if (W3.kit) return W3.kit;
+  const D = WIRE.models3d || {};
+  if (W3.kit && W3.kit.D === D) return W3.kit;
   const lin = c => new THREE.Color(c).convertSRGBToLinear();   // Ausgabe ist sRGB
-  const ph = (color, shininess = 30, spec = 0x333333) => new THREE.MeshPhongMaterial({ color: lin(color), shininess, specular: lin(spec) });
-  const M = { black: ph(0x1b1c1f, 40), dark: ph(0x0b0b0d, 10, 0x111111), ins: ph(0x222428, 20), shell: ph(0x2e3136, 60, 0x666a70),
-    metal: ph(0xb9bec5, 80, 0xffffff), gold: ph(0xd4a13c, 90, 0xfff0c0), red: ph(0x6a241f, 20), grey: ph(0x878d94, 40), white: ph(0xe8eaed, 20),
-    panel: ph(0x232528, 25) };
-  const G = new Map(), geo = (k, f) => G.get(k) || (G.set(k, f()), G.get(k));
-  return W3.kit = { M, geo };
+  const M = new Map(), G = new Map();
+  const mat = n => M.get(n) || (M.set(n, (([color, shininess = 30, spec = '#333333']) => new THREE.MeshPhongMaterial({ color: lin(color), shininess, specular: lin(spec) }))((D.materials || {})[n] || ['#888888'])), M.get(n));
+  const geo = (k, f) => G.get(k) || (G.set(k, f()), G.get(k));
+  return W3.kit = { D, mat, geo };
+}
+/* Ein Teil eines Modells (Library data/meta/models3d.json). Maße in mm bei Größe "ref" des Modells. */
+function w3Prim(THREE, g, q, e) {
+  const { D, mat, geo } = w3Kit(THREE);
+  const add = (gm, m, x, y, z) => { const o = new THREE.Mesh(gm, mat(m)); o.position.set(x, y, z); g.add(o); return o; };
+  const [x, y] = q.at || [0, 0], [z0, z1] = Array.isArray(q.z) ? q.z : [q.z || 0, q.z || 0], len = z1 - z0, zc = (z0 + z1) / 2;
+  const cyl = (r, a, b, m, cx, cy, seg = 28) => add(geo(`c${r}|${b - a}|${seg}`, () => new THREE.CylinderGeometry(r, r, b - a, seg).rotateX(Math.PI / 2)), m, cx, cy, (a + b) / 2);
+  switch (q.k) {
+    case 'cyl': cyl(q.r, z0, z1, q.mat, x, y, q.seg); break;
+    case 'box': {
+      const gm = geo(`b${q.size[0]}|${q.size[1]}|${len}`, () => new THREE.BoxGeometry(q.size[0], q.size[1], len));
+      const P = q.polar, n = P ? P.n : 1;
+      for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, o = add(gm, q.mat, P ? Math.cos(a) * P.r : x, P ? Math.sin(a) * P.r : y, zc); o.rotation.z = P ? a : (q.rot || 0) * Math.PI / 180; }
+      break;
+    }
+    case 'ring': {   // offener Ring mit gebrochener Kante: Profil um die z-Achse gedreht
+      const [ri, ro] = q.r;
+      add(geo(`r${ri}|${ro}|${z0}|${z1}`, () => { const c = Math.min((ro - ri) * .35, len * .35);
+        return new THREE.LatheGeometry([[ri, z0], [ro, z0], [ro, z1 - c], [ro - c, z1], [ri + c, z1], [ri, z1 - c], [ri, z0]].map(([r, z]) => new THREE.Vector2(r, z)), 40).rotateX(Math.PI / 2); }), q.mat, x, y, 0);
+      break;
+    }
+    case 'torus': add(geo(`t${q.r}|${q.tube}`, () => new THREE.TorusGeometry(q.r, q.tube, 6, 48)), q.mat, x, y, zc); break;
+    case 'contacts': {   // Kontaktbild eines Multipins: Ringe [Radiusanteil, Anzahl] je Polzahl
+      const pins = String(e.pins || 25), rings = (D.contacts || {})[pins] || [[0, 1]], d = q.span / .52 * (+pins >= 37 ? .045 : .058);
+      rings.forEach(([rf, n]) => { for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 - Math.PI / 2;
+        q.d.forEach(([k, a0, a1, m]) => cyl(d * k, a0, a1, m, rf * Math.cos(a) * q.span, -rf * Math.sin(a) * q.span, 10)); } });
+      break;
+    }
+  }
 }
 function w3Part(THREE, e) {
-  const { M, geo } = w3Kit(THREE), g = new THREE.Group();
-  const add = (gm, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(gm, m); o.position.set(x, y, z); g.add(o); return o; };
-  const cyl = (r, z0, z1, m, x = 0, y = 0, seg = 28) => add(geo(`c${r}|${z1 - z0}|${seg}`, () => new THREE.CylinderGeometry(r, r, z1 - z0, seg).rotateX(Math.PI / 2)), m, x, y, (z0 + z1) / 2);
-  const box = (w, h, z0, z1, m, x = 0, y = 0) => add(geo(`b${w}|${h}|${z1 - z0}`, () => new THREE.BoxGeometry(w, h, z1 - z0)), m, x, y, (z0 + z1) / 2);
-  // offener Ring mit Wandstärke (Kragen): Profil um die z-Achse gedreht
-  const ring = (ri, ro, z0, z1, m, seg = 40) => add(geo(`r${ri}|${ro}|${z0}|${z1}`, () => {
-    const c = Math.min((ro - ri) * .35, (z1 - z0) * .35);
-    return new THREE.LatheGeometry([[ri, z0], [ro, z0], [ro, z1 - c], [ro - c, z1], [ri + c, z1], [ri, z1 - c], [ri, z0]].map(([r, z]) => new THREE.Vector2(r, z)), seg).rotateX(Math.PI / 2); }), m);
-  const P = (a, d) => [Math.cos(a * Math.PI / 180) * d, -Math.sin(a * Math.PI / 180) * d];   // Winkel wie in der Ansicht (y nach unten)
-  const screw = (x, y, r = 1.15, z = 0) => { cyl(r, z, z + .9, M.shell, x, y, 16); cyl(r * .45, z + .6, z + 1, M.dark, x, y, 6); };
-  switch (e.t) {
-    case 'xlr': case 'xlrf': {
-      const r = (e.s || 11) * .875, f = e.t === 'xlrf', w = Math.min(2 * r + 3, 23);
-      box(w, 2 * r + 5.4, 0, 1.2, M.panel, 0, .3); screw(-w / 2 + 2.2, -r - .2, 1.15, 1.2); screw(w / 2 - 2.2, r + .8, 1.15, 1.2);
-      if (f) {
-        ring(r * .76, r, 0, 3.2, M.shell); cyl(r * .76, 0, 1.4, M.ins);
-        [210, 330, 90].forEach(a => { const [x, y] = P(a, r * .38); cyl(r * .16, 1.4, 1.55, M.grey, x, y, 14); cyl(r * .11, 1.5, 1.65, M.dark, x, y, 14); });
-        box(r * .72, r * .4, 2.6, 4.6, M.metal, 0, r * .98);
-      } else {
-        ring(r * .76, r, 0, 4.2, M.shell); ring(r * .66, r * .76, 0, 2.4, M.black); cyl(r * .66, 0, 1.3, M.dark);
-        [210, 330, 90].forEach(a => { const [x, y] = P(a, r * .34); cyl(r * .11, 1.2, 4, M.gold, x, y, 12); });
-      }
-      break;
-    }
-    case 'ethercon': {
-      const r = (e.s || 12) * .875;
-      ring(r * .76, r, 0, 3.4, M.metal); ring(r * .66, r * .76, 0, 2.2, M.shell); cyl(r * .66, 0, .8, M.dark);
-      box(r * .9, r * .72, .8, 2, M.black); box(r * .72, r * .52, 2, 2.15, M.dark);
-      for (let k = 0; k < 8; k++) box(r * .045, r * .24, 2.15, 2.3, M.gold, -r * .32 + k * r * .09, r * .14);
-      box(r * .5, r * .28, 2.6, 4.2, M.metal, 0, r * .98);
-      break;
-    }
-    case 'iec': {
-      const k = (e.s || 20) / 20;
-      box(30 * k, 3 * k, 0, 2.4, M.black, 0, 10.5 * k); box(30 * k, 3 * k, 0, 2.4, M.black, 0, -10.5 * k);
-      box(3 * k, 18 * k, 0, 2.4, M.black, -13.5 * k); box(3 * k, 18 * k, 0, 2.4, M.black, 13.5 * k); box(24 * k, 18 * k, 0, .4, M.dark);
-      [[-6, -2], [0, 3], [6, -2]].forEach(([x, y]) => box(2.2 * k, 6 * k, .4, 2, M.metal, x * k, y * k));
-      break;
-    }
-    case 'sw': box(e.w + 2, e.h + 2, 0, 1.6, M.shell); box(e.w - 1.6, e.h - 1.6, 1.6, 3.4, M.black).rotation.x = -.14; break;
-    case 'enc': cyl(e.r + .6, 0, 1.2, M.dark); cyl(e.r, 1.2, 10, M.black, 0, 0, 24); cyl(e.r * .68, 10, 11.4, M.shell); box(.8, e.r * .6, 11.4, 11.7, M.white, e.r * .28, e.r * .28).rotation.z = -Math.PI / 4; break;
-    case 'screw': screw(0, 0, e.r || 2); break;
-    case 'bar': {   // Griffbügel: Stange auf zwei Stegen
-      const v = e.h > e.w, len = v ? e.h : e.w, t = v ? e.w : e.h, d = e.d || 14;
-      const rod = cyl(t / 2, -len / 2, len / 2, M.shell); rod.position.set(0, 0, d); if (v) rod.rotation.x = Math.PI / 2; else rod.rotation.y = Math.PI / 2;
-      [-1, 1].forEach(s => cyl(t / 2.4, 0, d, M.shell, v ? 0 : s * (len / 2 - t / 2), v ? s * (len / 2 - t / 2) : 0));
-      break;
-    }
-    case 'fan': [.4, .55, .7, .85, 1].forEach(q => add(geo(`t${e.r * q}`, () => new THREE.TorusGeometry(e.r * q, .5, 6, 48)), M.grey, 0, 0, 1.6));
-      [0, 1].forEach(k => box(2 * e.r, .8, 1.2, 2, M.grey).rotation.z = Math.PI / 4 + k * Math.PI / 2); cyl(e.r * .28, 0, 1.8, M.black); break;
-    case 'mp': {
-      const R = (e.s || 52) / 2, fl = R * 1.04, fem = e.g === 'f', H = fem ? 24 : 18;
-      box(2 * fl, 2 * fl, 0, 2.4, M.panel); [-1, 1].forEach(a => [-1, 1].forEach(b => screw(a * (fl - 3.6), b * (fl - 3.6), 2.1, 2.4)));
-      ring(R * .74, R * .88, 0, H, M.shell); ring(R * .86, R, H * .28, H * .8, M.black);
-      const tooth = geo(`k${R}|${H}`, () => new THREE.BoxGeometry(1.2, 1.4, H * .46));
-      for (let k = 0; k < 40; k++) { const a = k / 40 * Math.PI * 2, t = add(tooth, M.black, Math.cos(a) * R, Math.sin(a) * R, H * .54); t.rotation.z = a; }
-      ring(R * .66, R * .74, 0, H * .72, fem ? M.red : M.metal); cyl(R * .66, 0, H * .35, M.ins);
-      const n = e.pins || 25, q = n >= 37 ? R * .045 : R * .058;
-      mpContacts(n).forEach(([a, b]) => { const x = a * R * .52, y = -b * R * .52;
-        if (fem) { cyl(q * 1.25, H * .35, H * .5, M.grey, x, y, 10); cyl(q * .7, H * .5, H * .51, M.dark, x, y, 10); } else cyl(q * .8, H * .35, H * .78, M.gold, x, y, 10); });
-      break;
-    }
-    case 'bnc': { const r = (e.s || 11) * .62; ring(r * .6, r, 0, 2, M.metal); ring(r * .3, r * .6, 0, 9, M.metal); cyl(r * .3, 0, 6, M.dark); cyl(r * .1, 6, 8, M.gold, 0, 0, 8);
-      [-1, 1].forEach(s => cyl(r * .13, 5, 6.6, M.metal, s * r * .66, 0, 8)); break; }
-    case 'jack': { const r = (e.s || 11) * .62; cyl(r, 0, 2, M.metal, 0, 0, 6); ring(r * .5, r * .74, 2, 3.6, M.shell); cyl(r * .5, 0, 2.1, M.dark); break; }
-    case 'cgland': {   // Kabelverschraubung mit Kabelschwanz
-      const r = (e.s || 24) / 2;
-      cyl(r, 0, 5, M.shell, 0, 0, 6); cyl(r * .76, 5, 14, M.black); cyl(r * .55, 14, 18, M.shell);
-      cyl(r * .42, 18, 44, M.dark, 0, 0, 14);
-      break;
-    }
-    default: return null;
+  const { D, mat, geo } = w3Kit(THREE), g = new THREE.Group(), T = (D.models || {})[e.t];
+  if (T) {
+    const inner = new THREE.Group(); g.add(inner);
+    T.parts.forEach(q => { if (!q.when || Object.entries(q.when).every(([k, v]) => (e[k] || 'm') === v)) w3Prim(THREE, inner, q, e); });
+    inner.scale.setScalar(((T.size === 'r' ? e.r : e.s) || T.ref) / T.ref);
+    return g;
   }
+  // Teile, deren Form aus Breite und Höhe des Elements folgt
+  const add = (gm, m, x, y, z) => { const o = new THREE.Mesh(gm, mat(m)); o.position.set(x, y, z); g.add(o); return o; };
+  const box = (w, h, z0, z1, m) => add(geo(`b${w}|${h}|${z1 - z0}`, () => new THREE.BoxGeometry(w, h, z1 - z0)), m, 0, 0, (z0 + z1) / 2);
+  const cyl = (r, len, m, x, y, z) => add(geo(`c${r}|${len}|28`, () => new THREE.CylinderGeometry(r, r, len, 28).rotateX(Math.PI / 2)), m, x, y, z);
+  if (e.t === 'sw') { box(e.w + 2, e.h + 2, 0, 1.6, 'shell'); box(e.w - 1.6, e.h - 1.6, 1.6, 3.4, 'black').rotation.x = -.14; }
+  else if (e.t === 'bar') {   // Griffbügel: Stange auf zwei Stegen
+    const v = e.h > e.w, len = v ? e.h : e.w, t = v ? e.w : e.h, d = e.d || 14;
+    const rod = cyl(t / 2, len, 'shell', 0, 0, d); if (v) rod.rotation.x = Math.PI / 2; else rod.rotation.y = Math.PI / 2;
+    [-1, 1].forEach(s => cyl(t / 2.4, d, 'shell', v ? 0 : s * (len / 2 - t / 2), v ? s * (len / 2 - t / 2) : 0, d / 2));
+  } else return null;
   return g;
+}
+/* Einbaustecker in Steckerfeldern: Modell zum Stecktyp (models3d.connectors), sonst null */
+function w3ConModel(THREE, k) {
+  const C = CON[k] || {}, map = (WIRE.models3d || {}).connectors || {}, t = String(C.type || '');
+  const n = Object.keys(map).find(n => t === n || t.startsWith(n + '_'));
+  return n ? w3Part(THREE, { ...map[n], t: map[n].model }) : null;
 }
 /* Flächen mit 3D-Teilen: je Ansicht Ursprung, Tiefe und Blickrichtung (out = +1 nach vorn, −1 nach hinten) */
 function w3Details(THREE, group, faces) {
@@ -5511,14 +5489,17 @@ function w3Build(THREE, groups) {
   const CM = { flange: new THREE.MeshLambertMaterial({ color: 0xa9b0b8 }), front: new THREE.MeshLambertMaterial({ color: 0x8e959d }),
     body: new THREE.MeshLambertMaterial({ color: 0x2a2e34 }), rear: new THREE.MeshLambertMaterial({ color: 0x5d6873 }),
     gen: new THREE.MeshLambertMaterial({ color: 0xc9ced4, transparent: true, opacity: .45, depthWrite: false }) };
-  (M.cons || []).forEach(c => c.parts.forEach(q => {
-    const len = Math.abs(q.r1 - q.r0); if (len <= .05) return;
+  (M.cons || []).forEach(c => {
+    const P = w3ConModel(THREE, c.k);   // Vorderseite aus dem Modell der Library, hinter der Blende bleiben die Körpermaße
+    if (P) { P.position.set(w3X(c.x), Y(c.y), -c.zF); if (c.s < 0) P.rotation.y = Math.PI; P.userData = { item: c.id }; gI.add(P); }
+    c.parts.forEach(q => {
+    const len = Math.abs(q.r1 - q.r0); if (len <= .05 || P && q.r1 <= 0) return;
     const geo = q.d ? new THREE.CylinderGeometry(q.d / 2, q.d / 2, len, 28) : new THREE.BoxGeometry(q.w, q.h, len);
     if (q.d) geo.rotateX(Math.PI / 2);
     const m = new THREE.Mesh(geo, c.gen ? CM.gen : CM[q.m]);
     m.position.set(w3X(c.x), Y(c.y), -(c.zF + c.s * (q.r0 + q.r1) / 2));
     m.userData = { item: c.id, con: c.k }; gI.add(m);
-  }));
+  }); });
   w3Details(THREE, gI, M.details);
   // Case: Wände, Boden, Deckel halbtransparent, Schienen dunkel
   const shell = new THREE.MeshLambertMaterial({ color: 0x9aa6b4, transparent: true, opacity: .13, depthWrite: false, side: THREE.DoubleSide });
@@ -7714,7 +7695,8 @@ LIB.init();
       for (const e of sorted(await rd.list('data/views'))) if (!e.dir && e.name.endsWith('.json')) views.push({ id: e.name.slice(0, -5), data: await json('data/views/' + e.name) });
       const opt = async path => { const t = await text(path); if (t == null) return undefined; try { return JSON.parse(t); } catch (e) { throw new Error(`${path}: ${e.message}`); } };
       const rm = exportRM(articles, { connectorTypes: await json('data/meta/connector-types.json'), sysboxxMeta: await json('data/meta/sysboxx.json'), views, rmDrawers: await json('data/meta/rackmanufaktur-drawers.json'),
-        connectorFaces: await opt('data/meta/connector-faces.json'), terminations: await opt('data/meta/terminations.json'), ioFaces: await opt('data/meta/io-faces.json') });
+        connectorFaces: await opt('data/meta/connector-faces.json'), terminations: await opt('data/meta/terminations.json'), ioFaces: await opt('data/meta/io-faces.json'),
+        models3d: await opt('data/meta/models3d.json') });
       d = { dev: rm.devices, view: rm.views, con: rm.connectors, sbx: rm.sysboxx, kg: rm.weights, part: rm.parts, wire: rm.wiring || null };
     } else {
       // built API in the folder (api/v1 itself or a checkout after `node scripts/build.mjs`)
