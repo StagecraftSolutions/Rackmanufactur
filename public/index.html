@@ -532,8 +532,7 @@ button.opt:hover, .opt .chip:hover { border-color: var(--accent); }
 .tpl small { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 11.5px; display: block; }
 
 /* Stufe 3 */
-.s3w { max-width: 1600px; margin: 0 auto; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; }
-@media (max-width: 1100px) { .s3w { grid-template-columns: minmax(0, 1fr); } }
+.s3w { max-width: 1600px; margin: 0 auto; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 .wgrp { border-top: 1px solid var(--line); padding: 8px 0 4px; }
 .wgrp:first-child { border-top: 0; padding-top: 0; }
 .wgrp > h3 { margin: 0 0 6px; font-size: 13px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
@@ -552,6 +551,14 @@ button.opt:hover, .opt .chip:hover { border-color: var(--accent); }
 .wbar input { flex: 1 1 160px; }
 .chip.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .wtab td { vertical-align: top; }
+.wtab [data-wmark] { cursor: pointer; }
+.wsel { display: flex; flex-direction: column; gap: 10px; }
+.wsel[hidden], #insp[hidden], #inspTag[hidden] { display: none; }
+.wsel label { display: flex; flex-direction: column; gap: 3px; margin: 0; font-size: 12px; color: var(--muted); }
+.wsel select, .wsel input { width: 100%; margin: 0; }
+.wsel p { margin: 0; }
+.wsel .wend small { display: block; color: var(--muted); font-size: 11.5px; }
+.wsel .wacts { display: flex; gap: 8px; flex-wrap: wrap; }
 .edbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 8px 14px; border-top: 1px solid var(--line); font-size: 13px; min-height: 44px; }
 .edsel { flex: 1 1 260px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; color: var(--accent); font-size: 12.5px; }
 .edsel > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -577,6 +584,8 @@ button.opt:hover, .opt .chip:hover { border-color: var(--accent); }
 .w3bar { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; align-items: center; background: rgba(255, 255, 255, .82); color: #1b1f24; border-radius: 4px; padding: 4px 8px; font-size: 12.5px; }
 .w3btn { border: 1px solid #a9b3bf; background: #fff; color: #1b1f24; border-radius: 4px; padding: 2px 8px; font-size: 12px; cursor: pointer; }
 .w3btn:hover { border-color: #1d5bd0; color: #1d5bd0; }
+.w3seg { display: inline-flex; gap: 2px; }
+.w3btn[aria-pressed="true"] { background: #1d5bd0; border-color: #1d5bd0; color: #fff; }
 .w3bar .check { color: #1b1f24; }
 .w3bar { flex-wrap: wrap; max-width: calc(100% - 130px); }
 .w3body { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1012,6 +1021,7 @@ dialog.add.reqdlg { width: min(680px, calc(100vw - 32px)); }
     <div class="col col-right">
       <section class="card">
         <header><h2>Auswahl</h2><span class="eyebrow" id="inspTag"></span></header>
+        <div class="body wsel" id="wsel" hidden></div>
         <div class="body" id="insp"></div>
       </section>
     </div>
@@ -2146,6 +2156,36 @@ document.documentElement.lang = LANG;
   "Schublade": "Drawer",
   "{0}{1} (in der Schublade)": "{0}{1} (in the drawer)",
   "Belegt: {0} Gerät{1} · innen {2} mm": "In use: {0} device(s) · {2} mm inside",
+  "Neues Kabel": "New cable",
+  "Abbrechen (Esc)": "Cancel (Esc)",
+  "Schließen (Esc)": "Close (Esc)",
+  "Kabelweg": "Cable route",
+  "Automatisch": "Automatic",
+  "Links entlang": "Along the left",
+  "Rechts entlang": "Along the right",
+  "Von Hand": "By hand",
+  "Die orangen Punkte in 3D ziehen. Ein Klick auf einen großen Punkt entfernt ihn wieder.": "Drag the orange dots in 3D. A click on a large dot removes it again.",
+  "Zum Umlegen in die 3D-Ansicht wechseln.": "Switch to the 3D view to reroute.",
+  "In der Ansicht anklicken oder hier wählen …": "Click in the view or choose here …",
+  "Signal": "Signal",
+  "DMX (Licht)": "DMX (lighting)",
+  "Audio": "Audio",
+  "Lautsprecher": "Speaker",
+  "Netzwerk": "Network",
+  "Optisch": "Optical",
+  "Video": "Video",
+  "HF / Takt / Video": "RF / clock / video",
+  "Strom": "Power",
+  "Steuerung": "Control",
+  "Ziehen legt das Kabel hier entlang": "Drag to lead the cable through here",
+  "Ziehen verschiebt · Klick entfernt den Punkt": "Drag moves · click removes the point",
+  "Loslassen legt das Kabel hier entlang": "Release to lead the cable through here",
+  "Auf den zweiten Anschluss ziehen": "Drag to the second port",
+  "Ganzes Case": "Whole case",
+  "Verbindung auswählen": "Select connection",
+  "{0} Kabel · {1} von {2} verbunden": "{0} cables · {1} of {2} connected",
+  "Noch keine Verbindungen. In der Ansicht den ersten Anschluss anklicken, dann den zweiten.": "No connections yet. Click the first port in the view, then the second.",
+  "Zwei Punkte antippen oder von einem zum anderen ziehen verbindet, Esc hebt die Auswahl auf.": "Tap two dots or drag from one to the other to connect, Esc clears the selection.",
   "110 Ω, 2 × 0,22 mm², geschirmt, für XLR 5-pol/AES3": "110 Ω, 2 × 0.22 mm², shielded, for XLR 5-pin/AES3",
   "12G-Eignung prüfen": "check 12G suitability",
   "2 × 0,22 mm², geschirmt, für XLR 3-pol": "2 × 0.22 mm², shielded, for XLR 3-pin",
@@ -2333,7 +2373,6 @@ document.documentElement.lang = LANG;
   "Netzanschluss hinten (Kaltgeräte laut Handbuch), Lage geschätzt": "Power inlet at the rear (IEC per manual), position estimated",
   "Netzanschlüsse hinten (Kaltgeräte laut Handbuch), Lage geschätzt": "Power inlets at the rear (IEC per manual), position estimated",
   "Netzkabel powerCON TRUE1 auf Kaltgeräte C13": "Power cord powerCON TRUE1 to IEC C13",
-  "Netzwerk": "Network",
   "Offene Wanne, ca. 435 mm innen, 255 mm tief. Geräte mit Kabelbinder oder Schrauben befestigen, bündig zur Vorderkante.": "Open shelf, approx. 435 mm inside, 255 mm deep. Fix devices with cable ties or screws, flush with the front edge.",
   "Panel aus dem d&b Touring Rack (im Rack fest verkabelt, nicht einzeln erhältlich); Tiefe und Gewicht nicht angegeben. Ansicht nach d&b-Zeichnungen/Produktfotos gezeichnet (ungeprüft).": "Panel from the d&b touring rack (hard-wired in the rack, not sold separately); depth and weight not stated. View drawn from d&b drawings/product photos (not checked yet).",
   "Panel aus dem d&b Touring Rack (im Rack fest verkabelt, nicht einzeln erhältlich); Tiefe und Gewicht nicht angegeben. Höhe aus dem Rackaufbau abgeleitet; Z5578.001 für D40/D25/D90. Ansicht nach d&b-Zeichnungen/Produktfotos gezeichnet (ungeprüft).": "Panel from the d&b touring rack (hard-wired in the rack, not sold separately); depth and weight not stated. Height derived from the rack layout; Z5578.001 for D40/D25/D90. View drawn from d&b drawings/product photos (not checked yet).",
@@ -2433,7 +2472,6 @@ document.documentElement.lang = LANG;
   "Steckverbinder-Modul speakON NL8MDV → 6,3 mm Flachstecker, 2 HE, 2 BE": "Connector module speakON NL8MDV → 6.3 mm flat tabs, 2 U, 2 WU",
   "Steckverbinder-Modul USB 2.0 female → Schraubklemme 4-pol, 2 HE, 1 BE": "Connector module USB 2.0 female → 4-pin screw terminal, 2 U, 1 WU",
   "Steckverbinder-Module · bestückt": "Connector modules · fitted",
-  "Strom": "Power",
   "Stromverteiler": "Power distribution",
   "SYSBOXX-System": "SYSBOXX system",
   "Systemtiefe 560 mm · Nutztiefe Rackschiene bis Kastenende 482 mm · vorne stufenlose Alu-Rackschiene (RSS) mit Gummikeder · Seitenwände 12 mm, Boden/Deckel 15 mm Multiplex · inkl. 4 Geräteschrauben-Sätze.": "System depth 560 mm · usable depth rack rail to case end 482 mm · stepless aluminium rack rail (RSS) at the front with rubber seal · side walls 12 mm, bottom/lid 15 mm plywood · incl. 4 device screw sets.",
@@ -5545,7 +5583,9 @@ function wireCtx() {
   if (WHI && !state.wires.some(w => w.id === WHI)) WHI = null;
   return { groups, idx, used };
 }
+let WPSEL = '';   // module selection when the panel was last drawn: choosing another module closes the connection
 function renderStage(L) {
+  const psel = `${sel}|${SELDEV}`; if (psel !== WPSEL) { WPSEL = psel; WHI = null; }
   const st = $('#stage'), ctx = wireCtx(), flat = view === 'front' || view === 'rear', inner = flat && WHIDE;
   st.classList.toggle('is3d', view === '3d');
   $('#portPop').hidden = true;
@@ -5556,7 +5596,7 @@ function renderStage(L) {
     const svg = view === 'side' ? sideSVG(L) : rackSVG(L, view, { inner });
     st.innerHTML = WSHOW && !sbxEditing() ? svg.slice(0, -6) + wireOverlay(ctx) + '</svg>' : svg;
   }
-  const wire = !WSHOW ? 'Zum Verkabeln oben „Anschlüsse und Kabel“ anhaken.' : view === 'side' ? 'Zwei Punkte antippen verbindet. Punkte mit Zahl fassen mehrere Anschlüsse zusammen.' : 'Zwei Punkte antippen verbindet.';
+  const wire = !WSHOW ? 'Zum Verkabeln oben „Anschlüsse und Kabel“ anhaken.' : view === 'side' ? 'Zwei Punkte antippen verbindet. Punkte mit Zahl fassen mehrere Anschlüsse zusammen.' : view === '3d' ? 'Zwei Punkte antippen oder von einem zum anderen ziehen verbindet, Esc hebt die Auswahl auf.' : 'Zwei Punkte antippen verbindet.';
   $('#stageHint').innerHTML = `<span>${inner ? 'Vordere Ebene ausgeblendet: Rückseiten der gegenüberliegenden Module, zum Verkabeln. Zum Verschieben wieder einblenden.' : HINTS[view]}</span> <span>${wire}</span>`;
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
   $('#wshow').checked = WSHOW; $('#whide').checked = WHIDE; $('#whideBox').hidden = !flat;
@@ -5565,8 +5605,60 @@ function renderStage(L) {
 // Line above the stage: port waiting for its partner, or the highlighted cable
 function renderEdSel({ idx }) {
   const P = WSEL && idx.get(WSEL), i = state.wires.findIndex(w => w.id === WHI), w = state.wires[i], A = w && idx.get(w.a), B = w && idx.get(w.b);
+  renderWirePanel(arguments[0]);
   $('#edSel').innerHTML = P ? `<span title="${esc(wireEndTxt(P))}">Gewählt: <b>${esc(wireEndTxt(P))}</b></span> <span>Zweiten Anschluss antippen</span><button type="button" class="btn sm" data-edact="cancel">Abbrechen</button>`
     : A && B ? `<span title="${esc(wireEndTxt(A) + ' → ' + wireEndTxt(B))}">Kabel ${i + 1}: <b>${esc(wireEndTxt(A))} → ${esc(wireEndTxt(B))}</b></span><button type="button" class="btn sm danger" data-edact="wdel">Kabel löschen</button>` : '';
+}
+// Panel „Auswahl“: while a cable is started or a connection is highlighted it replaces the module inspector
+const wirePick = (idx, used, from, cur) => {   // options for the other end: fitting ports first, grouped by device
+  const groups = new Map(), bad = [];
+  idx.forEach(P => {
+    if (P.key === from.key || (used.has(P.key) && P.key !== cur)) return;
+    const st = wireCheck(from, P).st, o = `<option value="${esc(P.key)}"${P.key === cur ? ' selected' : ''}>${esc(P.lbl)} · ${esc(sideName(P.mate))}</option>`;
+    if (st === 'bad' && P.key !== cur) { bad.push(`<option value="${esc(P.key)}">${esc(P.owner)} · ${esc(P.lbl)}</option>`); return; }
+    const g = `${P.owner} · ${P.where}`; groups.set(g, (groups.get(g) || '') + o);
+  });
+  return (cur ? '' : '<option value="">In der Ansicht anklicken oder hier wählen …</option>')
+    + [...groups].map(([g, o]) => `<optgroup label="${esc(g)}">${o}</optgroup>`).join('') + (bad.length ? `<optgroup label="${esc(tr('passt nicht'))}">${bad.join('')}</optgroup>` : '');
+};
+const wireEndBox = (t, P) => `<div class="wend"><span class="eyebrow">${t}</span><p><b>${esc(P.owner)}</b><small>${esc(P.lbl)} · ${esc(sideName(P.mate))}</small><small>${esc(P.where)}</small></p></div>`;
+const wireLen3D = id => { const l = W3.len.get(id); return !l ? '' : tr(`Kabelweg 3D ${fmtN(Math.round(l.m * 100) / 100)} m`) + (l.ok || l.manual ? '' : ' · ' + tr('kein kollisionsfreier Weg')); };
+const W_SIGNAL = [[/^(xlr5|xlr5f)$/, 'DMX (Licht)'], [/^(xlr|xlrf|combo|jack|rca|euroblock)$/, 'Audio'], [/^(nl4|nl8)$/, 'Lautsprecher'],
+  [/^(rj45|ethercon|sfp)$/, 'Netzwerk'], [/^opt$/, 'Optisch'], [/^(hdmi)$/, 'Video'], [/^usb/, 'USB'], [/^(bnc|sma|ant)$/, 'HF / Takt / Video'],
+  [/^(iec|powercon|schuko|cee|powerlock|cpot|dc$)/, 'Strom'], [/^(db9)$/, 'Steuerung'], [/^din$/, 'MIDI']];
+const wireSignal = P => {
+  const t = P.type || (P.mate && P.mate.face) || (P.front && P.front.face) || '', s = W_SIGNAL.find(([re]) => re.test(t));
+  return s ? tr(s[1]) : P.sig || '';
+};
+const wireData = (A, B) => {   // what runs over the cable: kind of signal, protocol from the port labels, direction
+  const kinds = [...new Set([A, B].map(wireSignal).filter(Boolean))], way = { in: 'Eingang', out: 'Ausgang', io: 'Ein/Aus' };
+  if (!kinds.length) return '';
+  const proto = [...new Set(`${A.sig || ''} ${B.sig || ''}`.match(/Dante|MADI|AES50|AES3|AES|AVB|sACN|Art-Net|SDI|Timecode|Wordclock|PoE/g) || [])];
+  return `<div class="wend"><span class="eyebrow">Signal</span><p>${esc([kinds.join(' / '), ...proto].join(' · '))}${A.dir && B.dir ? `<small>${tr(way[A.dir])} → ${tr(way[B.dir])}</small>` : ''}</p></div>`; };
+function renderWirePanel({ idx, used }) {
+  const box = $('#wsel'); if (!box) return;
+  const P = WSEL && idx.get(WSEL), i = state.wires.findIndex(w => w.id === WHI), w = state.wires[i], A = w && idx.get(w.a), B = w && idx.get(w.b);
+  const on = !!(P || (A && B));
+  box.hidden = !on; $('#insp').hidden = on; $('#inspTag').hidden = on;
+  if (!on) { box.innerHTML = ''; return; }
+  if (P) {
+    box.innerHTML = `<p><b>Neues Kabel</b></p>${wireEndBox('Von', P)}<label>Nach<select data-wp="to">${wirePick(idx, used, P, '')}</select></label>
+      <div class="wacts"><button type="button" class="btn sm" data-wp="cancel">Abbrechen (Esc)</button></div>`;
+    return;
+  }
+  const ck = wireCheck(A, B), list = ck.cables, cur = w.cable && WIRE.cables && WIRE.cables[w.cable] ? { id: w.cable, ...WIRE.cables[w.cable] } : null;
+  const opts = [...list, ...(cur && !list.some(c => c.id === cur.id) ? [cur] : [])], bulk = !cur && bulkFor(A.mate, B.mate);
+  const st = cur && !list.some(c => c.id === cur.id) ? 'warn' : ck.st, route = w.route || '';
+  box.innerHTML = `<p><b>Kabel ${i + 1}</b> <span class="wst ${st}"><span aria-hidden="true">${W_ICON[st]}</span> ${W_ST[st]}</span></p>${ck.msg ? `<p class="hint">${esc(ck.msg)}</p>` : ''}
+    ${wireEndBox('Von', A)}<label>Nach<select data-wp="retarget">${wirePick(idx, used, A, w.b)}</select></label><p class="wend"><small><b>${esc(B.owner)}</b> · ${esc(B.where)}</small></p>
+    <label>Kabelweg<select data-wp="route">${[['', 'Automatisch'], ['l', 'Links entlang'], ['r', 'Rechts entlang'], ['hand', 'Von Hand']].map(([k, t]) => `<option value="${k}"${k === route ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+    ${route === 'hand' ? `<p class="hint">${view === '3d' ? 'Die orangen Punkte in 3D ziehen. Ein Klick auf einen großen Punkt entfernt ihn wieder.' : 'Zum Umlegen in die 3D-Ansicht wechseln.'}</p>` : ''}
+    <p class="hint" data-w3len="${w.id}">${wireLen3D(w.id)}</p>
+    <label>Kabel<select data-wf="cable" data-wid="${w.id}"><option value="">selbst konfektionieren${bulk ? ' (' + esc(bulk.n) + ')' : ''}</option>${opts.map(c => `<option value="${c.id}" ${c.id === w.cable ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</select></label>
+    ${wireData(A, B)}
+    <label>Länge (m)${cur && cur.lengths ? `<select data-wf="len" data-wid="${w.id}">${cur.lengths.map(v => `<option value="${v}" ${v === w.len ? 'selected' : ''}>${fmtN(v)} m</option>`).join('')}</select>` : `<input type="number" min="0.1" step="0.1" value="${w.len ?? ''}" data-wf="len" data-wid="${w.id}">`}</label>
+    <label>Bezeichnung<input type="text" value="${esc(w.label)}" data-wf="label" data-wid="${w.id}" placeholder="z. B. Mic 1"></label>
+    <div class="wacts"><button type="button" class="btn sm" data-wp="close">Schließen (Esc)</button><button type="button" class="btn sm danger" data-wp="del">Kabel löschen</button></div>`;
 }
 function renderWire() { renderStage(layout()); renderWiring(); }
 function renderSummary(L, B) {
@@ -5639,7 +5731,7 @@ function devPorts(d, base, owner, where, item, depth) {
     const det = (d.iox && d.iox[s] && d.iox[s][gi]) || null;
     for (let n = 0; n < g.count; n++) {
       const p = (det && det.ports && det.ports[n]) || {}, nm = g.label || g.type;
-      out.push({ key: `${base}:${s}:${gi}:${n}`, item, owner, where, side: s, z: portZ(item, s, depth || +d.d || 200),
+      out.push({ key: `${base}:${s}:${gi}:${n}`, item, owner, where, side: s, type: g.type, sig: g.label, z: portZ(item, s, depth || +d.d || 200),
         lbl: p.label || (g.count > 1 ? `${nm} · ${n + 1}/${g.count}` : nm),
         mate: m ? { face: p.face || m.face, ...((p.gender || m.gender) && { gender: p.gender || m.gender }) } : null,
         dir: p.dir || (det && det.dir) || null });
@@ -5734,24 +5826,10 @@ function wireRows() {
 }
 const wireName = r => r.cable ? tr(r.cable.n) : r.bulk ? `${tr(r.bulk.n)} · ${tr('selbst konfektionieren')}` : tr('selbst konfektionieren');
 const wireEndTxt = P => `${P.owner} · ${P.lbl}`;
-let WSEL = null, WFILT = 'all', WQ = '';
+let WSEL = null;
 function newWire(A, B) {
   const ck = wireCheck(A, B), m = wireLen(A, B), c = ck.cables[0];
   return { id: uid(), a: A.key, b: B.key, cable: c ? c.id : '', len: c ? pickLen(c.lengths, m) : roundLen(m), label: '' };
-}
-function wireListHTML(groups, used, idx) {
-  const S = WSEL && idx.get(WSEL), q = WQ.trim().toLowerCase();
-  return groups.map(g => {
-    const ports = g.ports.filter(p => (WFILT === 'all' || (WFILT === 'free') === !used.has(p.key))
-      && (!q || `${g.title} ${g.where} ${p.lbl} ${sideName(p.mate)}`.toLowerCase().includes(q)));
-    if (!ports.length) return '';
-    return `<div class="wgrp"><h3>${esc(g.title)}<small>${esc(g.where)}</small></h3><div class="wports">${ports.map(p => {
-      const w = used.get(p.key), o = w && idx.get(w.a === p.key ? w.b : w.a);
-      let cls = p.key === WSEL ? ' on' : w ? ' used' : '';
-      if (S && p.key !== WSEL && !w) { const st = wireCheck(S, p).st; cls += st === 'bad' ? ' dim' : st === 'ok' ? ' fit' : ''; }
-      return `<button type="button" class="wp${cls}" data-wport="${esc(p.key)}" title="${esc(`${p.lbl} · ${p.panel ? 'Rückseite: ' : ''}${sideName(p.mate)}${p.dir ? ' · ' + ({ in: 'Eingang', out: 'Ausgang', io: 'Ein/Aus' })[p.dir] : ''}`)}"><b>${esc(p.lbl)}</b><small><span>${p.panel ? 'Rückseite:' : p.side === 'f' ? 'vorn ·' : 'hinten ·'}</span> ${esc(sideName(p.mate))}</small>${o ? `<small class="to">→ ${esc(o.owner)} · ${esc(o.lbl)}</small>` : ''}</button>`;
-    }).join('')}</div></div>`;
-  }).join('') || '<p class="hint">Keine Anschlüsse für diesen Filter.</p>';
 }
 /* ---------- Verkabelung: Rackansicht mit Kabellinien (vorn / Seite / hinten umschaltbar) ----------
    Jeder Anschluss bekommt einen Punkt in der Ansicht, zu der er zeigt: Gerätefronten vorn montierter Geräte in der
@@ -5900,7 +5978,7 @@ function loadThree() {
 }
 const W3G = 10;   // Rasterweite der Kabelwege (mm)
 const W3 = { wrap: null, r: null, scene: null, cam: null, tgt: null, sph: { th: .55, ph: 1.05, r: 1500 }, sigGeo: '', sigW: '', model: null,
-  gItems: null, gPorts: null, gCables: null, gCase: null, ports: [], cables: [], len: new Map(), showCase: true, caseMode: 'full', wheels: true, busy: false, tex: null, ctx: null, fitDone: false, build: 0, route: 0 };
+  gItems: null, gPorts: null, gCables: null, gCase: null, ports: [], cables: [], len: new Map(), showCase: true, side: 'all', hovPort: '', hovWire: '', paths: new Map(), R: null, gPrev: null, gVia: null, caseMode: 'full', wheels: true, busy: false, tex: null, ctx: null, fitDone: false, build: 0, route: 0 };
 const PANEL_KINDS = ['dpanel', 'cpanel', 'sysboxx', 'label', 'brush', 'vent', 'blank'];
 // Steckerkörper aus der Library (b3d: Körpermaße aus Herstellerzeichnungen). Teile entlang der Einbauachse, r = Abstand
 // zur Blendenvorderseite (+ hinter der Blende). Kontur rund (d) oder eckig (w × h); fehlt sie, Ersatz aus dem Flansch.
@@ -6225,7 +6303,7 @@ function w3Route(R, s, t) {
 }
 // Signaturen: Geometrie (Elemente, Case) und Verbindungen getrennt
 const w3Sig = () => JSON.stringify([state.case, state.items.map(i => [i.id, i.kind, i.pos, i.he, i.side, i.depth, i.dev, i.shelf, i.dw, i.foam, i.inlay, i.gearOff, i.cut, i.cutLen, (i.devs || []).map(o => [o.dev, o.x, o.z, o.r, o.on, o.gap]), (i.cons || []).map(c => [c.k, c.x, c.y, c.mount]), i.mounts, i.slots, i.rows && i.rows.length, i.tray])]);
-const w3SigW = () => JSON.stringify(state.wires.map(w => [w.id, w.a, w.b]));
+const w3SigW = () => JSON.stringify(state.wires.map(w => [w.id, w.a, w.b, w.route, w.via]));
 // Ansicht als Canvas (Textur)
 async function w3Canvas(mode, inner) {
   const L = layout(), keep = sel, ks = selSlot; sel = null; selSlot = null;
@@ -6250,6 +6328,7 @@ function w3Init(THREE) {
   const wrap = document.createElement('div'); wrap.className = 'w3wrap';
   wrap.innerHTML = `<div class="w3cube" aria-hidden="true"><div class="w3cb">${[['f', 'Vorne'], ['b', 'Hinten'], ['r', 'Rechts'], ['l', 'Links'], ['t', 'Oben'], ['u', 'Unten']].map(([k, t]) => `<div class="w3f w3f-${k}" data-w3v="${k}">${t}</div>`).join('')}</div></div>
     <div class="w3bar"><button type="button" class="w3btn" data-w3v="home" title="Startansicht (Isometrie)">Start</button><button type="button" class="w3btn" data-w3v="fit" title="Alles zeigen (Doppelklick)">Alles</button>
+      <span class="w3seg" role="group" aria-label="Seite">${[['all', 'Ganzes Case'], ['front', 'Vorderseite'], ['rear', 'Rückseite']].map(([k, t]) => `<button type="button" class="w3btn" data-w3side="${k}" aria-pressed="${k === W3.side}">${t}</button>`).join('')}</span>
       <label class="w3sel">Case <select data-w3case>${[['full', 'voll'], ['glass', 'durchsichtig'], ['off', 'aus']].map(([k, t]) => `<option value="${k}" ${W3.caseMode === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
       <span class="w3body" hidden><label class="check"><input type="checkbox" data-w3wheels> Rollen</label>
       <label class="check"><input type="checkbox" data-w3lid="lidF"> <span><span data-w3lidn>Tür</span> vorn zu</span></label><label class="check"><input type="checkbox" data-w3lid="lidR"> <span><span data-w3lidn>Tür</span> hinten zu</span></label></span></div>
@@ -6761,7 +6840,7 @@ function w3Build(THREE, groups) {
       m.material[fi] = new THREE.MeshLambertMaterial({ map: t });
     });
     Object.values(base).forEach(t => W3.tex.push(t));
-    show(); W3.busy = false; w3Busy(''); w3Draw();
+    show(); W3.busy = false; w3Busy(''); w3Side(); w3Draw();
   }).catch(() => { if (seq !== W3.build) return; show(); W3.busy = false; w3Busy(''); w3Draw(); });
 }
 // Bedienelemente zum Case in der 3D-Ansicht (nur ProCase mit Maßen): Rollen, Türen/Deckel, Lage der hinteren Schiene
@@ -6789,36 +6868,123 @@ function w3Ports(THREE) {
   S.add(g); w3Paint();
 }
 // Kabelwege berechnen (asynchron in Häppchen) und als Rohre zeichnen
+// Way of one cable from port a to port b (model ports). w.route: '' automatic, 'l'/'r' along that wall, 'hand' through w.via.
+function wireVia(a, b, w) {
+  if (w.route === 'hand') return w.via || [];
+  if (w.route !== 'l' && w.route !== 'r') return [];
+  const x = w.route === 'l' ? CW + 8 : W_RV - CW - 8;
+  return [[x, a.y, a.z + a.n * 40], [x, b.y, b.z + b.n * 40]];
+}
+function wireWay(R, a, b, w) {
+  const via = wireVia(a, b, w), cells = [w3Free(R, a), ...via.map(([x, y, z]) => w3Free(R, { x, y, z, n: 0 })), w3Free(R, b)];
+  const at = q => [R.cx(q % R.nx), R.cy(Math.floor(q / R.nx) % R.ny), R.cz(Math.floor(q / (R.nx * R.ny)))];
+  const stops = [[a.x, a.y, a.z], ...via, [b.x, b.y, b.z]], mid = [];
+  let ok = true;
+  for (let k = 1; k < cells.length; k++) {
+    const path = w3Route(R, cells[k - 1], cells[k]);
+    if (path) mid.push(...path.map(at)); else { ok = false; mid.push(stops[k - 1], stops[k]); }
+  }
+  const manual = !!w.route;
+  if (!ok && !manual) return { ok, manual, pts: [stops[0], stops[stops.length - 1]] };
+  const pts = w3Simplify([stops[0], [a.x + a.nx * W3G * .8, a.y, a.z + a.n * W3G * .8], ...mid, [b.x + b.nx * W3G * .8, b.y, b.z + b.n * W3G * .8], stops[stops.length - 1]]
+    .filter((p, k, l) => !k || Math.hypot(p[0] - l[k - 1][0], p[1] - l[k - 1][1], p[2] - l[k - 1][2]) > .01));
+  return { ok, manual, pts };
+}
+const wireMetres = pts => pts.reduce((m, p, k) => k ? m + Math.hypot(p[0] - pts[k - 1][0], p[1] - pts[k - 1][1], p[2] - pts[k - 1][2]) : 0, 0) / 1000;
+const w3Tube = (THREE, pts, r, mat) => new THREE.Mesh(new THREE.TubeGeometry(w3Curve(THREE, pts.map(p => w3P(THREE, ...p))), Math.max(16, pts.length * 10), r, 8, false), mat);
+function w3Dash(THREE, pts, color) {
+  const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color, dashSize: 8, gapSize: 6 }));
+  l.computeLineDistances(); return l;
+}
+const w3Drop = g => { if (!g) return; W3.scene.remove(g); g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); };
+// Live preview while a cable is started: the real way to the port under the pointer, else a dashed line to the pointer
+function w3Preview(key, ray) {
+  const THREE = W3.THREE, M = W3.model; if (!M) return;
+  const a = WSEL && M.ports.find(p => p.key === WSEL), b = a && key && key !== WSEL && M.ports.find(p => p.key === key);
+  const free = b && !state.wires.some(w => w.a === key || w.b === key);
+  const id = free ? `${WSEL}|${key}` : '';
+  if (id && W3.prevId === id && W3.gPrev && W3.prevModel === M) return;
+  w3Drop(W3.gPrev); W3.gPrev = null; W3.prevId = id; W3.prevModel = M; W3.prevTxt = '';
+  if (!a || !WSHOW || (!free && !ray)) return;
+  const g = W3.gPrev = new THREE.Group(); W3.scene.add(g);
+  if (!free) {   // end of the line: under the pointer, on the plane through the start port that faces the camera
+    const from = w3P(THREE, a.x, a.y, a.z), n = W3.cam.getWorldDirection(new THREE.Vector3());
+    const to = ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(n, from), new THREE.Vector3());
+    if (to) g.add(w3Dash(THREE, [from, to], 0x4f8cff));
+    return;
+  }
+  if (!W3.R || W3.R.model !== M) W3.R = Object.assign(w3Grid(M), { model: M });
+  const A = W3.ctx.idx.get(WSEL), B = W3.ctx.idx.get(key); if (!A || !B) return;
+  const way = wireWay({ ...W3.R, used: W3.R.used.slice() }, a, b, {}), st = wireCheck(A, B).st;
+  const col = way.ok ? W_LCOL[st] : '#ff5a4f';
+  g.add(way.ok ? w3Tube(THREE, way.pts, 2.4, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .55, depthWrite: false }))
+    : w3Dash(THREE, way.pts.map(p => w3P(THREE, ...p)), col));
+  W3.prevTxt = ` · ${fmtN(Math.round(wireMetres(way.pts) * 100) / 100)} m${way.ok ? '' : ' · ' + tr('kein kollisionsfreier Weg')}${st === 'bad' ? ' · ' + tr('passt nicht') : ''}`;
+}
+// Handles of a hand-laid cable: big = way point (drag, click removes), small = new way point (drag)
+function w3Handles() {
+  const THREE = W3.THREE, M = W3.model;
+  w3Drop(W3.gVia); W3.gVia = null;
+  const w = state.wires.find(x => x.id === WHI); if (!WSHOW || !w || w.route !== 'hand' || !M) return;
+  const a = M.ports.find(p => p.key === w.a), b = M.ports.find(p => p.key === w.b); if (!a || !b) return;
+  const via = w.via || [], g = W3.gVia = new THREE.Group(); W3.scene.add(g);
+  const add = (p, i, isNew) => {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(isNew ? 4.5 : 7, 16, 12), new THREE.MeshBasicMaterial({ color: 0xff8a1f, depthTest: false, transparent: true, opacity: isNew ? .65 : 1 }));
+    m.position.copy(w3P(THREE, ...p)); m.renderOrder = 8; m.userData = { via: i, isNew, wire: w.id }; g.add(m);
+  };
+  via.forEach((p, i) => add(p, i, false));
+  const path = W3.paths.get(w.id);
+  if (!via.length && path) { const c = w3Curve(THREE, path.map(p => w3P(THREE, ...p))).getPointAt(.5); add([c.x + W_RV / 2, M.yBot + CW - c.y, -c.z], 0, true); return; }
+  const stops = [[a.x, a.y, a.z], ...via, [b.x, b.y, b.z]];
+  for (let i = 1; i < stops.length; i++) add(stops[i - 1].map((v, k) => (v + stops[i][k]) / 2), i - 1, true);
+}
+// Ansicht „ganzes Case / Vorderseite / Rückseite“: front hides the rear-mounted modules, rear makes them see-through
+function w3Side() {
+  if (!W3.r) return;
+  const side = W3.side, up = id => state.items.find(i => i.id === id);
+  if (W3.gCase) W3.gCase.visible = W3.showCase && side === 'all';
+  [W3.gItems, W3.gOld].forEach(g => g && g.children.forEach(o => {
+    const it = up(o.userData && o.userData.item), rear = !!it && it.side === 'rear';
+    const hide = rear && side === 'front', ghost = rear && side === 'rear';
+    o.userData.off = hide || ghost;
+    o.visible = !hide && !(ghost && o.isLineSegments);
+    o.traverse(m => {
+      if (!m.isMesh) return;
+      if (m.userData.mat && !ghost) { m.material = m.userData.mat; m.userData.mat = null; }
+      else if (ghost && !m.userData.mat) {
+        m.userData.mat = m.material;
+        const fade = x => Object.assign(x.clone(), { transparent: true, opacity: .14, depthWrite: false });
+        m.material = Array.isArray(m.material) ? m.material.map(fade) : fade(m.material);
+      }
+    });
+  }));
+  W3.ports.forEach(m => { const P = W3.ctx && W3.ctx.idx.get(m.userData.port); m.visible = !(side === 'front' && P && P.item.side === 'rear'); });
+  W3.wrap.querySelectorAll('[data-w3side]').forEach(b => b.setAttribute('aria-pressed', b.dataset.w3side === side));
+}
 async function w3Cables(THREE) {
   const S = W3.scene, M = W3.model; if (!M) return;
   if (W3.gCables) { S.remove(W3.gCables); W3.gCables.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
-  const g = W3.gCables = new THREE.Group(); S.add(g); W3.cables = []; W3.len = new Map();
-  if (!state.wires.length) { w3Paint(); return; }
-  const seq = ++W3.route, R = w3Grid(M), pm = new Map(M.ports.map(p => [p.key, p]));
+  const g = W3.gCables = new THREE.Group(); S.add(g); W3.cables = []; W3.len = new Map(); W3.paths = new Map();
+  W3.R = null; W3.prevId = '';
+  if (!state.wires.length) { W3.route++; w3Busy(''); w3Paint(); return; }
+  const seq = ++W3.route, R = Object.assign(w3Grid(M), { model: M }), pm = new Map(M.ports.map(p => [p.key, p]));
   w3Busy('Kabelwege werden berechnet …');
   for (const [i, w] of state.wires.entries()) {
     if (seq !== W3.route) return;
     const a = pm.get(w.a), b = pm.get(w.b), A = W3.ctx.idx.get(w.a), B = W3.ctx.idx.get(w.b); if (!a || !b || !A || !B) continue;
-    const path = w3Route(R, w3Free(R, a), w3Free(R, b));
-    let pts;
-    if (path) {
-      pts = [[a.x, a.y, a.z], [a.x + a.nx * W3G * .8, a.y, a.z + a.n * W3G * .8], ...path.map(q => [R.cx(q % R.nx), R.cy(Math.floor(q / R.nx) % R.ny), R.cz(Math.floor(q / (R.nx * R.ny)))]), [b.x + b.nx * W3G * .8, b.y, b.z + b.n * W3G * .8], [b.x, b.y, b.z]];
-      pts = w3Simplify(pts);
-    } else pts = [[a.x, a.y, a.z], [b.x, b.y, b.z]];
-    let len = 0; for (let k = 1; k < pts.length; k++) len += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1], pts[k][2] - pts[k - 1][2]);
-    W3.len.set(w.id, { m: len / 1000, ok: !!path });
-    const st = wireCheck(A, B).st, col = path ? W_LCOL[st] : '#ff5a4f';
-    let tube;
-    if (path) tube = new THREE.Mesh(new THREE.TubeGeometry(w3Curve(THREE, pts.map(p => w3P(THREE, ...p))), Math.max(16, pts.length * 10), 2.4, 8, false), new THREE.MeshLambertMaterial({ color: col, emissive: 0x000000 }));
-    else { tube = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(p => w3P(THREE, ...p))), new THREE.LineDashedMaterial({ color: col, dashSize: 8, gapSize: 6 })); tube.computeLineDistances(); }
-    tube.userData = { wire: w.id, no: i + 1, ok: !!path, col };
+    const { pts, ok, manual } = wireWay(R, a, b, w);
+    W3.len.set(w.id, { m: wireMetres(pts), ok, manual }); W3.paths.set(w.id, pts);
+    const st = wireCheck(A, B).st, col = ok || manual ? W_LCOL[st] : '#ff5a4f';
+    const tube = ok || manual ? w3Tube(THREE, pts, 2.4, new THREE.MeshLambertMaterial({ color: col, emissive: 0x000000 }))
+      : w3Dash(THREE, pts.map(p => w3P(THREE, ...p)), col);
+    tube.userData = { wire: w.id, no: i + 1, ok, col };
     g.add(tube); W3.cables.push(tube);
     if (i % 3 === 2) { w3Draw(); await new Promise(r => setTimeout(r, 0)); }
   }
-  w3Busy(''); w3Paint();
-  const bad = [...W3.len.values()].filter(x => !x.ok).length;
+  W3.R = R; w3Busy(''); w3Paint();
+  const bad = [...W3.len.values()].filter(x => !x.ok && !x.manual).length;
   if (bad) toast(`${bad} Kabel ohne kollisionsfreien Weg (rot gestrichelt) – Anschluss eingebaut (Kollision?) oder kein Durchgang: Bürstenblende oder freie HE vorsehen`);
-  const el = $('#wiring'); if (el && state.step === 2) el.querySelectorAll('[data-w3len]').forEach(s => { const L2 = W3.len.get(s.dataset.w3len); if (L2 && L2.ok) s.textContent = tr(`Kabelweg 3D ${fmtN(Math.round(L2.m * 100) / 100)} m`); });
+  if (state.step === 2) document.querySelectorAll('[data-w3len]').forEach(s => { s.textContent = wireLen3D(s.dataset.w3len); });
 }
 // gerade Abschnitte zusammenfassen
 function w3Simplify(p) {
@@ -6850,7 +7016,8 @@ function w3Curve(THREE, P) {
 // Farben/Hervorhebung nach Auswahl (WSEL), Verbindungen (used) und hervorgehobenem Kabel (WHI)
 function w3Paint() {
   if (!W3.r || !W3.ctx) return;
-  if (W3.gPorts) W3.gPorts.visible = WSHOW; if (W3.gCables) W3.gCables.visible = WSHOW;
+  const wires = WSHOW && !w3Opened().size;   // no ports or cables in front of an open drawer
+  if (W3.gPorts) W3.gPorts.visible = wires; if (W3.gCables) W3.gCables.visible = wires;
   RACK3.mark();
   const { idx, used } = W3.ctx, S = WSEL && idx.get(WSEL);
   W3.ports.forEach(m => {
@@ -6858,10 +7025,12 @@ function w3Paint() {
     if (k === WSEL) { col = 0x4f8cff; sc = 1.6; }
     else if (used.has(k)) col = 0x3ddc84;
     else if (S && P) { const st = wireCheck(S, P).st; if (st === 'ok') { col = 0x3ddc84; sc = 1.3; } else if (st === 'bad') { op = .25; } else col = 0xf0a050; }
+    if (k === W3.hovPort && k !== WSEL) { sc = Math.max(sc, 1) * 1.7; if (col === 0xd8dde3) col = 0x4f8cff; op = 1; }
     m.material.color.setHex(col); m.material.transparent = op < 1; m.material.opacity = op; m.scale.setScalar(sc * (m.userData.small || 1));
   });
-  W3.cables.forEach(t => { const on = t.userData.wire === WHI; if (t.material.emissive) t.material.emissive.setHex(on ? 0x335577 : 0); t.material.opacity = WHI && !on ? .35 : 1; t.material.transparent = !!WHI && !on; });
-  w3Draw();
+  W3.cables.forEach(t => { const on = t.userData.wire === WHI; if (t.material.emissive) t.material.emissive.setHex(on ? 0x335577 : t.userData.wire === W3.hovWire ? 0x223a55 : 0); t.material.opacity = WHI && !on ? .35 : 1; t.material.transparent = !!WHI && !on; });
+  if (W3.gPrev && (!WSEL || !WSHOW)) { w3Drop(W3.gPrev); W3.gPrev = null; W3.prevId = ''; }
+  w3Handles(); if (W3.gVia) W3.gVia.visible = wires; w3Side(); w3Draw();
 }
 function w3Draw() {
   if (!W3.r || !W3.wrap.isConnected) return;
@@ -6949,9 +7118,17 @@ const RACK3 = {
   pick(ray) {
     const M = W3.model; if (!M || !W3.gItems) return null;
     ray.params.Line = { threshold: 4 };
+    this.ray = ray.ray.clone();
+    const via = W3.gVia && ray.intersectObjects(W3.gVia.children, false)[0];
+    if (via) return { t: 'via', o: via.object };
     const up = o => { while (o && !(o.userData && o.userData.item)) o = o.parent; return o; };
-    const hi = ray.intersectObjects(W3.gItems.children, true).find(h => h.object.isMesh && up(h.object));
-    const hp = WSHOW ? ray.intersectObjects([...W3.ports, ...W3.cables], false)[0] : null;
+    const hi = ray.intersectObjects(W3.gItems.children, true).find(h => h.object.isMesh && up(h.object) && !up(h.object).userData.off);
+    let hp = WSHOW ? ray.intersectObjects([...W3.ports.filter(p => p.visible), ...W3.cables], false)[0] : null;
+    if (WSHOW && !(hp && hp.object.userData.port)) {   // ports are small: a near miss counts, too
+      let best = hi && hi.object.userData.con ? 0 : 25;
+      W3.ports.forEach(m => { if (!m.visible) return; const d = ray.ray.distanceSqToPoint(m.position), dist = ray.ray.origin.distanceTo(m.position);
+        if (d < best && (!hi || dist < hi.distance + 25)) { best = d; hp = { object: m, distance: dist }; } });
+    }
     if (hp && (!hi || hp.distance < hi.distance + 25)) return { t: hp.object.userData.port ? 'port' : 'wire', o: hp.object };   // connector bodies stick out a little in front of their port
     const fr = this.free(ray);
     if (hi && !(fr && fr.rail && fr.dist < hi.distance)) return { t: 'item', id: up(hi.object).userData.item, dev: up(hi.object).userData.dev, point: hi.point };
@@ -6968,21 +7145,34 @@ const RACK3 = {
   },
   tip(h) {
     const ctx = W3.ctx, u = h.o && h.o.userData;
-    if (h.t === 'port') { const P = ctx.idx.get(u.port); return P ? `${P.owner} · ${P.lbl} · ${sideName(P.mate)}` : ''; }
+    if (h.t === 'via') return tr(u.isNew ? 'Ziehen legt das Kabel hier entlang' : 'Ziehen verschiebt · Klick entfernt den Punkt');
+    if (h.t === 'port') { const P = ctx.idx.get(u.port); return P ? `${P.owner} · ${P.lbl} · ${sideName(P.mate)}${WSEL ? W3.prevTxt || '' : ''}` : ''; }
     if (h.t === 'wire') { const w = state.wires.find(x => x.id === u.wire), A = w && ctx.idx.get(w.a), B = w && ctx.idx.get(w.b), L2 = W3.len.get(u.wire); return A && B ? `${u.no}${w.label ? ' „' + w.label + '“' : ''}: ${wireEndTxt(A)} → ${wireEndTxt(B)}${L2 ? ' · ' + fmtN(Math.round(L2.m * 100) / 100) + ' m' + (L2.ok ? '' : ' · ' + tr('kein kollisionsfreier Weg')) : ''}` : ''; }
     if (h.t === 'free') return tr(`Hier einsetzen: ${h.side === 'front' ? 'vorn' : 'hinten'}, HE ${fmtN(h.pos + 1)}`);
     const it = this.item(h), o = it && h.dev && it.devs && it.devs.find(q => q.id === h.dev);
     if (o && bayOf(it)) return `${devOf(o.dev).n} · ${Math.round(devPlace(it, o).y)} mm ${tr('hoch')}${it.id === sel ? ' · ' + tr('ziehen verschiebt · Umschalt: Höhe · R dreht') : ''}`;
     return it ? `${title(it)} · ${heRange(it)} · ${tr(sideTxt(it))}${it.kind === 'drawer' ? ' · ' + tr(w3Opened().has(it.id) ? 'Klick schließt' : 'Klick öffnet') : ''}${it.id === sel ? ' · ' + tr('ziehen verschiebt') : ''}` : '';
   },
-  cursor: h => h.t === 'free' ? 'copy' : h.t === 'item' && h.id === sel ? 'move' : 'pointer',
+  cursor: h => h.t === 'via' ? 'move' : h.t === 'free' ? (WSEL ? 'crosshair' : 'copy') : h.t === 'item' && h.id === sel ? 'move' : 'pointer',
   hover(h) {
+    const port = h && h.t === 'port' ? h.o.userData.port : '', wire = h && h.t === 'wire' ? h.o.userData.wire : '';
+    if (WSEL && W3.model) { w3Preview(port, h !== null || this.ray ? this.ray : null); w3Draw(); }
+    if (port !== W3.hovPort || wire !== W3.hovWire) { W3.hovPort = port; W3.hovWire = wire; w3Paint(); }
+    if (WSEL && h && h.t === 'free') h = null;   // while a cable is started, free slots add nothing
     const k = h && h.t === 'free' ? h.side + h.pos : ''; if (k === this.hk) return; this.hk = k;
     if (k) this.ghost(h.side, h.pos, Math.min(1, gapAt(h.side, h.pos)), 0, 0x4f8cff); else this.ghost(null);
     w3Draw();
   },
   click(h) {
     if (!h) return;
+    if (h.t === 'via') {
+      const w = state.wires.find(x => x.id === h.o.userData.wire); if (!w || h.o.userData.isNew) return;
+      w.via.splice(h.o.userData.via, 1); renderSoft(); return;
+    }
+    if (h.t !== 'port' && h.t !== 'wire') {
+      if (WSEL) return;   // a started cable stays until the second port or Escape
+      if (WHI) { WHI = null; renderWire(); }
+    }
     if (h.t === 'port') wirePort(h.o.userData.port);
     else if (h.t === 'wire') wireMark(h.o.userData.wire);
     else if (h.t === 'free') { this.hover(null); openAdd(null, h.side, h.pos); }
@@ -6996,6 +7186,14 @@ const RACK3 = {
   },
   // Only the selected module can be dragged, so turning the rack never moves one by accident.
   grab(h) {
+    if (h.t === 'port') {   // drag a cable to its other end; a used port moves this end of its cable
+      const key = h.o.userData.port, w = state.wires.find(x => x.a === key || x.b === key);
+      return { portDrag: true, key: w ? (w.a === key ? w.b : w.a) : key, wire: w, was: { WSEL, WHI }, to: '' };
+    }
+    if (h.t === 'via') {
+      const T = W3.THREE, o = h.o;
+      return { viaH: o, from: o.position.clone(), plane: new T.Plane().setFromNormalAndCoplanarPoint(W3.cam.getWorldDirection(new T.Vector3()), o.position) };
+    }
     const it = this.item(h); if (!it || it.id !== sel || sbxEditing()) return null;
     if (h.dev && bayOf(it)) return this.grabDev(h, it, it.devs.find(q => q.id === h.dev));
     if (isLoose(it)) return null;
@@ -7004,6 +7202,23 @@ const RACK3 = {
       parts: [W3.gItems, W3.gOld].filter(Boolean).flatMap(g => g.children).filter(o => o.userData && o.userData.item === it.id).map(o => [o, o.position.y]) };
   },
   move(d, ray, e) {
+    if (d.portDrag) {
+      if (WSEL !== d.key) { WSEL = d.key; WHI = null; renderWirePanel(wireCtx()); w3Paint(); }
+      const h = this.pick(ray), k = h && h.t === 'port' ? h.o.userData.port : '';
+      d.to = k && k !== d.key && !state.wires.some(w => w !== d.wire && (w.a === k || w.b === k)) ? k : '';
+      W3.hovPort = d.to; w3Paint(); w3Preview(d.to, this.ray); w3Draw();
+      const P = d.to && W3.ctx.idx.get(d.to);
+      return P ? `${P.owner} · ${P.lbl}${W3.prevTxt || ''}` : tr('Auf den zweiten Anschluss ziehen');
+    }
+    if (d.viaH) {
+      const p = ray.ray.intersectPlane(d.plane, new W3.THREE.Vector3()); if (!p) return '';
+      const M = W3.model;   // stay inside the case
+      p.x = Math.max(CW + 4 - W_RV / 2, Math.min(W_RV / 2 - CW - 4, p.x));
+      p.y = Math.max(4, Math.min(M.yBot - M.yTop + CW - 4, p.y));
+      p.z = Math.max(-M.zMax + 5, Math.min(-M.zMin - 5, p.z));
+      d.viaH.position.copy(p); d.to = p; w3Draw();
+      return tr('Loslassen legt das Kabel hier entlang');
+    }
     if (d.dev) return this.moveDevDrag(d, ray, e);
     const p = ray.ray.intersectPlane(d.plane, new W3.THREE.Vector3()); if (!p) return '';
     const it = d.it, dz = p.z - d.from.z, half = W3.model.RR / 2, lim = Math.max(state.case.he, layout().maxEnd + it.he);
@@ -7016,6 +7231,20 @@ const RACK3 = {
     return `${heRange({ pos: d.pos, he: it.he })} · ${tr(d.side === 'rear' ? 'hinten' : 'vorn')}${hit ? ' · ' + tr('belegt · schiebt nach unten') : ''}`;
   },
   drop(d) {
+    if (d.portDrag) {
+      W3.hovPort = '';
+      if (!d.to) { this.cancel(d); return; }
+      WSEL = null;
+      if (!d.wire) { WSEL = d.key; wirePort(d.to); return; }
+      const { idx } = wireCtx(), A = idx.get(d.key), B = idx.get(d.to); WHI = d.wire.id;
+      if (A && B && d.to !== d.wire.a && d.to !== d.wire.b) { Object.assign(d.wire, newWire(A, B), { id: d.wire.id, label: d.wire.label }); delete d.wire.route; delete d.wire.via; }
+      renderSoft(); return;
+    }
+    if (d.viaH) {
+      const u = d.viaH.userData, w = state.wires.find(x => x.id === u.wire); if (!w || !d.to) return;
+      const p = [d.to.x + W_RV / 2, W3.model.yBot + CW - d.to.y, -d.to.z].map(Math.round);
+      w.via = w.via || []; w.via.splice(u.via, u.isNew ? 0 : 1, p); renderSoft(); return;
+    }
     if (d.dev) return this.dropDev(d);
     this.ghost(null); this.hk = '';
     const it = d.it; if (d.pos === it.pos && d.side === it.side) { this.cancel(d); return; }
@@ -7064,7 +7293,7 @@ const RACK3 = {
     sel = it.id; SELDEV = o.id; selSlot = null; render();
     toast(`${devOf(o.dev).n} → ${isLoose(it) ? tr('frei im Case') : `${shelfOf(it).short} ${heRange(it)}`}`);
   },
-  cancel(d) { if (d.dev) { this.restoreDev(d); d.meshes.forEach(([m, pos]) => m.position.copy(pos)); w3Paint(); return; } d.parts.forEach(([o, y]) => { o.position.y = y; }); this.ghost(null); this.hk = ''; w3Paint(); },
+  cancel(d) { if (d.portDrag) { WSEL = d.was.WSEL; WHI = d.was.WHI; W3.hovPort = ''; renderWire(); return; } if (d.viaH) { d.viaH.position.copy(d.from); w3Paint(); return; } if (d.dev) { this.restoreDev(d); d.meshes.forEach(([m, pos]) => m.position.copy(pos)); w3Paint(); return; } d.parts.forEach(([o, y]) => { o.position.y = y; }); this.ghost(null); this.hk = ''; w3Paint(); },
   box(x0, x1, y0, y1, z0, z1, o) { o.scale.set(x1 - x0, y1 - y0, z1 - z0); o.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); },
   // translucent target volume while adding or moving
   ghost(side, pos, he, depth, color) {
@@ -7088,7 +7317,12 @@ const RACK3 = {
 };
 function w3Events(THREE) {
   v3Events(THREE, W3, RACK3, w3Draw, () => w3View('fit'));
-  W3.wrap.addEventListener('click', e => { const v = e.target.closest('[data-w3v]'); if (v) w3View(v.dataset.w3v); });
+  W3.wrap.addEventListener('click', e => {
+    const v = e.target.closest('[data-w3v]'); if (v) w3View(v.dataset.w3v);
+    const s = e.target.closest('[data-w3side]'); if (!s) return;
+    W3.side = s.dataset.w3side; if (W3.side !== 'all') WSHOW = true;   // the side views are for cabling
+    renderWire(); w3View({ all: 'home', front: 'f', rear: 'b' }[W3.side]);
+  });
   const again = () => { W3.sigGeo = ''; render(); };
   W3.wrap.addEventListener('change', e => {
     const t = e.target;
@@ -7104,7 +7338,6 @@ function renderWiring() {
   if (!hasWireData()) { el.innerHTML = `<section class="card"><header><h2>Verkabelung</h2></header><div class="body"><p class="hint">Die geladene Stagecraft Library enthält noch keine Verkabelungsdaten (wiring.json). Library im Fenster „Library“ aktualisieren.</p></div></section>`; return; }
   const { groups, idx, used } = wireCtx();
   const nPorts = idx.size, nUsed = [...idx.keys()].filter(k => used.has(k)).length;
-  const S = WSEL && idx.get(WSEL);
   const rows = state.wires.map((w, i) => {
     const A = idx.get(w.a), B = idx.get(w.b);
     if (!A || !B) return `<tr><td>${i + 1}</td><td colspan="4"><span class="wst bad">✕ Anschluss fehlt</span> <small>Element oder Stecker wurde entfernt/geändert</small></td><td><button type="button" class="btn sm danger" data-wdel="${w.id}" title="Verbindung löschen">✕</button></td></tr>`;
@@ -7114,44 +7347,35 @@ function renderWiring() {
     const lens = cur && cur.lengths ? cur.lengths : null;
     const st = cur && !list.some(c => c.id === cur.id) ? 'warn' : ck.st;
     const end = (P) => `<b>${esc(P.owner)}</b><small>${esc(P.lbl)} · ${esc(sideName(P.mate))}</small><small>${esc(P.where)}</small>`;
-    return `<tr data-wrow="${w.id}"${WHI === w.id ? ' class="whi"' : ''}><td>${i + 1}</td><td>${end(A)}</td><td>${end(B)}</td>
+    return `<tr data-wrow="${w.id}"${WHI === w.id ? ' class="whi"' : ''}><td data-wmark="${w.id}" title="Verbindung auswählen">${i + 1}</td><td data-wmark="${w.id}">${end(A)}</td><td data-wmark="${w.id}">${end(B)}</td>
       <td><select data-wf="cable" data-wid="${w.id}"><option value="">selbst konfektionieren${bulk ? ' (' + esc(bulk.n) + ')' : ''}</option>${opts.map(c => `<option value="${c.id}" ${c.id === w.cable ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</select>
         ${lens ? `<select data-wf="len" data-wid="${w.id}">${lens.map(v => `<option value="${v}" ${v === w.len ? 'selected' : ''}>${fmtN(v)} m</option>`).join('')}</select>` : `<input type="number" min="0.1" step="0.1" value="${w.len ?? ''}" data-wf="len" data-wid="${w.id}" style="width:5.5em" aria-label="Länge in m"> m`}
-        <small>geschätzt ${fmtN(Math.round(wireLen(A, B) * 10) / 10)} m</small><small data-w3len="${w.id}">${W3.len.has(w.id) && W3.len.get(w.id).ok ? `Kabelweg 3D ${fmtN(Math.round(W3.len.get(w.id).m * 100) / 100)} m` : ''}</small></td>
+        <small>geschätzt ${fmtN(Math.round(wireLen(A, B) * 10) / 10)} m</small><small data-w3len="${w.id}">${wireLen3D(w.id)}</small></td>
       <td><input type="text" value="${esc(w.label)}" data-wf="label" data-wid="${w.id}" placeholder="z. B. Mic 1"></td>
       <td><span class="wst ${st}" title="${esc(ck.msg)}"><span aria-hidden="true">${W_ICON[st]}</span> ${W_ST[st]}</span>${ck.msg ? `<small>${esc(ck.msg)}</small>` : ''}${cur && !list.some(c => c.id === cur.id) ? '<small>gewähltes Kabel passt nicht zu den Anschlüssen</small>' : ''}</td>
       <td><button type="button" class="btn sm danger" data-wdel="${w.id}" title="Verbindung löschen">✕</button></td></tr>`;
   });
-  el.innerHTML = `<section class="card"><header><h2>Anschlüsse</h2><span class="eyebrow">${nUsed} von ${nPorts} verbunden</span></header>
-      <div class="body">
-        <p class="hint">${S ? `Gewählt: <b>${esc(S.owner)} · ${esc(S.lbl)}</b> (${esc(sideName(S.mate))}). Jetzt den zweiten Anschluss antippen – grün umrandet passt direkt, blass passt nicht. Nochmal antippen hebt die Auswahl auf.` : 'Ersten Anschluss antippen, dann den zweiten – daraus wird eine Verbindung. Blendenstecker zeigen ihre Rückseite (Löt-/Schraubanschluss oder Durchführung).'}</p>
-        <div class="wbar"><div class="chips">${[['all', 'Alle'], ['free', 'Frei'], ['used', 'Verbunden']].map(([k, t]) => `<button type="button" class="chip${WFILT === k ? ' on' : ''}" data-wfilt="${k}">${t}</button>`).join('')}</div>
-          <input type="search" id="wq" value="${esc(WQ)}" placeholder="Suchen: Gerät, Anschluss, Stecker …" aria-label="Anschlüsse durchsuchen"></div>
-        <div id="wlist">${groups.length ? wireListHTML(groups, used, idx) : '<p class="hint">Noch keine Geräte oder Steckerfelder im Rack.</p>'}</div>
-      </div></section>
-    <section class="card"><header><h2>Verbindungen</h2><span class="eyebrow">${state.wires.length} Kabel</span></header>
+  el.innerHTML = `    <section class="card"><header><h2>Verbindungen</h2><span class="eyebrow">${state.wires.length} Kabel · ${nUsed} von ${nPorts} verbunden</span></header>
       ${state.wires.length ? `<div class="tablewrap"><table class="wtab"><thead><tr><th>#</th><th>Von</th><th>Nach</th><th>Kabel · Länge</th><th>Bezeichnung</th><th>Prüfung</th><th></th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : ''}
-      <div class="body"><p class="hint">${state.wires.length ? 'Längen sind aus den Rackpositionen geschätzt (Höhen- und Tiefenabstand + 40 cm Führung und Reserve) und auf die nächste lieferbare Länge aufgerundet.' : 'Noch keine Verbindungen.'} Kabel und Stecker kommen aus der Stagecraft Library.</p></div></section>`;
+      <div class="body"><p class="hint">${state.wires.length ? 'Längen sind aus den Rackpositionen geschätzt (Höhen- und Tiefenabstand + 40 cm Führung und Reserve) und auf die nächste lieferbare Länge aufgerundet.' : 'Noch keine Verbindungen. In der Ansicht den ersten Anschluss anklicken, dann den zweiten.'} Kabel und Stecker kommen aus der Stagecraft Library.</p></div></section>`;
   el._wctx = { groups, used, idx };
 }
 $('#wiring').addEventListener('click', e => {
   const t = e.target;
-  const f = t.closest('[data-wfilt]'); if (f) { WFILT = f.dataset.wfilt; renderWiring(); return; }
   const d = t.closest('[data-wdel]'); if (d) { state.wires = state.wires.filter(w => w.id !== d.dataset.wdel); renderSoft(); return; }
-  const p = t.closest('[data-wport]'); if (!p) return;
-  wirePort(p.dataset.wport);
+  const m = t.closest('[data-wmark]'); if (m) { WHI = null; wireMark(m.dataset.wmark); $('.stage-card').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
 });
-// Anschluss antippen (Liste, 2D- oder 3D-Ansicht): erster wählt, zweiter verbindet
+// Anschluss antippen (Auswahl, 2D- oder 3D-Ansicht): erster wählt, zweiter verbindet
 function wirePort(k) {
   const { idx } = wireCtx(), w = state.wires.find(x => x.a === k || x.b === k);
-  WSHOW = true;   // also when picked in the list
+  WSHOW = true;
   if (WSEL === k) { WSEL = null; renderWire(); return; }
-  if (w) { WHI = w.id; toast('Anschluss ist schon verbunden – Kabel löschen, um ihn neu zu verbinden'); renderWire(); return; }
+  if (w) { WHI = w.id; WSEL = null; renderWire(); return; }   // used port: show its connection
   if (!WSEL) { WSEL = k; WHI = null; renderWire(); return; }
   const A = idx.get(WSEL), B = idx.get(k); WSEL = null;
   if (!A || !B) { renderWire(); return; }
   if (A.item === B.item && A.key.split(':').slice(0, 3).join(':') === B.key.split(':').slice(0, 3).join(':') && !A.panel) toast('Hinweis: beide Anschlüsse am selben Gerät');
-  const nw = newWire(A, B); state.wires.push(nw);
+  const nw = newWire(A, B); state.wires.push(nw); WHI = nw.id;
   const ck = wireCheck(A, B); if (ck.st === 'bad') toast(`Verbunden, aber: ${ck.msg}`);
   renderSoft();
 }
@@ -7178,11 +7402,10 @@ $('.stage-card').addEventListener('change', e => {
   renderStage(layout());
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && (WSEL || WHI) && !sbxEditing() && !document.querySelector('dialog[open]')) { WSEL = WHI = null; if (state.step === 2) renderWire(); } });
-$('#wiring').addEventListener('input', e => {
-  if (e.target.id === 'wq') { WQ = e.target.value; const c = $('#wiring')._wctx; if (c) $('#wlist').innerHTML = wireListHTML(c.groups, c.used, c.idx); return; }
+['#wiring', '#wsel'].forEach(q => $(q).addEventListener('input', e => {
   const t = e.target.closest('[data-wf="label"]'); if (t) { const w = state.wires.find(x => x.id === t.dataset.wid); if (w) { w.label = t.value; save(); } }
-});
-$('#wiring').addEventListener('change', e => {
+}));
+['#wiring', '#wsel'].forEach(q => $(q).addEventListener('change', e => {
   const t = e.target.closest('[data-wf]'); if (!t || t.dataset.wf === 'label') return;
   const w = state.wires.find(x => x.id === t.dataset.wid); if (!w) return;
   if (t.dataset.wf === 'cable') {
@@ -7192,6 +7415,23 @@ $('#wiring').addEventListener('change', e => {
   }
   if (t.dataset.wf === 'len') w.len = +t.value > 0 ? +t.value : null;
   renderSoft();
+}));
+$('#wsel').addEventListener('change', e => {
+  const t = e.target.closest('[data-wp]'); if (!t) return;
+  if (t.dataset.wp === 'to') { if (t.value) wirePort(t.value); return; }
+  const w = state.wires.find(x => x.id === WHI); if (!w) return;
+  if (t.dataset.wp === 'retarget') {
+    const { idx } = wireCtx(), A = idx.get(w.a), B = idx.get(t.value); if (!A || !B) return;
+    Object.assign(w, newWire(A, B), { id: w.id, label: w.label });
+    delete w.route; delete w.via;
+  }
+  if (t.dataset.wp === 'route') { if (t.value) w.route = t.value; else delete w.route; delete w.via; }
+  renderSoft();
+});
+$('#wsel').addEventListener('click', e => {
+  const t = e.target.closest('button[data-wp]'); if (!t) return;
+  if (t.dataset.wp === 'del') { state.wires = state.wires.filter(w => w.id !== WHI); WHI = null; renderSoft(); return; }
+  WSEL = WHI = null; renderWire();
 });
 // Kabelliste (Schritt 4): Nummer, Bezeichnung, von, nach, Kabel, Länge, Prüfung
 const W_COLS = ['Nr.', 'Bezeichnung', 'Von', 'Nach', 'Kabel', 'Länge (m)', 'Prüfung'];
