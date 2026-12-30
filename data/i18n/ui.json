@@ -1017,7 +1017,7 @@
  "Tür": "Door",
  "Deckel": "Lid",
  "Hintere Schiene": "Rear rail",
- "{0} Gerät{1} · innen {2} mm": "{0} device(s){1} · {2} mm inside",
+ "{0} Gerät{1} · innen {2} mm": "{0} device(s) · {2} mm inside",
  "{0} liegt erhöht: Oberkante {1} mm über dem Wannenboden, mehr als {2}.": "{0} is raised: its top is {1} mm above the shelf floor, more than {2}.",
  "{0} ragt {1} mm oben aus dem Case.": "{0} sticks {1} mm out of the top of the case.",
  "{0} ragt {1} mm über die Einbautiefe des Cases hinaus.": "{0} exceeds the mounting depth of the case by {1} mm.",
@@ -1033,7 +1033,7 @@
  "Diese Geräte liegen auf anderen Geräten oder frei im Case und werden mit doppelseitigem Klettband gesichert: {0}.": "These devices sit on other devices or loose in the case and are secured with double-sided hook-and-loop tape: {0}.",
  "frei im Case": "loose in case",
  "Frei im Case": "Loose in case",
- "Frei im Case · {0} Gerät{1}": "Loose in case · {0} device(s){1}",
+ "Frei im Case · {0} Gerät{1}": "Loose in case · {0} device(s)",
  "Gerät antippen, dann verschieben, drehen (R) oder auf ein anderes legen. In der 3D-Ansicht frei in der Fläche, mit Umschalt in der Höhe.": "Tap a device, then move it, turn it (R) or put it on another one. In 3D it slides freely; hold Shift to change the height.",
  "Gerät liegt jetzt frei im Case – verschieben oder Höhe einstellen": "The device is now loose in the case – move it or set its height",
  "Geräte anordnen wie gezeigt und mit Kabelbinder oder Schrauben sichern: {0}.": "Arrange the devices as shown and secure them with cable ties or screws: {0}.",
@@ -1071,5 +1071,6 @@
  "Herausnehmen (frei im Case)": "Take out (loose in case)",
  "Kein Platz mehr in der Schublade": "No room left in the drawer",
  "Schublade": "Drawer",
- "{0}{1} (in der Schublade)": "{0}{1} (in the drawer)"
+ "{0}{1} (in der Schublade)": "{0}{1} (in the drawer)",
+ "Belegt: {0} Gerät{1} · innen {2} mm": "In use: {0} device(s) · {2} mm inside"
 }
