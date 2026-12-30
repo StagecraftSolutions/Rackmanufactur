@@ -42,7 +42,7 @@ If `import` stops with ERROR, fix the dictionary – do not force anything.
 
 ## Look
 
-Colours and type come from StageCraft (`apps/web/src/tokens.css`) as the `LOOK` block in `public/index.html`; the names in the first `:root` are aliases. Do not edit the block or `scripts/look.mjs` here, both are written by `node scripts/look.mjs sync ../Rackmanufactur` in StageCraft. The block must stay **after** the first `:root`: `scripts/sync-renderer.mjs` in the Library reads the `--hw-*` values from there.
+Colours and type come from StageCraft (`apps/web/src/tokens.css`) as the `LOOK` block in `public/index.html` and `public/assets/legal.css`; the names in the first `:root` are aliases. Do not edit the block or `scripts/look.mjs` here, both are written by `node scripts/look.mjs sync ../Rackmanufactur` in StageCraft. The block must stay **after** the first `:root`: `scripts/sync-renderer.mjs` in the Library reads the `--hw-*` values from there.
 
 Run `node scripts/look.mjs` before a commit (CI does too). It reports new own colours, fonts, font sizes and corner radii in the CSS; existing ones are listed in `look.json` and may only become fewer. Material in drawings: use or add a `--hw-*` variable. Justified exception: comment `look-ok: reason` on the same line.
 

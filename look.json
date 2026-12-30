@@ -5,7 +5,8 @@
     "public/assets/legal.css"
   ],
   "block": [
-    "public/index.html"
+    "public/index.html",
+    "public/assets/legal.css"
   ],
   "own": [
     "--hw-"
@@ -194,27 +195,9 @@
       "rgba(255, 90, 79, .18)": 1
     },
     "public/assets/legal.css": {
-      "#101316": 2,
-      "#14181d": 1,
-      "#181c20": 2,
-      "#1d5bd0": 1,
-      "#2d343b": 2,
-      "#33261a": 2,
-      "#5b6570": 1,
-      "#79a4ff": 2,
-      "#97a1ab": 2,
-      "#b45309": 1,
-      "#d3d8de": 1,
       "#e0b000": 1,
-      "#e5e8eb": 2,
-      "#e9ecef": 1,
-      "#f0a050": 2,
       "#f2c200": 2,
-      "#fdf1e2": 1,
-      "#ffffff": 1,
-      "--f-body: \"ibm plex sans\", system-ui, -apple-system, \"segoe ui\", sans-serif": 1,
       "--f-display: \"barlow condensed\", \"arial narrow\", system-ui, sans-serif": 1,
-      "--f-mono: \"ibm plex mono\", ui-monospace, \"sf mono\", menlo, monospace": 1,
       "border-radius: 2px": true,
       "border-radius: 3px": true,
       "border-radius: 8px": true,

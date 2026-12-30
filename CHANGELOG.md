@@ -3,6 +3,7 @@
 ## 2026-12-30 – Shared source for the look
 
 - Colours and type are taken from StageCraft as a generated block instead of being typed in twice; nothing looks different.
+- The legal pages (Impressum, Datenschutz) now use the same colours as the app.
 - New check `node scripts/look.mjs` (also in CI) reports new own colours, fonts, font sizes and corner radii.
 
 ## 2026-12-30 – Free arrangement of devices
