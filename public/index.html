@@ -671,6 +671,17 @@ td input.shop { min-width: 110px; }
 /* Geräte aus der Datenbank */
 .pcblue { fill: #1f5fbf; } .pcwhite { fill: #e9ecef; } .gold { fill: #d4a634; } .ocfib { fill: #6fd1ff; } .rcaring { fill: #c8102e; }
 [data-shdev] { cursor: ew-resize; }
+.devsel { filter: drop-shadow(0 0 2px #4f8cff) drop-shadow(0 0 1px #4f8cff); }
+.side-item { fill: #6b727b; stroke: #15171a; stroke-width: .5; opacity: .85; pointer-events: none; }
+.devname-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.devname-btn.on { color: var(--accent); font-weight: 600; }
+.devctl { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 0 0 10px; font-size: 12.5px; }
+.devctl .dcrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; }
+.devctl label { display: flex; flex-direction: column; gap: 2px; flex: 1 1 90px; min-width: 0; font-size: 11.5px; color: var(--muted); }
+.devctl input, .devctl select { width: 100%; min-width: 0; }
+.w3dev { position: absolute; right: 10px; bottom: 10px; width: 232px; max-height: calc(100% - 150px); overflow: auto; }
+.w3dev .devctl { margin: 0; background: var(--surface); }
+@media (max-width: 760px) { .w3dev { display: none; } }
 .devbrand { font-family: var(--f-mono); font-weight: 500; letter-spacing: .08em; opacity: .75; }
 .devhl { stroke: rgba(255, 255, 255, .14); stroke-width: .5; }
 .devsh { stroke: rgba(0, 0, 0, .45); stroke-width: .5; }
@@ -2079,6 +2090,45 @@ document.documentElement.lang = LANG;
   "Tür": "Door",
   "Deckel": "Lid",
   "Hintere Schiene": "Rear rail",
+  "{0} Gerät{1} · innen {2} mm": "{0} device(s){1} · {2} mm inside",
+  "{0} liegt erhöht: Oberkante {1} mm über dem Wannenboden, mehr als {2}.": "{0} is raised: its top is {1} mm above the shelf floor, more than {2}.",
+  "{0} ragt {1} mm oben aus dem Case.": "{0} sticks {1} mm out of the top of the case.",
+  "{0} ragt {1} mm über die Einbautiefe des Cases hinaus.": "{0} exceeds the mounting depth of the case by {1} mm.",
+  "{0} ragt hinten {1} mm über die Wanne hinaus.": "{0} overhangs the back of the shelf by {1} mm.",
+  "{0} stößt an „{1}“ ({2}).": "{0} hits “{1}” ({2}).",
+  "{0}: {1} und {2} überschneiden sich.": "{0}: {1} and {2} overlap.",
+  "{0}{1} (frei im Case)": "{0}{1} (loose in case)",
+  "{0}: ragt seitlich heraus.": "{0}: sticks out at the side.",
+  "{0}: {1} ragt seitlich heraus.": "{0}: {1} sticks out at the side.",
+  "15° gegen den Uhrzeigersinn drehen": "Turn 15° counter-clockwise",
+  "15° im Uhrzeigersinn drehen": "Turn 15° clockwise",
+  "Aus der Wanne nehmen (frei im Case)": "Take out of the shelf (loose in case)",
+  "Diese Geräte liegen auf anderen Geräten oder frei im Case und werden mit doppelseitigem Klettband gesichert: {0}.": "These devices sit on other devices or loose in the case and are secured with double-sided hook-and-loop tape: {0}.",
+  "frei im Case": "loose in case",
+  "Frei im Case": "Loose in case",
+  "Frei im Case · {0} Gerät{1}": "Loose in case · {0} device(s){1}",
+  "Gerät antippen, dann verschieben, drehen (R) oder auf ein anderes legen. In der 3D-Ansicht frei in der Fläche, mit Umschalt in der Höhe.": "Tap a device, then move it, turn it (R) or put it on another one. In 3D it slides freely; hold Shift to change the height.",
+  "Gerät liegt jetzt frei im Case – verschieben oder Höhe einstellen": "The device is now loose in the case – move it or set its height",
+  "Geräte anordnen wie gezeigt und mit Kabelbinder oder Schrauben sichern: {0}.": "Arrange the devices as shown and secure them with cable ties or screws: {0}.",
+  "Geräte ohne Wanne: in der 3D-Ansicht verschieben (Umschalt: Höhe), R dreht. Mit doppelseitigem Klettband befestigen.": "Devices without a shelf: move them in the 3D view (Shift: height), R turns. Fix with double-sided hook-and-loop tape.",
+  "Mit Klettband befestigen · {0}": "Fix with hook-and-loop tape · {0}",
+  "Höhe ab Case-Boden": "Height from case floor",
+  "Höhe darüber (mm)": "Height above it (mm)",
+  "Wannenboden": "Shelf floor",
+  "In eine Wanne legen": "Put into a shelf",
+  "In eine Wanne legen …": "Put into a shelf …",
+  "Liegt auf": "Rests on",
+  "loslassen: frei im Case": "release: loose in case",
+  "loslassen: in die Wanne": "release: into the shelf",
+  "über dem Boden": "above the floor",
+  "über dem Wannenboden": "above the shelf floor",
+  "Um 90° drehen": "Turn by 90°",
+  "Drehung (°)": "Turn (°)",
+  "Von links (mm)": "From left (mm)",
+  "Von vorn (mm)": "From front (mm)",
+  "hoch": "high",
+  "auf": "on",
+  "ziehen verschiebt · Umschalt: Höhe · R dreht": "drag to move · Shift: height · R turns",
   "110 Ω, 2 × 0,22 mm², geschirmt, für XLR 5-pol/AES3": "110 Ω, 2 × 0.22 mm², shielded, for XLR 5-pin/AES3",
   "12G-Eignung prüfen": "check 12G suitability",
   "2 × 0,22 mm², geschirmt, für XLR 3-pol": "2 × 0.22 mm², shielded, for XLR 3-pin",
@@ -2896,7 +2946,7 @@ const DEVICES = [
   { name: 'Video-Kreuzschiene', he: 1, depth: 160 },
   { name: 'Rackleuchte', he: 1, depth: 40 },
 ];
-const KINDS = ['dpanel', 'cpanel', 'sysboxx', 'label', 'vent', 'blank', 'tray', 'drawer', 'device', 'custom', 'brush', 'shelf'];
+const KINDS = ['dpanel', 'cpanel', 'sysboxx', 'label', 'vent', 'blank', 'tray', 'drawer', 'device', 'custom', 'brush', 'shelf', 'loose'];
 const isDev = it => it.kind === 'device' || it.kind === 'custom';
 
 /* ---------- Gerätedatenbank ----------
@@ -2931,27 +2981,287 @@ const kitOf = d => d.kitType || (d.fit === 'half' ? 'shure' : null);
 const shelfAccepts = (it, d) => { const S = shelfOf(it); return !!d && S.acc.includes(d.fit) && (!S.kitType || kitOf(d) === S.kitType); };
 function shelfFits(it, dev, x, skip = -1) {
   const S = shelfOf(it), d = devOf(dev); if (!d || !shelfAccepts(it, d)) return false;
+  if (S.mode === 'free') {   // front row on the floor
+    const P = devPlace(it, { dev, x, z: 0 });
+    return x >= 0 && x + P.bw <= S.innerW + 1e-6 && (it.devs || []).every((o, i) => { if (i === skip) return true; const Q = devPlace(it, o); return footHit(P, Q) <= 1e-6 || !overlapY(P, Q); });
+  }
   const wOf = q => S.mode === 'grid' ? cellsOf(q, S) : devW(q), w = wOf(d);
   if (x < 0 || x + w > shelfW(it) + 1e-6) return false;
   return (it.devs || []).every((o, i) => { if (i === skip) return true; const ow = wOf(devOf(o.dev)); return x + w <= o.x + 1e-6 || o.x + ow <= x + 1e-6; });
 }
 function shelfFree(it, dev) {   // erste freie Position von links
   const S = shelfOf(it), step = S.mode === 'grid' ? 1 : 1;
-  const xs = S.mode === 'grid' ? [...Array(S.cells).keys()] : [0, ...(it.devs || []).map(o => o.x + devW(devOf(o.dev)) + 2)].sort((a, b) => a - b);
+  const xs = S.mode === 'grid' ? [...Array(S.cells).keys()] : [0, ...(it.devs || []).map(o => o.x + devPlace(it, o).bw + 2)].sort((a, b) => a - b);
   for (const x of xs) if (shelfFits(it, dev, x)) return x;
   if (S.mode === 'free') for (let x = 0; x <= S.innerW; x += step) if (shelfFits(it, dev, x)) return x;
   return null;
 }
 function shelfPack(it) {   // Thomann-Wanne: alle Geräte von links bündig, 2 mm Abstand
-  let x = 0; (it.devs || []).sort((a, b) => a.x - b.x).forEach(o => { o.x = x; x += devW(devOf(o.dev)) + 2; });
+  let x = 0; (it.devs || []).sort((a, b) => a.x - b.x).forEach(o => { o.x = x; o.z = 0; o.r = 0; o.gap = 0; delete o.on; x += devW(devOf(o.dev)) + 2; });
 }
 function shelfGaps(it, min = 30) {   // freie Bereiche [von, bis] in mm
-  const S = shelfOf(it), occ = (it.devs || []).map(o => [o.x, o.x + devW(devOf(o.dev))]).sort((a, b) => a[0] - b[0]), out = [];
+  const S = shelfOf(it), occ = (it.devs || []).map(o => devPlace(it, o)).filter(P => P.y < 1 && P.z < 100).map(P => [P.x, P.x + P.bw]).sort((a, b) => a[0] - b[0]), out = [];
   let x = 0; occ.forEach(([a, b]) => { if (a - x >= min) out.push([x, a]); x = Math.max(x, b); });
   if (S.innerW - x >= min) out.push([x, S.innerW]);
   return out;
 }
-const shelfDepth = it => Math.max(it.cut && it.cutLen ? it.cutLen : shelfOf(it).depth, ...(it.devs || []).map(o => devOf(o.dev)?.d || 0));
+const shelfDepth = it => Math.max(it.cut && it.cutLen ? it.cutLen : shelfOf(it).depth, ...(it.devs || []).map(o => { if (!devOf(o.dev)) return 0; if (!bayOf(it)) return devOf(o.dev).d || 0; const P = devPlace(it, o); return +devOf(o.dev).d ? Math.round(P.z + P.bd) : 0; }));
+/* ---------- Freies Anordnen (bays) ----------
+   A "bay" holds devices that can be placed freely: a free rack shelf (Rackwanne) or the whole case (item kind 'loose').
+   it.devs[i]: x = left edge, z = front edge (mm from the bay's inner left / front edge) of the turned footprint,
+   r = turn in degrees (counter-clockwise seen from above), on = id of the device underneath,
+   gap = height (mm) above the bay floor or above that device. Other bays (e.g. drawers) only need a case in bayOf(). */
+const isLoose = it => it.kind === 'loose';
+const hasDevs = it => it.kind === 'shelf' || it.kind === 'loose';
+const devWhere = (it, o) => {
+  const P = devPlace(it, o), b = o.on && it.devs.find(q => q.id === o.on);
+  return `${devOf(o.dev).n} bei ${Math.round(P.x)} mm von links, ${Math.round(P.z)} mm von vorn${yawOf(o) ? `, um ${Math.round(yawOf(o))}° gedreht` : ''}${b ? `, auf ${devOf(b.dev).n}` : P.y > .5 ? `, ${Math.round(P.y)} mm hoch` : ''}`;
+};
+function bayOf(it) {
+  if (isLoose(it)) return { w: W19 - EAR * 2 - 6, d: +state.case.depth || 450, h: state.case.he * HE };
+  if (it.kind === 'shelf' && shelfOf(it).mode === 'free') return { w: shelfOf(it).innerW, d: it.cut && it.cutLen ? it.cutLen : shelfOf(it).depth, h: it.he * HE - 3 };
+  return null;
+}
+const bayName = it => isLoose(it) ? 'Frei im Case' : shelfOf(it).short;
+const looseItem = () => state.items.find(isLoose) || null;
+const yawOf = o => (((+o.r || 0) % 360) + 360) % 360;
+const devDp = (it, d) => +d.d || Math.max(20, (isLoose(it) ? 200 : shelfOf(it).depth) - 10);
+// height of a device above the bay floor
+function devLift(it, o) {
+  let y = 0; const seen = new Set();
+  while (o && !seen.has(o)) { seen.add(o); y += +o.gap || 0; const b = o.on && (it.devs || []).find(q => q.id === o.on); if (b) y += devH(devOf(b.dev)); o = b; }
+  return y;
+}
+// does o rest (directly or through others) on base?
+function restsOn(it, o, base) {
+  const seen = new Set();
+  while (o && o.on && !seen.has(o)) { seen.add(o); if (o.on === base.id) return true; o = it.devs.find(q => q.id === o.on); }
+  return false;
+}
+// footprint and height of a device in its bay
+function devPlace(it, o) {
+  const d = devOf(o.dev), w = devW(d), dp = devDp(it, d), a = yawOf(o) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  return { w, dp, h: devH(d), a, c, s, bw: w * Math.abs(c) + dp * Math.abs(s), bd: w * Math.abs(s) + dp * Math.abs(c), x: +o.x || 0, z: +o.z || 0, y: devLift(it, o) };
+}
+// how deep two turned footprints cut into each other (mm, ≤ 0 = apart)
+function footHit(P, Q) {
+  const corners = R => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, k]) => [R.x + R.bw / 2 + i * R.c * R.w / 2 - k * R.s * R.dp / 2, R.z + R.bd / 2 + i * R.s * R.w / 2 + k * R.c * R.dp / 2]);
+  const A = corners(P), B = corners(Q);
+  let min = Infinity;
+  [[P.c, P.s], [-P.s, P.c], [Q.c, Q.s], [-Q.s, Q.c]].forEach(([ux, uz]) => {
+    const a = A.map(p => p[0] * ux + p[1] * uz), b = B.map(p => p[0] * ux + p[1] * uz);
+    min = Math.min(min, Math.min(Math.max(...a), Math.max(...b)) - Math.max(Math.min(...a), Math.min(...b)));
+  });
+  return min;
+}
+// share of the smaller footprint that is covered
+const footShare = (P, Q) => Math.max(0, Math.min(P.x + P.bw, Q.x + Q.bw) - Math.max(P.x, Q.x)) * Math.max(0, Math.min(P.z + P.bd, Q.z + Q.bd) - Math.max(P.z, Q.z)) / Math.min(P.bw * P.bd, Q.bw * Q.bd);
+const overlapY = (P, Q) => P.y < Q.y + Q.h - 1 && Q.y < P.y + P.h - 1;
+function clampDev(it, o) {
+  const B = bayOf(it); if (!B) return;
+  const P = devPlace(it, o);
+  o.x = Math.round(Math.max(0, Math.min(B.w - P.bw, P.x)) * 10) / 10;
+  o.z = Math.round(Math.max(0, Math.min(B.d - P.bd, P.z)) * 10) / 10;
+}
+// position of a device in case coordinates: x like in the front view (from the inner left edge of the bay drawing),
+// z from the front rail backwards, y above the bottom of the case
+const BAY_X0 = () => CW + EAR + 3, BAY_IW = () => W19 - EAR * 2 - 6;
+function toCase(it, P) {
+  if (isLoose(it)) return { x: P.x, z: P.z, y: P.y, bw: P.bw, turn: 0 };
+  const sc = BAY_IW() / bayOf(it).w, rear = it.side === 'rear', u = P.x * sc, bw = P.bw * sc;
+  return { x: rear ? BAY_IW() - u - bw : u, z: rear ? state.case.railRear - P.z - P.bd : P.z, y: (state.case.he - it.pos - it.he) * HE + 2.6 + P.y, bw, turn: rear ? 180 : 0 };
+}
+// height of the highest surface under the footprint that is not above "level" (rack modules, shelves and their devices)
+function surfaceBelow(P, level) {
+  let top = 0;
+  const put = t => { if (t <= level + 40 && t > top) top = t; };
+  const zHit = (a, b) => P.z < b - 2 && a < P.z + P.bd - 2;
+  state.items.forEach(it => {
+    if (isLoose(it)) return;
+    if (it.kind === 'shelf') {
+      const floor = (state.case.he - it.pos - it.he) * HE + 2.6, [a, b] = it.side === 'rear' ? [state.case.railRear - shelfOf(it).depth, state.case.railRear] : [0, shelfOf(it).depth];
+      if (zHit(a, b)) put(floor);
+      if (bayOf(it)) it.devs.forEach(o => { const Q = toCase(it, devPlace(it, o)); if (zHit(Q.z, Q.z + devPlace(it, o).bd) && P.x < Q.x + Q.bw - 2 && Q.x < P.x + P.bw - 2) put(Q.y + devH(devOf(o.dev))); });
+    } else { const [a, b] = span(it); if (b - a > 20 && zHit(a, b)) put((state.case.he - it.pos) * HE); }
+  });
+  return Math.round(top * 10) / 10;
+}
+// after a move: put the device onto what is below it, or butt it against a neighbour it only touches
+function settle(it, o, level = devLift(it, o)) {
+  clampDev(it, o);
+  const others = it.devs.filter(q => q !== o && !restsOn(it, q, o));
+  delete o.on; o.gap = 0;
+  let P = devPlace(it, o);
+  let base = null, top = -1;
+  others.forEach(q => { const Q = devPlace(it, q); if (footHit(P, Q) > 2 && footShare(P, Q) >= .3 && Q.y + Q.h > top) { base = q; top = Q.y + Q.h; } });
+  others.forEach(q => {   // small overlaps next to the base: move aside
+    if (q === base) return;
+    P = devPlace(it, o); const Q = devPlace(it, q);
+    if (footHit(P, Q) <= 0 || footShare(P, Q) >= .3 || (base ? Q.y + Q.h < top : Q.y > 1)) return;
+    const dx = P.x + P.bw / 2 < Q.x + Q.bw / 2 ? Q.x - P.x - P.bw : Q.x + Q.bw - P.x, dz = P.z + P.bd / 2 < Q.z + Q.bd / 2 ? Q.z - P.z - P.bd : Q.z + Q.bd - P.z;
+    if (Math.abs(dx) <= Math.abs(dz)) o.x = P.x + dx; else o.z = P.z + dz;
+    clampDev(it, o);
+    if (footHit(devPlace(it, o), Q) > 2 && (!base || Q.y + Q.h > top)) { base = q; top = Q.y + Q.h; }
+  });
+  const under = isLoose(it) ? surfaceBelow(devPlace(it, o), level) : 0;
+  if (base && devPlace(it, base).y + devH(devOf(base.dev)) >= under) o.on = base.id;
+  else o.gap = under;
+}
+function turnDev(it, o, deg, abs = false) {
+  const P = devPlace(it, o), cx = P.x + P.bw / 2, cz = P.z + P.bd / 2;
+  o.r = (((abs ? deg : yawOf(o) + deg) % 360) + 360) % 360;
+  const Q = devPlace(it, o); o.x = cx - Q.bw / 2; o.z = cz - Q.bd / 2; clampDev(it, o);
+}
+// Moves a device (with everything stacked on it) into another bay, keeping its place in the case. Cables stay connected.
+function moveDev(from, o, to) {
+  const group = from.devs.filter(q => q === o || restsOn(from, q, o));
+  const abs = group.map(q => { const P = devPlace(from, q); return { q, P, a: toCase(from, P) }; });
+  from.devs = from.devs.filter(q => !group.includes(q));
+  const B = bayOf(to), rear = to.side === 'rear', sc = isLoose(to) ? 1 : BAY_IW() / B.w;
+  abs.forEach(({ q, P, a }) => {
+    q.r = (yawOf(q) + a.turn + (rear ? 180 : 0)) % 360;
+    q.x = Math.round((rear ? BAY_IW() - a.x - a.bw : a.x) / sc * 10) / 10;
+    q.z = Math.round((rear ? state.case.railRear - a.z - P.bd : a.z) * 10) / 10;
+    to.devs.push(q);
+    const pre = `s:${from.id}:${q.id}:`, now = `s:${to.id}:${q.id}:`;
+    (state.wires || []).forEach(w => { ['a', 'b'].forEach(k => { if (w[k].startsWith(pre)) w[k] = now + w[k].slice(pre.length); }); });
+  });
+  const root = abs.find(e => e.q === o);
+  delete o.on; o.gap = Math.max(0, Math.round((root.a.y - (isLoose(to) ? 0 : (state.case.he - to.pos - to.he) * HE + 2.6)) * 10) / 10);
+}
+function takeOut(it, o) {
+  let L = looseItem();
+  if (!L) { L = makeItem('loose', { he: state.case.he }); state.items.push(L); }
+  moveDev(it, o, L);
+  return L;
+}
+// shelf whose space contains the middle of this device (case coordinates)
+function shelfAt(P, y) {
+  return state.items.find(it => {
+    if (it.kind !== 'shelf' || !bayOf(it)) return false;
+    const floor = (state.case.he - it.pos - it.he) * HE + 2.6, d = bayOf(it).d, a = it.side === 'rear' ? state.case.railRear - d : 0, cz = P.z + P.bd / 2;
+    return y >= floor - 20 && y <= floor + bayOf(it).h && cz >= a && cz <= a + d;
+  }) || null;
+}
+// a place for one more device in this shelf: front row, behind, on top of another device
+function shelfSpot(it, dev) {
+  const x = shelfFree(it, dev); if (x != null) return { dev, x };
+  const B = bayOf(it); if (!B) return null;
+  const o = { dev, x: 0, z: 0 };
+  for (let z = 10; z <= B.d; z += 10) for (let x2 = 0; x2 <= B.w; x2 += 10) {
+    o.x = x2; o.z = z; const P = devPlace(it, o);
+    if (x2 + P.bw <= B.w && z + P.bd <= B.d && it.devs.every(q => { const Q = devPlace(it, q); return footHit(P, Q) <= 0; })) return o;
+  }
+  let base = null;
+  it.devs.forEach(q => { if (it.devs.some(k => k.on === q.id)) return; const Q = devPlace(it, q); if (!base || Q.y < devPlace(it, base).y) base = q; });
+  if (!base) return null;
+  const Q = devPlace(it, base);
+  return { dev, x: Q.x, z: Q.z, r: base.r || 0, on: base.id, gap: 0 };
+}
+// How a free device appears in the front view (view 'f') or rear view ('r') of its bay: bounding box and visible face
+function devView(it, o, view) {
+  const B = bayOf(it), P = devPlace(it, o), sc = BAY_IW() / B.w;
+  const yb = isLoose(it) ? CW + state.case.he * HE - .4 : CW + it.pos * HE + .4 + it.he * HE - .8 - 2.2;
+  const dh = P.y < 1 && !isLoose(it) ? Math.min(P.h, it.he * HE - 4.8) : P.h, sg = view === 'f' ? 1 : -1;
+  const face = (P.c >= -.001) === (view === 'f') ? 'f' : 'r';
+  let x = BAY_X0() + P.x * sc; const bw = P.bw * sc, fw = P.w * Math.abs(P.c) * sc;
+  let fx = BAY_X0() + (P.x + P.bw / 2 + sg * (P.c >= -.001 ? 1 : -1) * P.dp / 2 * P.s) * sc - fw / 2;
+  if (view === 'r') { x = wMx(x + bw); fx = wMx(fx + fw); }
+  return { x, y: yb - P.y - dh, w: bw, h: dh, face, fx, fw, P };
+}
+function bayDevsSVG(it, view, drag) {
+  const f = v => v.toFixed(2);
+  return it.devs.map((o, i) => ({ o, i, V: devView(it, o, view) }))
+    .sort((a, b) => (view === 'f' ? b.V.P.z - a.V.P.z : a.V.P.z - b.V.P.z) || a.V.P.y - b.V.P.y)
+    .map(({ o, i, V }) => {
+      const d = devOf(o.dev); let body;
+      if (Math.abs(V.P.s) < .02) body = devFace(d, V.x, V.y, V.w, V.h, V.face);
+      else {   // turned: side surface plus the foreshortened front or rear face
+        const k = Math.abs(V.P.c), full = V.fw / (k || 1);
+        body = `<rect x="${f(V.x)}" y="${f(V.y)}" width="${f(V.w)}" height="${f(V.h)}" rx="1.2" class="side-dev"/>`
+          + (k > .08 ? `<g transform="translate(${f(V.fx)} 0) scale(${k.toFixed(4)} 1)">${devFace(d, 0, V.y, full, V.h, V.face)}</g>` : '');
+      }
+      return drag ? `<g data-shdev="${i}"${o.id && o.id === SELDEV ? ' class="devsel"' : ''}><title>${esc(d.n)} – nach links/rechts ziehen</title>${body}</g>` : body;
+    }).join('');
+}
+/* ---------- /Freies Anordnen ---------- */
+/* ---------- Gerät in einer Bay: Auswahl und Bedienelemente ---------- */
+let SELDEV = null;   // id of the selected device (in a free shelf or free in the case)
+function selDev() {
+  const it = state.items.find(i => i.id === sel), o = it && hasDevs(it) && bayOf(it) && it.devs.find(q => q.id === SELDEV);
+  return o && devOf(o.dev) ? { it, o } : null;
+}
+function devCtlHTML(it, o) {
+  const d = devOf(o.dev), P = devPlace(it, o), loose = isLoose(it), others = it.devs.filter(q => q !== o && !restsOn(it, q, o));
+  const shelves = loose ? state.items.filter(i => i.kind === 'shelf' && bayOf(i) && shelfAccepts(i, d)) : [];
+  const num = (f, label, v) => `<label>${label}<input type="number" step="1" data-dcf="${f}" value="${Math.round(v)}"></label>`;
+  return `<div class="devctl" data-dc="${it.id}:${o.id}"><b>${esc(d.n)}</b>
+    <div class="dcrow"><button type="button" class="btn sm" data-dcturn="15" title="15° gegen den Uhrzeigersinn drehen">⟲</button><button type="button" class="btn sm" data-dcturn="-15" title="15° im Uhrzeigersinn drehen">⟳</button><button type="button" class="btn sm" data-dcturn="90" title="Um 90° drehen">90°</button>${num('r', 'Drehung (°)', yawOf(o))}</div>
+    <div class="dcrow">${num('x', 'Von links (mm)', P.x)}${num('z', 'Von vorn (mm)', P.z)}</div>
+    <div class="dcrow"><label>Liegt auf<select data-dcf="on"><option value="">${loose ? 'Höhe ab Case-Boden' : 'Wannenboden'}</option>${others.map(q => `<option value="${q.id}" ${q.id === o.on ? 'selected' : ''}>${esc(devOf(q.dev).n)}</option>`).join('')}</select></label>${num('gap', 'Höhe darüber (mm)', +o.gap || 0)}</div>
+    ${loose ? (shelves.length ? `<div class="dcrow"><select data-dcf="into" aria-label="In eine Wanne legen"><option value="">In eine Wanne legen …</option>${shelves.map(i => `<option value="${i.id}">${esc(shelfOf(i).short)} · ${heRange(i)} · ${sideTxt(i)}</option>`).join('')}</select></div>` : '')
+      : '<div class="dcrow"><button type="button" class="btn sm" data-dcout>Aus der Wanne nehmen (frei im Case)</button></div>'}</div>`;
+}
+function devListHTML(it) {
+  return '<ul class="shlist">' + it.devs.map((o, i) => { const d = devOf(o.dev);
+    return `<li><span class="nm"><button type="button" class="devname-btn${o.id === SELDEV ? ' on' : ''}" data-shsel="${o.id}">${esc(d.n)}</button><small>${devW(d)} × ${devH(d)} mm${d.d ? ' · ' + d.d + ' mm tief' : ''}</small><label class="check" style="font-size:11.5px"><input type="checkbox" data-loown="${i}" ${o.owned ? 'checked' : ''}> vorhanden</label></span><button type="button" class="btn sm danger" data-lodel="${o.id}" aria-label="${esc(d.n)} entfernen">×</button></li>`; }).join('') + '</ul>';
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-lodel]'), L = t && looseItem(); if (!L) return;
+  L.devs = L.devs.filter(o => o.id !== t.dataset.lodel); render();
+});
+document.addEventListener('change', e => {
+  const t = e.target, L = t.dataset && t.dataset.loown != null && looseItem(); if (!L) return;
+  L.devs[+t.dataset.loown].owned = t.checked; render();
+});
+// applies a change to a device and carries what is stacked on it
+function editDev(it, o, change) {
+  const group = it.devs.filter(q => restsOn(it, q, o)), x = +o.x || 0, z = +o.z || 0;
+  change();
+  group.forEach(q => { q.x = (+q.x || 0) + (+o.x || 0) - x; q.z = (+q.z || 0) + (+o.z || 0) - z; });
+}
+function dcTarget(el) {
+  const box = el.closest('[data-dc]'); if (!box) return null;
+  const [i, d] = box.dataset.dc.split(':'), it = state.items.find(x => x.id === i), o = it && it.devs.find(q => q.id === d);
+  return o ? { it, o } : null;
+}
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-shsel]');
+  if (s) { SELDEV = s.dataset.shsel; render(); return; }
+  const t = e.target.closest('[data-dcturn], [data-dcout]'), q = t && dcTarget(t); if (!q) return;
+  if (t.dataset.dcturn) editDev(q.it, q.o, () => turnDev(q.it, q.o, +t.dataset.dcturn));
+  else { sel = takeOut(q.it, q.o).id; toast('Gerät liegt jetzt frei im Case – verschieben oder Höhe einstellen'); }
+  SELDEV = q.o.id; render();
+});
+document.addEventListener('change', e => {
+  const t = e.target, f = t.dataset && t.dataset.dcf; if (!f) return;
+  const q = dcTarget(t); if (!q) return;
+  const { it, o } = q, v = parseNum(t.value);
+  if (f === 'into') {
+    const to = state.items.find(i => i.id === t.value); if (!to) return;
+    moveDev(it, o, to); o.gap = 0; settle(to, o); sel = to.id;
+  } else if (f === 'on') editDev(it, o, () => {
+    const b = it.devs.find(k => k.id === t.value);
+    if (b) { const B = devPlace(it, b), P = devPlace(it, o); o.on = b.id; o.x = B.x + (B.bw - P.bw) / 2; o.z = B.z + (B.bd - P.bd) / 2; o.gap = 0; clampDev(it, o); }
+    else { const lift = devLift(it, o); delete o.on; o.gap = isLoose(it) ? lift : 0; }
+  });
+  else if (v == null) return;
+  else if (f === 'r') editDev(it, o, () => turnDev(it, o, v, true));
+  else if (f === 'gap') o.gap = Math.max(0, v);
+  else editDev(it, o, () => { const lift = devLift(it, o), manual = !o.on && +o.gap > 0; o[f] = v; if (manual) clampDev(it, o); else settle(it, o, lift); });
+  SELDEV = o.id; render();
+});
+document.addEventListener('keydown', e => {
+  if (e.key.toLowerCase() !== 'r' || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, textarea, select') || document.querySelector('dialog[open]')) return;
+  const q = selDev(); if (!q) return;
+  e.preventDefault(); editDev(q.it, q.o, () => turnDev(q.it, q.o, e.shiftKey ? -15 : 15)); render();
+});
+function w3DevBar() {
+  const el = W3.wrap && W3.wrap.querySelector('.w3dev'); if (!el) return;
+  const q = selDev(), h = q ? devCtlHTML(q.it, q.o) : '';
+  el.hidden = !q;
+  if (el._h !== h) { el._h = h; el.innerHTML = h; }
+}
 
 /* ---------- Gerätefront / -rückseite zeichnen ---------- */
 const MK_SHORT = { 'Blackmagic Design': 'Blackmagicdesign', Ubiquiti: 'UniFi', Shure: 'SHURE', Behringer: 'behringer', Midas: 'MIDAS', Swisson: 'SWISSON', NovaStar: 'NovaStar', Eurolite: 'EUROLITE', 'd&b audiotechnik': 'd&b', 'L-Acoustics': 'L-ACOUSTICS', dBTechnologies: 'dBTechnologies', Powersoft: 'POWERSOFT' };
@@ -3117,6 +3427,7 @@ function makeItem(kind, o = {}) {
   if (kind === 'custom') { it.art = o.art || ''; it.price = o.price ?? null; it.shop = o.shop || ''; }
   if (kind === 'brush') it.he = 1;
   if (kind === 'device' && o.dev && DEVDB[o.dev]) { const d = DEVDB[o.dev]; it.dev = o.dev; it.name = o.name ?? d.n; it.he = d.he; it.depth = d.d; it.color = d.col || 'black'; }
+  if (kind === 'loose') { it.side = 'front'; it.he = o.he ?? 1; it.devs = (o.devs || []).map(x => ({ ...x })); }
   if (kind === 'shelf') { it.shelf = SHELVES[o.shelf] ? o.shelf : 'ah_1u'; it.he = o.he ?? SHELVES[it.shelf].he; it.devs = (o.devs || []).map(x => ({ ...x })); it.antFront = !!o.antFront; }
   return it;
 }
@@ -3514,8 +3825,9 @@ function normalize(s) {
     if (isCover(it) && it.tray) { const th = it.tray.he >= 2 && it.he >= 2 ? 2 : 1; extra.push(makeItem('shelf', { shelf: th === 2 ? 'ah_2u' : 'ah_1u', pos: it.pos + it.he - th, side: it.side })); it.tray = null; }
     if (it.kind === 'tray') { it.kind = 'shelf'; it.shelf = it.he >= 2 ? 'ah_2u' : 'ah_1u'; it.he = SHELVES[it.shelf].he; it.devs = []; delete it.depth; }
     // Geräte, die diese App-Version nicht kennt, nicht verwerfen: Schlüssel aufheben und später wiederherstellen
-    if (it.kind === 'shelf') {
-      it.shelf = SHELVES[it.shelf] ? it.shelf : 'ah_1u';
+    if (hasDevs(it)) {
+      if (it.kind === 'shelf') it.shelf = SHELVES[it.shelf] ? it.shelf : 'ah_1u';
+      else it.side = 'front';
       const all = (it.devs || []).concat(it.devsUnknown || []).filter(x => x && x.dev);
       it.devs = all.filter(x => DEVDB[x.dev]); const unk = all.filter(x => !DEVDB[x.dev]);
       if (unk.length) it.devsUnknown = unk; else delete it.devsUnknown;
@@ -3551,17 +3863,26 @@ function isCover(it) { return it.kind === 'vent' || it.kind === 'blank'; }
 const canStack = (a, b) => (isCover(a) && b.kind === 'shelf') || (isCover(b) && a.kind === 'shelf');   // Blende darf vor einer Rackwanne liegen
 const clash = (a, b) => ovl(a, b) && !canStack(a, b);
 const coversShelf = it => isCover(it) && sideItems(it.side).some(o => o.kind === 'shelf' && ovl(it, o));
-const sideItems = side => state.items.filter(i => i.side === side).sort((a, b) => a.pos - b.pos);
+const allItems = () => [...sideItems('front'), ...sideItems('rear'), ...state.items.filter(isLoose)];
+const sideItems = side => state.items.filter(i => i.side === side && !isLoose(i)).sort((a, b) => a.pos - b.pos);
 function layout() {
   if (state.case.free && !freeOK(state.case)) { state.case.free = false; snapAll(); }
-  state.items.forEach(it => { if (it.kind === 'dpanel') forceMount(it); if (it.kind === 'shelf') (it.devs || []).forEach(o => { o.id = o.id || uid(); }); });
+  state.items = state.items.filter(it => !isLoose(it) || it.devs.length || (it.devsUnknown || []).length);
+  state.items.forEach(it => {
+    if (!hasDevs(it)) return;
+    if (isLoose(it)) { it.pos = 0; it.he = state.case.he; }
+    it.devs.forEach(o => { o.id = o.id || uid(); });
+    it.devs.forEach(o => { if (o.on && !it.devs.some(q => q.id === o.on && q !== o)) delete o.on; });
+  });
+  state.items.forEach(it => { if (it.kind === 'dpanel') forceMount(it); });
   let letter = 0;
   ['front', 'rear'].forEach(side => sideItems(side).forEach(it => { it._letter = it.kind === 'dpanel' || it.kind === 'cpanel' || it.kind === 'sysboxx' ? String.fromCharCode(65 + letter++) : null; }));
   const maxEnd = state.items.reduce((m, it) => Math.max(m, it.pos + it.he), 0);
-  const used = side => state.items.filter(i => i.side === side).reduce((n, i) => n + i.he, 0);
+  const used = side => state.items.filter(i => i.side === side && !isLoose(i)).reduce((n, i) => n + i.he, 0);
   return { maxEnd, front: used('front'), rear: used('rear') };
 }
 function heRange(it) {
+  if (it.kind === 'loose') return 'Case';
   const a = it.pos + 1, b = it.pos + it.he;
   return it.he <= 1 ? `HE ${fmtN(a)}` : `HE ${fmtN(a)}–${fmtN(b)}`;
 }
@@ -3786,12 +4107,14 @@ function title(it) {
     case 'drawer': return `Schublade ${fmtHE(it.he)}${drawerOf(it).short ? ' ' + drawerOf(it).short : ''}`;
     case 'device': return it.name || 'Gerät';
     case 'custom': return it.name || 'Eigenes Element';
+    case 'loose': return `Frei im Case · ${it.devs.length} Gerät${it.devs.length > 1 ? 'e' : ''}`;
     case 'shelf': return shelfOf(it).short + (it.devs && it.devs.length ? ` · ${it.devs.length} Gerät${it.devs.length > 1 ? 'e' : ''}` : '');
   }
   return it.kind;
 }
 function itemDepth(it) {
   if (it.kind === 'shelf') return shelfDepth(it);
+  if (it.kind === 'loose') return Math.round(Math.max(0, ...it.devs.map(o => { const P = devPlace(it, o); return P.z + P.bd; })));
   if (it.kind === 'drawer') return drawerDepth(it);
   if (isDev(it) || it.kind === 'tray' || it.kind === 'sysboxx') return +it.depth || 0;
   if ((it.kind === 'vent' || it.kind === 'blank') && it.tray) return +it.tray.depth || 0;
@@ -3806,7 +4129,7 @@ function span(it) {
 }
 function collisions() {
   const out = [];
-  const f = state.items.filter(i => i.side === 'front'), r = state.items.filter(i => i.side === 'rear');
+  const f = state.items.filter(i => i.side === 'front' && !isLoose(i)), r = state.items.filter(i => i.side === 'rear');
   f.forEach(a => r.forEach(b => {
     if (!ovl(a, b)) return;
     const [, fa] = span(a), [rb] = span(b);
@@ -3833,6 +4156,27 @@ function cpIssues(it, ids) {
   });
   return out;
 }
+function bayWarnings(it, w) {
+  const B = bayOf(it), loose = isLoose(it), c = state.case, L = it.devs.map(o => ({ o, d: devOf(o.dev), P: devPlace(it, o) }));
+  const where = loose ? 'Frei im Case' : `${shelfOf(it).short} ${heRange(it)}`;
+  L.forEach(({ d, P }, i) => {
+    const top = P.y + P.h, behind = Math.round(P.z + P.bd - B.d);
+    if (P.x < -.5 || P.x + P.bw > B.w + .5) w.push({ err: true, t: `${where}: ${d.n} ragt seitlich heraus.` });
+    if (behind > 0 && +d.d) w.push(loose ? { err: true, t: `${d.n} ragt ${behind} mm über die Einbautiefe des Cases hinaus.` } : { t: `${d.n} ragt hinten ${behind} mm über die Wanne hinaus.` });
+    if (loose && top > B.h + .5) w.push({ err: true, t: `${d.n} ragt ${Math.round(top - B.h)} mm oben aus dem Case.` });
+    if (!loose && top > it.he * HE - 3) w.push({ t: P.y < 1 ? `${d.n} ist ${P.h} mm hoch und ragt aus der Wanne (${fmtHE(it.he)}).` : `${d.n} liegt erhöht: Oberkante ${Math.round(top)} mm über dem Wannenboden, mehr als ${fmtHE(it.he)}.` });
+    L.slice(i + 1).forEach(q => { if (footHit(P, q.P) > 2 && overlapY(P, q.P)) w.push({ err: true, t: `${where}: ${d.n} und ${q.d.n} überschneiden sich.` }); });
+    if (!loose) return;
+    const hit = state.items.find(m => {
+      if (isLoose(m)) return false;
+      const lo = (c.he - m.pos - m.he) * HE, hi = lo + m.he * HE;
+      const box = (a, b, x0, x1, y0, y1) => P.z < b - 2 && a < P.z + P.bd - 2 && P.x < x1 - 2 && x0 < P.x + P.bw - 2 && P.y < y1 - 3 && y0 < top - 3;
+      if (m.kind === 'shelf') return !!bayOf(m) && m.devs.some(o => { const Q = devPlace(m, o), A = toCase(m, Q); return box(A.z, A.z + Q.bd, A.x, A.x + A.bw, A.y, A.y + Q.h); });
+      const [a, b] = span(m); return box(a, b, 0, B.w, lo, hi);
+    });
+    if (hit) w.push({ err: true, t: `${d.n} stößt an „${title(hit)}“ (${heRange(hit)}).` });
+  });
+}
 function warnings(L) {
   const w = [], c = state.case, he = c.he, ct = CASES[c.type];
   state.items.forEach(it => { const k = it.devKey || (it.devsUnknown || []).map(x => x.dev).join(', '); if (k) w.push({ t: `„${title(it)}“: Gerät „${k}“ ist in dieser Version der Datenbank unbekannt – wird als Platzhalter gezeigt, der Schlüssel bleibt in der Projektdatei erhalten.` }); });
@@ -3850,12 +4194,12 @@ function warnings(L) {
   if (c.rear && ct.railMin != null && (c.railRear < ct.railMin || c.railRear > ct.railMax)) w.push({ t: `Die hintere Schiene lässt sich bei ${ct.short} nur zwischen ${ct.railMin} und ${ct.railMax} mm einstellen (eingetragen: ${c.railRear} mm).` });
   if (c.rear && c.railRear > c.depth) w.push({ err: true, t: `Die hintere Rackschiene (${c.railRear} mm) liegt hinter der Rückwand (${c.depth} mm).` });
   state.items.forEach(it => {
-    const d = itemDepth(it);
+    const d = isLoose(it) ? 0 : itemDepth(it);
     if (it.side === 'front' && d > c.depth) w.push({ err: true, t: `„${title(it)}“ ist ${d} mm tief, das Case bietet ${c.depth} mm Einbautiefe.` });
     if (it.side === 'rear' && !c.rear) w.push({ err: true, t: `„${title(it)}“ ist hinten montiert, das Case hat aber keine hintere Rackschiene.` });
     if (it.side === 'rear' && c.rear && d > c.railRear) w.push({ err: true, t: `„${title(it)}“ (hinten, ${d} mm) ragt über die Frontschiene hinaus.` });
     if (isDev(it) && it.rearFix && !c.rear && it.side === 'front') w.push({ t: `„${title(it)}“ soll hinten verschraubt werden, das Case hat aber keine hintere Rackschiene.` });
-    if (it.kind === 'shelf') { const Sh = shelfOf(it); if (Sh.mode === 'free' && shelfUsed(it) > Sh.innerW) w.push({ err: true, t: `${Sh.short} ${heRange(it)}: Geräte zusammen ${Math.round(shelfUsed(it))} mm breit, die Wanne hat innen ${Sh.innerW} mm.` }); it.devs.forEach(o => { const d = devOf(o.dev); if (Sh.mode === 'free' && devH(d) > it.he * HE - 3) w.push({ t: `${d.n} ist ${devH(d)} mm hoch und ragt aus der Wanne (${fmtHE(it.he)}).` }); }); }
+    if (bayOf(it)) bayWarnings(it, w);
     if (it.kind === 'label') { const tot = it.div * it.pitch; if (tot > it.stripW + it.pitch / 2) w.push({ t: `Beschriftung ${heRange(it)}: ${it.div} × ${fmtN(it.pitch)} mm = ${fmtN(tot)} mm ist breiter als der Streifen (${it.stripW} mm).` }); }
   });
   collisions().forEach(k => w.push({ err: true, t: `Kollision ${heRange({ pos: k.top, he: k.bot - k.top })}: „${title(k.a)}“ (vorn, bis ${Math.round(k.to)} mm) trifft „${title(k.b)}“ (hinten, ab ${Math.round(k.from)} mm) – ${Math.round(k.to - k.from)} mm Überdeckung.` }));
@@ -4181,7 +4525,7 @@ function faceSVG(it, xL, W, live = false) {
         if (live) { const occ = Array(S.cells).fill(false); it.devs.forEach(o => { for (let k = o.x; k < o.x + cellsOf(devOf(o.dev), S); k++) occ[k] = true; }); occ.forEach((v, k) => { if (!v && Object.keys(DEVDB).some(id => shelfFits(it, id, k))) g += plusAt(it.id, k, x0 + k * cw + .4, y + 1.2, cw - .8, h - 2.4, `Gerät ab ${k + 1}/6 einsetzen`); }); }
       } else {
         const sc = iw / S.innerW;
-        it.devs.forEach((o, i) => { const d = devOf(o.dev), dh = Math.min(devH(d), h - 4); g += drag(i, d, devFace(d, x0 + o.x * sc, yb - dh, devW(d) * sc, dh, 'f')); });
+        g += bayDevsSVG(it, 'f', true);
         if (live) shelfGaps(it).forEach(([a, b]) => { g += plusAt(it.id, Math.round(a), x0 + a * sc, y + 1.2, (b - a) * sc, h - 3.4, `Gerät einsetzen · ${Math.round(b - a)} mm frei`); });
       }
       g += `<rect x="${x0}" y="${f(yb)}" width="${iw}" height="2.2" class="pnl"/>`;
@@ -4280,7 +4624,7 @@ function backSVG(it, xL, W) {
       const S = shelfOf(it), x0 = xL + EAR + 3, iw = inner - 6;
       if (!S.kit) g += `<rect x="${x0}" y="${y + .6}" width="${iw}" height="${h - 1.2}" rx="1" class="trayback"/>`;
       if (S.mode === 'grid') { const cw = iw / S.cells; it.devs.forEach(o => { const d = devOf(o.dev), n = cellsOf(d, S); g += devFace(d, mx(x0 + (o.x + n) * cw) + .4, y + 1.2, n * cw - .8, h - 2.4, 'r'); }); }
-      else { const sc = iw / S.innerW, yb = y + h - 2.2; it.devs.forEach(o => { const d = devOf(o.dev), dh = Math.min(devH(d), h - 4); g += devFace(d, mx(x0 + (o.x + devW(d)) * sc), yb - dh, devW(d) * sc, dh, 'r'); }); }
+      else g += bayDevsSVG(it, 'r');
       if (!it.devs.length && !S.kit) g += `<text x="${W / 2}" y="${y + h / 2}" class="traytxt" text-anchor="middle" dominant-baseline="central">${esc(S.short.toUpperCase())} · RÜCKKANTE BEI ${S.depth} MM</text>`;
       break;
     }
@@ -4344,7 +4688,9 @@ function rackSVG(L, mode, opt = {}) {   // mode: 'front' | 'rear' · opt.sfx: ei
       + '</g>';
   });
   }
-  if (!sideItems(own).length && !sideItems(own === 'front' ? 'rear' : 'front').length) s += `<text x="${W / 2}" y="${CW + he * HE / 2}" class="freetxt" pointer-events="none">${mode === 'front' ? 'VORN NOCH LEER' : (c.rear ? 'HINTEN NOCH NICHTS MONTIERT' : 'KEINE HINTERE RACKSCHIENE')}</text>`;
+  const lo = looseItem();
+  if (lo && !opt.noLoose && !inner) s += `<g class="item${opt.still ? '' : ' dr'}" data-id="${lo.id}">${bayDevsSVG(lo, mode === 'front' ? 'f' : 'r', !opt.still)}</g>`;
+  if (!sideItems(own).length && !sideItems(own === 'front' ? 'rear' : 'front').length && !lo) s += `<text x="${W / 2}" y="${CW + he * HE / 2}" class="freetxt" pointer-events="none">${mode === 'front' ? 'VORN NOCH LEER' : (c.rear ? 'HINTEN NOCH NICHTS MONTIERT' : 'KEINE HINTERE RACKSCHIENE')}</text>`;
   // freie Plätze: + bei Hover
   if (!opt.still && !inner && (mode === 'front' || c.rear)) {
     const mine = sideItems(own);
@@ -4406,6 +4752,8 @@ function sideSVG(L, still) {
   state.items.forEach(it => {
     const y = CW + it.pos * HE + .4, h = it.he * HE - .8, d = itemDepth(it), [a, b] = span(it), rear = it.side === 'rear', ly = labY.get(it.id) ?? y + h / 2;
     let g = `<g class="item dr" data-id="${it.id}">`;
+    const bayBoxes = () => bayOf(it) ? it.devs.map(o => { const P = devPlace(it, o), A = toCase(it, P); return `<rect x="${(X0 + A.z).toFixed(1)}" y="${(CW + he * HE - A.y - P.h).toFixed(1)}" width="${P.bd.toFixed(1)}" height="${P.h}" class="side-item"><title>${esc(devOf(o.dev).n)} · ${Math.round(P.y)} mm ${isLoose(it) ? 'über dem Boden' : 'über dem Wannenboden'}</title></rect>`; }).join('') : '';
+    if (isLoose(it)) { s += g + bayBoxes() + '</g>'; return; }
     const cls = rear ? 'side-rear' : isDev(it) ? 'side-dev' : it.kind === 'drawer' ? 'side-drawer' : 'side-body';
     if ((it.kind === 'vent' || it.kind === 'blank') && it.tray) {
       const th = it.tray.he * HE - 2, ty = y + h - th;
@@ -4423,6 +4771,7 @@ function sideSVG(L, still) {
       const lab = `${title(it)}${rear ? ' (hinten)' : ''}${(it.kind === 'vent' || it.kind === 'blank') && it.tray ? ' + Rackwanne' : ''} · ${d} mm`;
       g += rear ? `<text x="${X0 + b - 6}" y="${ly}" class="side-txt" text-anchor="end">${esc(lab)}</text>` : `<text x="${X0 + 8}" y="${ly}" class="side-txt">${esc(lab)}</text>`;
     }
+    g += bayBoxes();
     if (!rear && d > D) g += `<rect x="${X0 + D}" y="${y}" width="${d - D}" height="${h}" class="over"/>`;
     if (it.id === sel) g += `<rect x="${X0 + a - 3.5}" y="${y - 1}" width="${Math.max(b - a, 20) + 7}" height="${h + 2}" rx="2" class="selbox"/>`;
     s += g + '</g>';
@@ -4508,6 +4857,7 @@ function bom() {
         if (Sh.kitType === 'ma') { it.devs.forEach(o => { const n = o.fp ? maPorts(o.dev) : 0; if (n) { add('ma_fp' + n, withKg(ART['ma_fp' + n], 'art:ma_fp' + n), 1); add('ma_cab' + n, withKg(ART['ma_cab' + n], 'art:ma_cab' + n), 1); } }); if (it.devs.length < 2) add('ma_blank', withKg(ART.ma_blank, 'art:ma_blank'), 2 - it.devs.length); }
         if (Sh.kit && it.antFront && it.shelf === 'shure_kit') add('shure_antfront', { n: 'Shure Antennen-Frontmontage-Kit (BNC an den Seitenteilen)', art: '', src: 'check', q: 'Art.-Nr. je Gerätefamilie prüfen' }, 1);
         it.devs.forEach(o => { const d = devOf(o.dev); add('sdev_' + (o.id || it.id + '_' + o.x), { n: `${o.owned ? 'Gerät (vorhanden): ' : ''}${d.n} (in ${Sh.short}, ${sideTxt(it)})`, art: d.art ? d.mk + ' ' + d.art : '', price: d.price ?? null, src: d.price != null ? 'web' : 'check', q: d.price != null ? 'UVP/Webpreis Hersteller' : 'Preis eintragen', shop: d.mk, own: !!o.owned, kg: d.kg ?? null, url: d.url || '' }, 1); }); break; }
+      case 'loose': it.devs.forEach(o => { const d = devOf(o.dev); add('sdev_' + (o.id || it.id + '_' + o.x), { n: `${o.owned ? 'Gerät (vorhanden): ' : ''}${d.n} (frei im Case)`, art: d.art ? d.mk + ' ' + d.art : '', price: d.price ?? null, src: d.price != null ? 'web' : 'check', q: d.price != null ? 'UVP/Webpreis Hersteller' : 'Preis eintragen', shop: d.mk, own: !!o.owned, kg: d.kg ?? null, url: d.url || '' }, 1); }); break;
       case 'label': add('label', withKg(ART.label, 'art:label'), 1); break;
       case 'brush': add('brush', withKg(ART.brush, 'art:brush'), 1); break;
       case 'drawer': { const D = drawerOf(it), k = D.key(it.he); add(k, withKg(ART[k], 'art:' + k), 1); if (it.foam && D.foam) add('foam' + it.he, withKg(ART['foam' + it.he], 'art:foam' + it.he), 1); break; }
@@ -4608,7 +4958,7 @@ function renderProject() {
   document.title = p.name ? `${p.name} · Rack Manufaktur` : tr('Rack Manufaktur Konfigurator');
 }
 function renderInrack() {
-  const all = [...sideItems('front'), ...sideItems('rear')];
+  const all = allItems();
   $('#inrackTag').textContent = `${all.length} Element${all.length === 1 ? '' : 'e'}`;
   $('#inrack').innerHTML = all.length ? all.map(it => `<li><button type="button" class="${it.id === sel ? 'on' : ''}" data-selid="${it.id}" aria-label="${esc(title(it))}, ${heRange(it)}, ${sideTxt(it)}"${it.id === sel ? ' aria-current="true"' : ''}><span class="pos">${heRange(it)}</span><span class="nm">${esc(title(it))}</span><span class="sr">${sideTxt(it)}</span></button><button type="button" class="del" data-delid="${it.id}" aria-label="${esc(title(it))} (${heRange(it)}, ${sideTxt(it)}) entfernen" title="Entfernen">×</button></li>`).join('') : '<li class="hint">Noch leer.</li>';
 }
@@ -4662,6 +5012,8 @@ function renderInsp() {
       <button type="button" class="btn sm" data-act="dup">Duplizieren</button>
       <button type="button" class="btn sm danger" data-act="del">Entfernen</button>
     </div>`;
+  if (isLoose(it)) h = `<div class="insp-title"><span class="big">${esc(title(it))}</span></div><p class="hint">Geräte ohne Wanne: in der 3D-Ansicht verschieben (Umschalt: Höhe), R dreht. Mit doppelseitigem Klettband befestigen.</p>`
+    + devListHTML(it) + (selDev() ? devCtlHTML(it, selDev().o) : '');
   if (it.side === 'rear') h += `<p class="hint">Hinten an der Rückschiene (${state.case.railRear} mm) montiert, Front zeigt nach hinten. Die Tiefe zählt von der Rückschiene nach vorn.</p>`;
   switch (it.kind) {
     case 'dpanel': {
@@ -4732,13 +5084,13 @@ function renderInsp() {
       h += `<p class="hint">${esc(Sh.art)} · ${Sh.price != null ? EUR.format(Sh.price) : 'Preis offen'} · ${esc(Sh.info)} <a href="${Sh.url}" target="_blank" rel="noopener">Produktseite</a></p>`;
       if (Sh.mode === 'free') { h += `<label class="check"><input type="checkbox" data-f="cut" ${it.cut ? 'checked' : ''}> Wanne kürzen (Tiefe anpassen)</label>`; if (it.cut) h += `<div class="row"><div class="field"><label for="f_cutLen">Neue Tiefe (mm)</label><input id="f_cutLen" type="number" min="80" max="${Sh.depth}" step="5" value="${it.cutLen}" data-f="cutLen"></div></div><p class="hint">Original ${Sh.depth} mm. In der Fertigung steht: mit Winkelschleifer kürzen.</p>`; }
       if (it.shelf === 'shure_kit') h += `<label class="check"><input type="checkbox" data-f="antFront" ${it.antFront ? 'checked' : ''}> Antennen nach vorn (BNC an den Seitenteilen)</label>`;
-      h += `<div class="row" style="align-items:center"><span class="eyebrow" style="flex:1 1 auto">Belegt: ${grid ? `${shelfUsed(it)} von ${Sh.cells} ${Sh.cells === 2 ? 'Hälften' : 'Sechsteln'}` : `${Math.round(shelfUsed(it))} von ${Sh.innerW} mm`}</span>${grid ? '' : '<button type="button" class="btn sm" data-shpack>Links bündig anordnen</button>'}</div>`;
+      h += `<div class="row" style="align-items:center"><span class="eyebrow" style="flex:1 1 auto">Belegt: ${grid ? `${shelfUsed(it)} von ${Sh.cells} ${Sh.cells === 2 ? 'Hälften' : 'Sechsteln'}` : `${it.devs.length} Gerät${it.devs.length === 1 ? '' : 'e'} · innen ${Sh.innerW} mm`}</span>${grid ? '' : '<button type="button" class="btn sm" data-shpack>Links bündig anordnen</button>'}</div>`;
       h += '<ul class="shlist">' + it.devs.map((o, i) => { const d = devOf(o.dev);
         const pos = grid ? `<select data-shx="${i}" aria-label="Position">${[...Array(Sh.cells).keys()].filter(x => x === o.x || shelfFits(it, o.dev, x, i)).map(x => `<option value="${x}" ${x === o.x ? 'selected' : ''}>${Sh.cells === 2 ? (x ? 'rechts' : 'links') : 'ab ' + (x + 1) + '/6'}</option>`).join('')}</select>` : `<input type="number" data-shx="${i}" min="0" max="${Sh.innerW - devW(d)}" step="1" value="${Math.round(o.x)}" aria-label="Abstand links in mm">`;
-        return `<li><span class="nm">${esc(d.n)}<small>${esc(fitTxt(d))}${d.d ? ' · ' + d.d + ' mm tief' : ''}</small><label class="check" style="font-size:11.5px"><input type="checkbox" data-shown="${i}" ${o.owned ? 'checked' : ''}> vorhanden</label>${Sh.kitType === 'ma' && maPorts(o.dev) ? `<label class="check" style="font-size:11.5px"><input type="checkbox" data-shfp="${i}" ${o.fp ? 'checked' : ''}> Anschlüsse nach vorn (Frontblende MA ${maPorts(o.dev) === 2 ? '130285' : '130282'} + Kabelsatz)</label>` : ''}</span>${pos}<button type="button" class="btn sm danger" data-shdel="${i}" aria-label="${esc(d.n)} entfernen">×</button></li>`; }).join('') + '</ul>';
+        return `<li><span class="nm">${grid || Sh.mode !== 'free' ? esc(d.n) : `<button type="button" class="devname-btn${o.id === SELDEV ? ' on' : ''}" data-shsel="${o.id}">${esc(d.n)}</button>`}<small>${esc(fitTxt(d))}${d.d ? ' · ' + d.d + ' mm tief' : ''}</small><label class="check" style="font-size:11.5px"><input type="checkbox" data-shown="${i}" ${o.owned ? 'checked' : ''}> vorhanden</label>${Sh.kitType === 'ma' && maPorts(o.dev) ? `<label class="check" style="font-size:11.5px"><input type="checkbox" data-shfp="${i}" ${o.fp ? 'checked' : ''}> Anschlüsse nach vorn (Frontblende MA ${maPorts(o.dev) === 2 ? '130285' : '130282'} + Kabelsatz)</label>` : ''}</span>${pos}<button type="button" class="btn sm danger" data-shdel="${i}" aria-label="${esc(d.n)} entfernen">×</button></li>`; }).join('') + '</ul>';
       const cand = Object.entries(DEVDB).filter(([, d]) => Sh.acc.includes(d.fit));
-      h += `<div class="row" style="align-items:flex-end"><div class="field" style="flex:2 1 200px"><label for="f_shadd">Gerät hinzufügen</label><select id="f_shadd">${cand.map(([k, d]) => `<option value="${k}" ${shelfFree(it, k) == null ? 'disabled' : ''}>${esc(d.n)} · ${esc(fitTxt(d))}</option>`).join('')}</select></div><button type="button" class="btn primary" data-shadd>Hinzufügen</button></div>`;
-      if (!grid) h += `<p class="hint">Abstand von der linken Innenkante in mm. Geräte bündig zur Vorderkante ausrichten und mit Kabelbinder oder Schrauben sichern.</p>`;
+      h += `<div class="row" style="align-items:flex-end"><div class="field" style="flex:2 1 200px"><label for="f_shadd">Gerät hinzufügen</label><select id="f_shadd">${cand.map(([k, d]) => `<option value="${k}" ${shelfSpot(it, k) == null ? 'disabled' : ''}>${esc(d.n)} · ${esc(fitTxt(d))}</option>`).join('')}</select></div><button type="button" class="btn primary" data-shadd>Hinzufügen</button></div>`;
+      if (!grid) h += (selDev() ? devCtlHTML(it, selDev().o) : '') + `<p class="hint">Gerät antippen, dann verschieben, drehen (R) oder auf ein anderes legen. In der 3D-Ansicht frei in der Fläche, mit Umschalt in der Höhe.</p>`;
       break;
     }
     case 'device': case 'custom':
@@ -4826,7 +5178,7 @@ function renderOrders(rows) {
 }
 function notesBase() {   // Arbeitsschritte je Element (ph = Phase); notesData() ordnet sie chronologisch
   const out = [];
-  const all = [...sideItems('front'), ...sideItems('rear')];
+  const all = allItems();
   all.forEach(it => {
     const where = `${heRange(it)} · ${sideTxt(it)}`;
     if (it.kind === 'dpanel') {
@@ -4847,7 +5199,11 @@ function notesBase() {   // Arbeitsschritte je Element (ph = Phase); notesData()
     if ((it.kind === 'vent' || it.kind === 'blank') && it.tray) out.push({ ph: 'shelf',  h: `Rackwanne ${fmtHE(it.tray.he)} · ${where}`, t: `Hinter ${it.kind === 'vent' ? 'Gitterblende' : 'Rackblende'} ${fmtHE(it.he)} verschrauben, Tiefe ${it.tray.depth} mm, bündig zur Unterkante.` });
     if (it.kind === 'shelf' && shelfOf(it).kit) { out.push({ ph: 'shelf',  h: `${shelfOf(it).short} · ${where}`, t: `${it.devs.map(o => `${devOf(o.dev).n} ${o.x ? 'rechts' : 'links'}`).join(', ') || 'leer'}: mit Verbindungsblech mittig verschrauben, Seitenteile als Rackohren.${it.antFront ? ' Antennen nach vorn: BNC-Kabel zu den Seitenteilen führen.' : ''}${it.devs.length < 2 ? (it.shelf === 'ma_kit' ? ' Freie Hälfte mit Leerblende MA 130281 schließen.' : ' Freie Hälfte mit Blindblech schließen.') : ''}${it.devs.some(o => o.fp) ? ' Frontblende mit XLR/etherCON: Node-Anschlüsse mit dem Adapterkabelsatz nach vorn führen.' : ''}` }); }
     if (it.kind === 'shelf' && it.cut && it.cutLen && it.cutLen < shelfOf(it).depth) out.push({ ph: 'shelf',  drill: true, h: `${shelfOf(it).short} kürzen · ${where}`, t: `Rackwanne von ${shelfOf(it).depth} mm auf ${it.cutLen} mm Tiefe kürzen: Schnittlinie anreißen, mit Winkelschleifer (Flex, Trennscheibe) trennen, Kante entgraten und mit Lack/Zinkspray schützen.` });
-    else if (it.kind === 'shelf') { const Sh = shelfOf(it); out.push({ ph: 'shelf',  h: `${Sh.short} · ${where}`, t: Sh.mode === 'grid' ? `${Sh.art}: ${it.devs.map(o => `${devOf(o.dev).n} ab ${o.x + 1}/6`).join(', ') || 'leer'}. Freie Felder mit den Blindplatten (1/3, 1/6) schließen.` : `Geräte bündig zur Vorderkante ausrichten und mit Kabelbinder oder Schrauben sichern: ${it.devs.map(o => `${devOf(o.dev).n} bei ${Math.round(o.x)} mm von links`).join(', ') || 'noch leer'}.` }); }
+    else if (it.kind === 'shelf') { const Sh = shelfOf(it); out.push({ ph: 'shelf',  h: `${Sh.short} · ${where}`, t: Sh.mode === 'grid' ? `${Sh.art}: ${it.devs.map(o => `${devOf(o.dev).n} ab ${o.x + 1}/6`).join(', ') || 'leer'}. Freie Felder mit den Blindplatten (1/3, 1/6) schließen.` : `Geräte anordnen wie gezeigt und mit Kabelbinder oder Schrauben sichern: ${it.devs.map(o => devWhere(it, o)).join('; ') || 'noch leer'}.` }); }
+    if (hasDevs(it) && bayOf(it)) {
+      const glued = it.devs.filter(o => isLoose(it) || devPlace(it, o).y > .5);
+      if (glued.length) out.push({ ph: 'dev', h: `Mit Klettband befestigen · ${where}`, t: `Diese Geräte liegen auf anderen Geräten oder frei im Case und werden mit doppelseitigem Klettband gesichert: ${glued.map(o => devWhere(it, o)).join('; ')}.` });
+    }
     if (it.kind === 'tray') out.push({ ph: 'shelf',  h: `Rackwanne ${fmtHE(it.he)} · ${where}`, t: `${ART['tray' + it.he].art} an der ${it.side === 'rear' ? 'Rück' : 'Front'}schiene verschrauben, ${it.depth} mm tief.` });
     if (isDev(it) && it.rearFix && state.case.rear && it.side === 'front') out.push({ ph: 'dev',  h: `${it.name || 'Gerät'} · ${where}`, t: `Zusätzlich hinten an der Rackschiene bei ${state.case.railRear} mm verschrauben (Rackohren oder Stützwinkel). Gerätetiefe ${it.depth} mm.` });
     if (it.kind === 'label' && it.cells.some(r => r.some(Boolean))) out.push({ ph: 'label',  h: `Beschriftung · ${where}`, t: `${it.div} Teilungen à ${fmtN(it.pitch)} mm, ${it.lines} Zeile${it.lines > 1 ? 'n' : ''}. Streifen ${it.stripW} × ${it.stripH} mm als PDF drucken (100 %), schneiden, einschieben.`, map: it.cells.map((r, i) => `${i + 1} ${r.filter(Boolean).join(' / ') || '–'}`).join(' · ') });
@@ -4908,7 +5264,7 @@ function shopLink(r) {
   const m = r.art.match(/Thomann (\d+)/), q = m ? m[1] : r.art.replace(/^(Sommer Cable|ProCase) /, '');
   return { href: base + encodeURIComponent(q), t: tr('bei {0} suchen').replace('{0}', r.shop) };
 }
-const askKeys = () => { const s = new Set(); state.items.forEach(it => { if (it.kind === 'device' && it.ask && !it.owned) s.add('dev_' + it.id); if (it.kind === 'shelf') it.devs.forEach(o => { if (o.ask && !o.owned) s.add('sdev_' + (o.id || it.id + '_' + o.x)); }); }); return s; };
+const askKeys = () => { const s = new Set(); state.items.forEach(it => { if (it.kind === 'device' && it.ask && !it.owned) s.add('dev_' + it.id); if (hasDevs(it)) it.devs.forEach(o => { if (o.ask && !o.owned) s.add('sdev_' + (o.id || it.id + '_' + o.x)); }); }); return s; };
 // Kaufteile, die man selbst bestellt: ohne Teile angefragter Blenden (Bausatz/montiert) und ohne angefragte Geräte
 function buyRows(rows) {
   const off = new Set(state.items.filter(it => makeOf(it) && makeOf(it) !== 'diy').map(it => it.id)), ask = askKeys();
@@ -4916,7 +5272,7 @@ function buyRows(rows) {
 }
 const rowLi = (r, q = r.qty) => { const L2 = shopLink(r); return `<li><span class="q">${q}×</span><span>${esc(r.n)}<small>${esc(r.art || tr('Art.-Nr. offen'))}${r.shop && r.shop !== 'Offen' ? ' · ' + esc(r.shop) : ''}${L2 ? ` · <a href="${esc(L2.href)}" target="_blank" rel="noopener">${esc(L2.t)}</a>` : ''}</small></span><span class="p">${r.own ? '—' : r.price != null ? EUR.format(r.price * q) : '—'}</span></li>`; };
 const rowsOf = (rows, k) => rows.filter(r => r.by && r.by.has(k) && !/^s?dev_/.test(r.key)).map(r => rowLi(r, r.by.get(k))).join('');
-const ovItems = () => [...sideItems('front'), ...sideItems('rear')];
+const ovItems = () => allItems();
 function renderOverview(L) {
   const p = state.project, c = state.case, ct = CASES[c.type], coll = collisions().length, rows = bom(), rear = c.rear || state.items.some(i => i.side === 'rear');
   $('#overview').innerHTML = `
@@ -4947,7 +5303,7 @@ function renderOvModules(L, rows) {
     let h = `<article class="ovmod"><header><b>${esc(title(it))}</b><span class="pos">${heRange(it)} · ${sideTxt(it)}</span>${m ? `<span class="badge${m !== 'diy' ? ' o' : ''}">${esc(m === 'diy' ? tr('Selbstbau') : tr('Preis auf Anfrage'))}</span><span class="seg" role="group" aria-label="Fertigung ${esc(title(it))}">${MAKE.map(([k, t]) => `<button type="button" data-make="${it.id}:${k}" aria-pressed="${m === k}">${t}</button>`).join('')}</span>` : ''}</header>
       <div class="face">${stillSVG(L, it.side === 'rear' ? 'rear' : 'front', 'm' + n, crop)}</div>`;
     if (parts) h += `<p class="ovsub">Teile</p><ul class="ovlist">${parts}</ul>`;
-    if (it.kind === 'shelf' && it.devs.length) h += `<p class="ovsub">Inhalt</p><ul class="ovlist">${it.devs.map(o => `<li><span class="q">1×</span><span>${esc(devOf(o.dev).n)}<small>${esc(fitTxt(devOf(o.dev)))}</small></span><span class="p"></span></li>`).join('')}</ul>`;
+    if (hasDevs(it) && it.devs.length) h += `<p class="ovsub">Inhalt</p><ul class="ovlist">${it.devs.map(o => `<li><span class="q">1×</span><span>${esc(devOf(o.dev).n)}<small>${esc(fitTxt(devOf(o.dev)))}</small></span><span class="p"></span></li>`).join('')}</ul>`;
     if (byK.size) h += `<p class="ovsub">Stecker · Anschluss hinten</p><ul class="ovlist">${[...byK.values()].map(g => `<li><span class="q">${g.lbls.length}×</span><span>${esc(CON[g.k].n)}<small>${esc(termTxt(g.k))}${g.lbls.filter(Boolean).length ? ' · ' + esc(g.lbls.filter(Boolean).join(', ')) : ''}</small></span><span class="p">${isPower(g.k) ? '<span class="badge o">230/400 V</span>' : ''}</span></li>`).join('')}</ul>`;
     if (wires) h += `<p class="hint">${wires} Kabel aus der Verkabelung (Kabelliste unten).</p>`;
     const acts = [];
@@ -4974,7 +5330,7 @@ function renderOvDevices(rows) {
     const where = `${heRange(it)} · ${sideTxt(it)}`;
     if (it.kind === 'device') rack.push(devLine(it.dev && devOf(it.dev), it.name || 'Gerät', `${where} · ${fmtHE(it.he)}${it.rearFix ? ' · ' + tr('hinten verschraubt') : ''}`, 'dev_' + it.id, it.owned, it.ask, rows));
     if (it.kind === 'custom') own.push(rowLi(rows.find(r => r.by && r.by.has(it.id)) || { n: it.name, qty: 1 }, 1));
-    if (it.kind === 'shelf') it.devs.forEach(o => { const d = devOf(o.dev); shelf.push(devLine(d, d.n, `${where} · ${shelfOf(it).short}`, 'sdev_' + (o.id || it.id + '_' + o.x), o.owned, o.ask, rows)); });
+    if (hasDevs(it)) it.devs.forEach(o => { const d = devOf(o.dev); shelf.push(devLine(d, d.n, `${where} · ${bayName(it)}`, 'sdev_' + (o.id || it.id + '_' + o.x), o.owned, o.ask, rows)); });
   });
   const grp = (h, l) => l.length ? `<div class="ovgrp"><p class="ovsub">${h}</p><ul class="ovlist">${l.join('')}</ul></div>` : '';
   $('#ovDevices').innerHTML = (grp('Im Rack verschraubt', rack) + grp('In Rackwanne oder Rackkit', shelf) + grp('Eigene Elemente', own)) || '<p class="hint">Keine Geräte im Rack.</p>';
@@ -4987,7 +5343,7 @@ function renderOvSmall(rows) {
 }
 function renderOvRequest() {
   const mods = reqMods(), devs = [], r = reqOf();
-  state.items.forEach(it => { if (it.kind === 'device' && it.ask && !it.owned) devs.push(it.name || 'Gerät'); if (it.kind === 'shelf') it.devs.forEach(o => { if (o.ask && !o.owned) devs.push(devOf(o.dev).n); }); });
+  state.items.forEach(it => { if (it.kind === 'device' && it.ask && !it.owned) devs.push(it.name || 'Gerät'); if (hasDevs(it)) it.devs.forEach(o => { if (o.ask && !o.owned) devs.push(devOf(o.dev).n); }); });
   const list = mods.length || devs.length
     ? `<ul class="ovlist">${mods.map(it => `<li><span class="q">1×</span><span>${esc(title(it))}<small>${esc(MAKE_TXT[makeOf(it)])} · ${heRange(it)} · ${sideTxt(it)}</small></span><span class="p">${esc(tr('auf Anfrage'))}</span></li>`).join('')}${devs.map(n => `<li><span class="q">1×</span><span>${esc(n)}<small>${esc(tr('Gerät anfragen'))}</small></span><span class="p">${esc(tr('auf Anfrage'))}</span></li>`).join('')}</ul>`
     : '<p class="hint">Noch nichts angefragt. Bei einer Blende „Bausatz anfragen“ oder „Montiert anfragen“ wählen, bei einem Gerät „Anfragen“ – oder unten eine Rack-Leistung.</p>';
@@ -5023,7 +5379,7 @@ async function buildRequest() {
   items.forEach(it => {
     const where = `${heRange(it)} · ${sideTxt(it)}`, st = o => o.owned ? 'own' : o.ask ? 'ask' : 'buy';
     if (it.kind === 'device') { const d = it.dev && devOf(it.dev); devices.push({ n: it.name || (d && d.n) || 'Gerät', mk: d ? d.mk : '', art: d && d.art ? d.art : '', where, proc: st(it) }); }
-    if (it.kind === 'shelf') it.devs.forEach(o => { const d = devOf(o.dev); devices.push({ n: d.n, mk: d.mk, art: d.art || '', where: `${where} · ${shelfOf(it).short}`, proc: st(o) }); });
+    if (hasDevs(it)) it.devs.forEach(o => { const d = devOf(o.dev); devices.push({ n: d.n, mk: d.mk, art: d.art || '', where: `${where} · ${bayName(it)}`, proc: st(o) }); });
   });
   const files = [];
   for (const it of reqMods().filter(i => i.kind === 'cpanel')) { const f = await cpDxf(it, false, true); if (f) files.push(f); }
@@ -5046,7 +5402,7 @@ async function buildRequest() {
 function reqOpen() { const d = $('#reqDlg'); reqRender(); if (!d.open) { if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); } }
 function reqClose() { const d = $('#reqDlg'); if (d.open) { if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); } }
 function reqRender(msg = '', busy = false) {
-  const r = reqOf(), mods = reqMods(), devs = []; state.items.forEach(it => { if (it.kind === 'device' && it.ask && !it.owned) devs.push(it.name || 'Gerät'); if (it.kind === 'shelf') it.devs.forEach(o => { if (o.ask && !o.owned) devs.push(devOf(o.dev).n); }); });
+  const r = reqOf(), mods = reqMods(), devs = []; state.items.forEach(it => { if (it.kind === 'device' && it.ask && !it.owned) devs.push(it.name || 'Gerät'); if (hasDevs(it)) it.devs.forEach(o => { if (o.ask && !o.owned) devs.push(devOf(o.dev).n); }); });
   const sv = [r.assemble && tr('Rack montieren'), r.wire && tr('Rack verkabeln')].filter(Boolean), dxf = mods.filter(i => i.kind === 'cpanel').length, host = orderOrigin().replace(/^https?:\/\//, '');
   $('#reqBody').innerHTML = `
     <p>Die Anfrage geht an <b>TD Solutions</b> (${esc(host)}). Danach öffnet sich die Bestellseite; dort gibst du deine Kontaktdaten ein und schickst die Anfrage ab. Preis auf Anfrage, unverbindlich.</p>
@@ -5083,7 +5439,7 @@ function notesData() {
   const shops = orderGroups(buyRows(rows)).filter(([s]) => s !== 'Vorhanden');
   if (shops.length) out.push({ ph: 'order', h: 'Kaufteile bestellen', t: 'Nach Lieferant gruppiert, siehe Bezugsquellen. Preise und Verfügbarkeit vor der Bestellung prüfen; „Offen“ = Lieferant noch frei wählbar.', map: shops.map(([s, l]) => `${s}: ${l.length} Pos.`).join(' · ') });
   const req = items.filter(it => makeOf(it) && makeOf(it) !== 'diy'), ask = [];
-  state.items.forEach(it => { if (it.kind === 'device' && it.ask && !it.owned) ask.push(it.name || 'Gerät'); if (it.kind === 'shelf') it.devs.forEach(o => { if (o.ask && !o.owned) ask.push(devOf(o.dev).n); }); });
+  state.items.forEach(it => { if (it.kind === 'device' && it.ask && !it.owned) ask.push(it.name || 'Gerät'); if (hasDevs(it)) it.devs.forEach(o => { if (o.ask && !o.owned) ask.push(devOf(o.dev).n); }); });
   if (req.length || ask.length) out.push({ ph: 'order', h: 'Bei Rack Manufaktur anfragen', t: 'Preis auf Anfrage. Angefragte Blenden kommen als Bausatz bzw. montiert; ihre Teile stehen nicht in den Bezugsquellen.', map: [...req.map(it => `${title(it)}: ${tr(MAKE_TXT[makeOf(it)])}`), ...ask.map(n => `${n}: ${tr('anfragen')}`)].join(' · ') });
   base.filter(n => n.ph === 'panel').forEach(n => { const it = items.find(i => i.id === n.id), m = it ? makeOf(it) : 'diy'; if (m === 'built') return; out.push(m === 'kit' ? { ...n, h: `${n.h} · ${tr('Bausatz')}` } : n); });
   items.filter(it => it.kind === 'sysboxx' && makeOf(it) !== 'built').forEach(it => out.push({ ph: 'panel', id: it.id, h: `${title(it)} · ${heRange(it)} · ${sideTxt(it)}${makeOf(it) === 'kit' ? ' · ' + tr('Bausatz') : ''}`,
@@ -5180,9 +5536,9 @@ function renderSteps() {
 const devInfo = d => `<div class="devinfo"><p class="eyebrow">${EXACT[d.id] ? `Maßstäblich nach Herstellerfoto/Datenblatt: ${EXACT[d.id].f ? 'vorn' : ''}${EXACT[d.id].f && EXACT[d.id].r ? ' und ' : ''}${EXACT[d.id].r ? 'hinten' : ''}${EXACT[d.id].f && EXACT[d.id].r ? '' : ' (andere Seite als Platzhalter)'}` : 'Platzhalter-Ansicht: Name, Höhe und Tiefe aus der Datenbank – maßstäbliche Ansicht folgt'}${d.note ? ' · ' + esc(d.note) : ''}</p><p><b>${esc(d.mk)}</b> · ${esc(fitTxt(d))}${d.d ? ' · ' + d.d + ' mm tief' : ''}${d.kg ? ' · ' + d.kg.toLocaleString('de-DE') + ' kg' : ' · Gewicht fehlt'}${d.price != null ? ' · ' + EUR.format(d.price) : ''}${d.chk ? ' · Maße am Gerät prüfen' : ''}</p><p><span class="eyebrow">Vorn</span> ${esc(ioTxt(d.io.f))}</p><p><span class="eyebrow">Hinten</span> ${esc(ioTxt(d.io.r))}</p><p><a href="${d.url}" target="_blank" rel="noopener">Hersteller</a> · <a href="${thomannQ(d)}" target="_blank" rel="noopener">Thomann</a></p><p><button type="button" class="btn sm" data-vedit="${d.id}">Ansicht prüfen / bearbeiten</button> ${d.ok && d.ok.f ? `<span class="badge">vorn geprüft ${esc(d.ok.f)}</span>` : ''}${d.ok && d.ok.r ? ` <span class="badge">hinten geprüft ${esc(d.ok.r)}</span>` : ''}${d.ok && d.ok.data ? ` <span class="badge">Daten geprüft ${esc(d.ok.data)}</span>` : ''}${!d.ok ? '<span class="badge o">noch nicht geprüft</span>' : ''}</p></div>`;
 function devRows() {
   const r = [];
-  [...sideItems('front'), ...sideItems('rear')].forEach(it => {
+  allItems().forEach(it => {
     if (it.kind === 'device' && it.dev && devOf(it.dev)) r.push({ d: devOf(it.dev), name: it.name, where: `${heRange(it)} · ${sideTxt(it)}` });
-    if (it.kind === 'shelf') it.devs.forEach(o => r.push({ d: devOf(o.dev), where: `${heRange(it)} · ${sideTxt(it)} · ${shelfOf(it).short}` }));
+    if (hasDevs(it)) it.devs.forEach(o => r.push({ d: devOf(o.dev), where: `${heRange(it)} · ${sideTxt(it)} · ${bayName(it)}` }));
   });
   return r;
 }
@@ -5248,10 +5604,10 @@ function conPort(k, key, owner, where, lbl, item, mount) {
 // alle Anschlusspunkte, gruppiert nach Rackelement bzw. Gerät
 function wireEnds() {
   const out = [];
-  [...sideItems('front'), ...sideItems('rear')].forEach(it => {
+  allItems().forEach(it => {
     const where = `${heRange(it)} · ${sideTxt(it)}`;
     if (it.kind === 'device' && it.dev && devOf(it.dev)) { const d = devOf(it.dev), nm = it.name || d.n; out.push({ id: it.id, title: nm, where, ports: devPorts(d, 'd:' + it.id, nm, where, it, itemDepth(it) || +d.d) }); }
-    if (it.kind === 'shelf') (it.devs || []).forEach(o => { const d = devOf(o.dev); if (d && o.id) out.push({ id: it.id + ':' + o.id, title: d.n, where: `${where} · ${shelfOf(it).short}`, ports: devPorts(d, `s:${it.id}:${o.id}`, d.n, `${where} · ${shelfOf(it).short}`, it) }); });
+    if (hasDevs(it)) (it.devs || []).forEach(o => { const d = devOf(o.dev); if (d && o.id) out.push({ id: it.id + ':' + o.id, title: d.n, where: `${where} · ${bayName(it)}`, ports: devPorts(d, `s:${it.id}:${o.id}`, d.n, `${where} · ${bayName(it)}`, it) }); });
     const grp = { id: it.id, title: title(it), where, ports: [] };
     const add = p => { if (p) grp.ports.push(p); };
     if (it.kind === 'dpanel') it.slots.forEach((k, i) => add(conPort(k, `p:${it.id}:${i}`, title(it), where, tr(`Loch ${i + 1}`) + (it.labels[i] ? ' „' + it.labels[i] + '“' : ''), it, it.mounts[i])));
@@ -5356,18 +5712,16 @@ const W_RV = W19 + CW * 2, wMx = x => W_RV - x;
 let WHIDE = false;   // vordere Ebene (Schiene der jeweiligen Ansicht) ausgeblendet
 // Fläche eines Geräts in einer Rackwanne, wie faceSVG (Seite f) bzw. backSVG (Seite r) es zeichnet – in Koordinaten der jeweiligen Ansicht
 function shelfDevBox(it, o, d, s) {
-  const S = shelfOf(it), y = CW + it.pos * HE + .4, h = it.he * HE - .8, x0 = CW + EAR + 3, iw = W19 - EAR * 2 - 6, yb = y + h - 2.2;
-  const dh = Math.min(devH(d), h - 4), sc = iw / (S.innerW || 1);
+  if (bayOf(it)) return devView(it, o, s);
+  const S = shelfOf(it), y = CW + it.pos * HE + .4, h = it.he * HE - .8, x0 = CW + EAR + 3, iw = W19 - EAR * 2 - 6;
   if (s === 'f') {
     if (S.kit) { const cw = iw / 2; return { x: x0 + o.x * cw + .5, y: y + .8, w: cw - 1, h: h - 1.6 }; }
-    if (S.mode === 'grid') { const cw = iw / S.cells; return { x: x0 + o.x * cw + .4, y: y + 1.2, w: cellsOf(d, S) * cw - .8, h: h - 2.4 }; }
-    return { x: x0 + o.x * sc, y: yb - dh, w: devW(d) * sc, h: dh };
+    const cw = iw / S.cells; return { x: x0 + o.x * cw + .4, y: y + 1.2, w: cellsOf(d, S) * cw - .8, h: h - 2.4 };
   }
-  if (S.mode === 'grid') { const cw = iw / S.cells, n = cellsOf(d, S); return { x: wMx(x0 + (o.x + n) * cw) + .4, y: y + 1.2, w: n * cw - .8, h: h - 2.4 }; }
-  return { x: wMx(x0 + (o.x + devW(d)) * sc), y: yb - dh, w: devW(d) * sc, h: dh };
+  const cw = iw / S.cells, n = cellsOf(d, S); return { x: wMx(x0 + (o.x + n) * cw) + .4, y: y + 1.2, w: n * cw - .8, h: h - 2.4 };
 }
 // Punkte aller Anschlüsse: Map key → { v: 'f' | 'r' (Ansicht), x, y, vis } – x/y in Koordinaten dieser Ansicht, vis = nicht verdeckt
-function wirePoints(groups) {
+function wirePoints(groups, flat = false) {
   const pts = new Map(), xL = CW, y0 = it => CW + it.pos * HE;
   // zeigt der Anschluss ins Rackinnere (zur anderen Schiene) und sitzt dort ein Modul davor?
   const put = (key, it, v, x, y) => {
@@ -5391,17 +5745,26 @@ function wirePoints(groups) {
   // Eine Gerätefläche wird in der Ansicht, zu der sie zeigt, ungespiegelt gezeichnet – die Elementkoordinaten gelten direkt.
   groups.forEach(g => {
     const list0 = g.ports.filter(p => p.key[0] === 'd' || p.key[0] === 's'); if (!list0.length) return;
-    const P0 = list0[0], it = P0.item, k0 = P0.key.split(':'), shelf = k0[0] === 's';
+    const P0 = list0[0], it = P0.item, k0 = P0.key.split(':'), shelf = k0[0] === 's', bay = shelf && bayOf(it);
     const o = shelf ? (it.devs || []).find(x => x.id === k0[2]) : null, devKey = shelf ? o && o.dev : it.dev, d = devOf(devKey); if (!d) return;
     for (const side of ['f', 'r']) {
       const list = list0.filter(p => p.side === side); if (!list.length) continue;
-      const v = (it.side !== 'rear') === (side === 'f') ? 'f' : 'r';
-      let box, E = null, at;
+      let v = (it.side !== 'rear') === (side === 'f') ? 'f' : 'r';
+      let box, E = null, at, sq = 1, turned = null;
       if (shelf) {
-        box = shelfDevBox(it, o, d, side);
+        let see = side;   // view of the bay that shows this face
+        if (bay) {
+          const P = devPlace(it, o);
+          see = (side === 'f') === (P.c >= -.001) ? 'f' : 'r';
+          if (flat) {   // 3D: points on the unturned device, turned afterwards around its middle
+            const A = toCase(it, P), cx = BAY_X0() + A.x + A.bw / 2, w = P.w, h = P.h;
+            turned = { a: (yawOf(o) + A.turn) * Math.PI / 180, cx, cz: A.z + P.bd / 2, dp: P.dp };
+            v = side; box = { x: side === 'f' ? cx - w / 2 : wMx(cx + w / 2), y: CW + state.case.he * HE - A.y - h, w, h };
+          } else { v = (it.side !== 'rear') === (see === 'f') ? 'f' : 'r'; const V = devView(it, o, see); sq = V.fw / P.w / (BAY_IW() / bay.w) || 0; box = { x: V.fx, y: V.y, w: V.fw, h: V.h }; }
+        } else box = shelfDevBox(it, o, d, side);
         const X = EXACT[devKey]; if (X && X[side] && X.w) {   // wie devFace: Ansicht in die Fläche eingepasst
-          const sc = Math.min(box.w / X.w, box.h / X.h), ox = box.x + (box.w - X.w * sc) / 2, oy = box.y + (box.h - X.h * sc) / 2;
-          E = X[side]; at = e => [ox + e.x * sc, oy + e.y * sc];
+          const full = box.w / (sq || 1), sc = Math.min(full / X.w, box.h / X.h), ox = (full - X.w * sc) / 2, oy = box.y + (box.h - X.h * sc) / 2;
+          E = X[side]; at = e => [box.x + (ox + e.x * sc) * sq, oy + e.y * sc];
         }
       } else {
         box = { x: xL + EAR + 6, y: y0(it), w: W19 - EAR * 2 - 12, h: it.he * HE };
@@ -5413,9 +5776,9 @@ function wirePoints(groups) {
         const el = E ? E.findIndex((e, i) => !used.has(i) && (e.t === t || e.io === t)) : -1;   // io: Element steht für diesen Anschlusstyp
         if (el < 0) { rest.push(p); return; }
         used.add(el); const [x, y] = at(E[el]);   // Anschluss-Elemente: x/y = Mittelpunkt
-        put(p.key, it, v, x, y);
+        put(p.key, it, v, x, y); if (turned) pts.get(p.key).turned = turned;
       });
-      rest.forEach((p, n) => put(p.key, it, v, box.x + box.w * (n + .5) / rest.length, box.y + box.h / 2));
+      rest.forEach((p, n) => { put(p.key, it, v, box.x + box.w * (n + .5) / rest.length, box.y + box.h / 2); if (turned) pts.get(p.key).turned = turned; });
     }
   });
   return pts;
@@ -5636,9 +5999,37 @@ function w3Details(THREE, group, faces) {
       p.position.set(w3X(f.x + f.dir * e.x * k), W3.model.yBot + CW - (f.y + e.y * k), -f.z);
       if (f.out < 0) p.rotation.y = Math.PI;
       if (e.rot) p.rotation.z = -e.rot * Math.PI / 180;   // gedreht eingebaut, Drehpunkt x/y
-      p.scale.setScalar(k); p.userData = { item: f.id }; group.add(p);
+      p.scale.setScalar(k);
+      if (f.turn) {
+        const { a, cx, cz } = f.turn, c = Math.cos(a), sn = Math.sin(a), ux = p.position.x - w3X(cx), uz = p.position.z + cz;
+        p.position.x = w3X(cx) + ux * c + uz * sn; p.position.z = -cz - ux * sn + uz * c; p.rotation.y += a;
+      }
+      p.userData = { item: f.id, dev: f.dk }; group.add(p);
     });
   });
+}
+// Freely placed devices of a bay: one body each, turned around its own middle, textured with its own front and rear face
+function w3Contents(it, boxes, details) {
+  it.devs.forEach(o => {
+    const d = devOf(o.dev); if (!d) return;
+    const P = devPlace(it, o), A = toCase(it, P), a = (yawOf(o) + A.turn) * Math.PI / 180;
+    const cx = BAY_X0() + A.x + A.bw / 2, cz = A.z + P.bd / 2, y1 = CW + state.case.he * HE - A.y, y0 = y1 - P.h;
+    const bw = P.w * Math.abs(Math.cos(a)) + P.dp * Math.abs(Math.sin(a));
+    boxes.push({ id: it.id, it, dev: o.id, x0: cx - P.w / 2, x1: cx + P.w / 2, y0, y1, z0: cz - P.dp / 2, z1: cz + P.dp / 2, rot: a,
+      bb: { x0: cx - bw / 2, x1: cx + bw / 2, z0: cz - P.bd / 2, z1: cz + P.bd / 2 }, tex: { o: ['D:f:' + o.dev, [0, 0, P.w, P.h]], b: ['D:r:' + o.dev, [0, 0, P.w, P.h]] } });
+    const E = EXACT[o.dev];
+    if (E && E.real && E.w) ['f', 'r'].forEach(side => {
+      const sc = Math.min(P.w / E.w, P.h / E.h), ox = (P.w - E.w * sc) / 2, oy = y0 + (P.h - E.h * sc) / 2, front = side === 'f';
+      details.push({ id: it.id, dk: o.id, dev: o.dev, side, sc, x: front ? cx - P.w / 2 + ox : cx + P.w / 2 - ox, dir: front ? 1 : -1, y: oy, out: front ? 1 : -1,
+        z: front ? cz - P.dp / 2 : cz + P.dp / 2, turn: { a, cx, cz } });
+    });
+  });
+}
+// front or rear face of a single device as a texture
+function w3DevCanvas(key) {
+  const [, side, ...k] = key.split(':'), d = devOf(k.join(':')), w = devW(d), h = devH(d), keep = PID;
+  PID = 'dev'; const svg = `<svg viewBox="0 0 ${w} ${h}">${DEFS()}${devFace(d, 0, 0, w, h, side)}</svg>`; PID = keep;
+  return svgToPng(svg, 4).then(r => r.canvas);
 }
 // Geometriemodell (ohne three.js): Körper mit Texturflächen, Anschlüsse mit Richtung
 function w3Model(groups) {
@@ -5651,11 +6042,13 @@ function w3Model(groups) {
     const rear = it.side === 'rear', y0 = CW + it.pos * HE + .4, h = it.he * HE - .8, y1 = y0 + h, [a, b] = span(it);
     const V1 = rear ? 'R' : 'F', V2 = rear ? 'Fi' : 'Ri';
     const plateZ = rear ? [RR, RR + T] : [-T, 0];
+    if (isLoose(it)) { w3Contents(it, boxes, details); return; }
     if (it.kind === 'shelf') {
       const S = shelfOf(it), sd = shelfDepth(it);
       add(it, xL, xL + EAR + 3, y0, y1, ...plateZ, { o: [V1, [xL, y0, EAR + 3, h]], b: [V2, [W_RV - xL - EAR - 3, y0, EAR + 3, h]] });
       add(it, xL + W19 - EAR - 3, xL + W19, y0, y1, ...plateZ, { o: [V1, [xL + W19 - EAR - 3, y0, EAR + 3, h]], b: [V2, [xL, y0, EAR + 3, h]] });
-      add(it, xL + EAR, xL + W19 - EAR, y1 - 2, y1, ...(rear ? [RR - sd, RR] : [0, sd]), null, { plain: true });
+      add(it, xL + EAR, xL + W19 - EAR, y1 - 2, y1, ...(rear ? [RR - (bayOf(it) ? bayOf(it).d : sd), RR] : [0, bayOf(it) ? bayOf(it).d : sd]), null, { plain: true });
+      if (bayOf(it)) { w3Contents(it, boxes, details); return; }
       (it.devs || []).forEach(o => {
         const d = devOf(o.dev); if (!d) return;
         const bf = shelfDevBox(it, o, d, 'f'), br = shelfDevBox(it, o, d, 'r'), dd = Math.max(20, +d.d || sd - 10);
@@ -5686,20 +6079,25 @@ function w3Model(groups) {
     }
   });
   // Anschlüsse: Punkt aus der Ansicht, Tiefe aus dem Port, Richtung nach außen (vorn −z, hinten +z)
-  const pts = wirePoints(groups), ports = [], cons = [];
+  const pts = wirePoints(groups, true), ports = [], cons = [];
   groups.forEach(g => g.ports.forEach(P => {
     const p = pts.get(P.key); if (!p) return;
-    const n = p.v === 'f' ? -1 : 1, x = p.v === 'r' ? W_RV - p.x : p.x, rear = P.item.side === 'rear';
+    let n = p.v === 'f' ? -1 : 1, x = p.v === 'r' ? W_RV - p.x : p.x, nx = 0;
+    const rear = P.item.side === 'rear';
     let z = P.z || 0;
-    if (P.panel && P.con) {   // Einbaustecker: Körper aus der Library, Kabel setzt am Ende der Löt-/Klemm-/Steckseite an
+    if (p.turned) {   // turn the point and its direction with the device
+      const T = p.turned, u = x - T.cx, v = n * T.dp / 2, c = Math.cos(T.a), s = Math.sin(T.a);
+      x = T.cx + u * c - v * s; z = T.cz + u * s + v * c; nx = -n * s; n *= c;
+    }
+    if (p.turned) {} else if (P.panel && P.con) {   // Einbaustecker: Körper aus der Library, Kabel setzt am Ende der Löt-/Klemm-/Steckseite an
       const B = conParts(P.con), zF = rear ? RR + T : -T, s = rear ? -1 : 1;   // Blendenvorderseite, Richtung „hinter die Blende“
       cons.push({ id: P.item.id, k: P.con, mount: P.mount, x, y: p.y, zF, s, ...B });
       z = zF + s * (B.end + 2);
     } else if (P.panel) z += n * 22;
     else if (P.item.kind !== 'shelf' && ((n < 0 && !rear) || (n > 0 && rear))) z += n * T;   // vor der Frontplatte
-    ports.push({ key: P.key, P, x, y: p.y, z, n });
+    ports.push({ key: P.key, P, x, y: p.y, z, n, nx });
   }));
-  const zMin = -40, zMax = Math.max(D, ...boxes.map(b => b.z1)) + 10;
+  const zMin = -40, zMax = Math.max(D, ...boxes.map(b => (b.bb || b).z1)) + 10;
   return { boxes, details, ports, cons, rows, D, RR, zMin, zMax, yTop: CW, yBot: CW + rows * HE, he: c.he };
 }
 // Raster mit Hindernissen
@@ -5717,7 +6115,7 @@ function w3Grid(M) {
       if (X >= X0 - m && X <= X1 + m && Y >= Y0 - m && Y <= Y1 + m && Z >= Z0 - m && Z <= Z1 + m) blk[id(i, j, k)] = 1;
     }
   };
-  M.boxes.forEach(b => { if (!b.pass) mark(b.x0, b.x1, b.y0, b.y1, b.z0, b.z1); });
+  M.boxes.forEach(b => { if (!b.pass) { const q = b.bb || b; mark(q.x0, q.x1, b.y0, b.y1, q.z0, q.z1); } });
   // Steckerkörper hinter der Blende sind Hindernisse (Kabel laufen außen herum, nicht durch)
   (M.cons || []).forEach(c => c.parts.filter(q => q.r1 > 0).forEach(q => {
     const w = q.d || q.w, h = q.d || q.h, za = c.zF + c.s * Math.max(0, q.r0), zb = c.zF + c.s * q.r1;
@@ -5736,8 +6134,8 @@ function w3Grid(M) {
 }
 // nächste freie Zelle, bevorzugt in Richtung n (aus dem Gerät heraus)
 function w3Free(R, p) {
-  for (let s = 1; s <= 4; s++) { const [i, j, k] = R.cell(p.x, p.y, p.z + p.n * R.G * s); const q = R.id(i, j, k); if (!R.blk[q]) return q; }
-  const [i0, j0, k0] = R.cell(p.x, p.y, p.z + p.n * R.G);
+  for (let s = 1; s <= 4; s++) { const [i, j, k] = R.cell(p.x + (p.nx || 0) * R.G * s, p.y, p.z + p.n * R.G * s); const q = R.id(i, j, k); if (!R.blk[q]) return q; }
+  const [i0, j0, k0] = R.cell(p.x + (p.nx || 0) * R.G, p.y, p.z + p.n * R.G);
   for (let r = 1; r <= 5; r++) for (let dk = -r; dk <= r; dk++) for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) {
     const i = i0 + di, j = j0 + dj, k = k0 + dk; if (i < 0 || j < 0 || k < 0 || i >= R.nx || j >= R.ny || k >= R.nz) continue;
     const q = R.id(i, j, k); if (!R.blk[q]) return q;
@@ -5773,12 +6171,12 @@ function w3Route(R, s, t) {
   return path;
 }
 // Signaturen: Geometrie (Elemente, Case) und Verbindungen getrennt
-const w3Sig = () => JSON.stringify([state.case, state.items.map(i => [i.id, i.kind, i.pos, i.he, i.side, i.depth, i.dev, i.shelf, (i.devs || []).map(o => [o.dev, o.x]), (i.cons || []).map(c => [c.k, c.x, c.y, c.mount]), i.mounts, i.slots, i.rows && i.rows.length, i.tray])]);
+const w3Sig = () => JSON.stringify([state.case, state.items.map(i => [i.id, i.kind, i.pos, i.he, i.side, i.depth, i.dev, i.shelf, (i.devs || []).map(o => [o.dev, o.x, o.z, o.r, o.on, o.gap]), (i.cons || []).map(c => [c.k, c.x, c.y, c.mount]), i.mounts, i.slots, i.rows && i.rows.length, i.tray])]);
 const w3SigW = () => JSON.stringify(state.wires.map(w => [w.id, w.a, w.b]));
 // Ansicht als Canvas (Textur)
 async function w3Canvas(mode, inner) {
   const L = layout(), keep = sel, ks = selSlot; sel = null; selSlot = null;
-  NO_BAR = true; const s = rackSVG(L, mode, { sfx: '3' + (inner ? 'i' : ''), still: true, inner }); NO_BAR = false; sel = keep; selSlot = ks;
+  NO_BAR = true; const s = rackSVG(L, mode, { sfx: '3' + (inner ? 'i' : ''), still: true, inner, noLoose: true }); NO_BAR = false; sel = keep; selSlot = ks;
   return (await svgToPng(s, state.items.some(i => i.dev && EXACT[i.dev] && EXACT[i.dev].real) ? 4 : 2.5)).canvas;
 }
 function w3Mount(groups, idx, used) {
@@ -5803,6 +6201,7 @@ function w3Init(THREE) {
       <span class="w3body" hidden><label class="check"><input type="checkbox" data-w3wheels> Rollen</label>
       <label class="check"><input type="checkbox" data-w3lid="lidF"> <span><span data-w3lidn>Tür</span> vorn zu</span></label><label class="check"><input type="checkbox" data-w3lid="lidR"> <span><span data-w3lidn>Tür</span> hinten zu</span></label></span></div>
     <label class="w3rail" hidden>Hintere Schiene <input type="range" data-w3rail step="1"> <output></output></label>
+    <div class="w3dev" hidden></div>
     <div class="w3tip" hidden></div><div class="w3busy" hidden></div>`;
   wrap.prepend(r.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, 5, 30000);
@@ -6019,7 +6418,7 @@ function w3Build(THREE, groups) {
   const edgeM = new THREE.LineBasicMaterial({ color: 0x15181c, transparent: true, opacity: .55 });
   // Kollisionen (Seitenansicht) und Überstand über Front/Rückwand rot
   const hot = new Set(collisions().flatMap(c => [c.a.id, c.b.id])), hotM = new THREE.MeshLambertMaterial({ color: 0xc8463d, transparent: true, opacity: .55, depthWrite: false });
-  M.boxes.forEach(b => { if (b.z0 < -4 || b.z1 > M.D + 1) hot.add(b.id); });
+  M.boxes.forEach(b => { const q = b.bb || b; if (q.z0 < -4 || q.z1 > M.D + 1) hot.add(b.id); });
   const faces = [];   // [mesh, faceIndex, view, rect] für die Texturen
   const sideR = new THREE.MeshLambertMaterial({ color: new THREE.Color(0x24262a).convertSRGBToLinear() });   // schwarzes Blech
   const realItem = it => !!(it && it.dev && EXACT[it.dev] && EXACT[it.dev].real);
@@ -6032,10 +6431,11 @@ function w3Build(THREE, groups) {
     const geo = new THREE.BoxGeometry(w, h, d), body = !b.tex || !b.tex.o;
     const mats = [0, 1, 2, 3, 4, 5].map(() => b.plain ? sideL : body && hot.has(b.id) ? hotM : realItem(b.it) ? bodyM(b.it) : side);
     const m = new THREE.Mesh(geo, mats); m.position.set(w3X((b.x0 + b.x1) / 2), Y((b.y0 + b.y1) / 2), -(b.z0 + b.z1) / 2);
-    m.userData = { item: b.id }; gI.add(m);
-    const ed = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeM); ed.position.copy(m.position); ed.userData = { item: b.id }; gI.add(ed);
+    m.userData = { item: b.id, dev: b.dev }; gI.add(m);
+    const ed = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeM); ed.position.copy(m.position); ed.userData = { item: b.id, dev: b.dev }; gI.add(ed);
+    if (b.rot) { m.rotation.y = b.rot; ed.rotation.y = b.rot; }
     if (b.tex) {
-      const rear = b.it.side === 'rear', fo = rear ? 5 : 4, fb = rear ? 4 : 5;   // BoxGeometry: 4 = +Z (vorn), 5 = −Z (hinten)
+      const rear = b.it.side === 'rear' && b.rot === undefined, fo = rear ? 5 : 4, fb = rear ? 4 : 5;   // BoxGeometry: 4 = +Z (vorn), 5 = −Z (hinten)
       if (b.tex.o) faces.push([m, fo, ...b.tex.o]);
       if (b.tex.b) faces.push([m, fb, ...b.tex.b]);
     }
@@ -6087,14 +6487,14 @@ function w3Build(THREE, groups) {
   const seq = ++W3.build;
   W3.busy = true; w3Busy('Ansichten werden als Texturen gerendert …');
   const need = [...new Set(faces.map(f => f[2]))];
-  Promise.all(need.map(v => w3Canvas(v[0] === 'F' ? 'front' : 'rear', v.length > 1).then(cv => [v, cv]))).then(list => {
+  Promise.all(need.map(v => (v[0] === 'D' ? w3DevCanvas(v) : w3Canvas(v[0] === 'F' ? 'front' : 'rear', v.length > 1)).then(cv => [v, cv]))).then(list => {
     if (seq !== W3.build) return;
     const cvs = Object.fromEntries(list);
     (W3.tex || []).forEach(t => t.dispose()); W3.tex = [];
     const base = Object.fromEntries(list.map(([v, cv]) => { const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return [v, t]; }));
     faces.forEach(([m, fi, v, [x, y, w, h]]) => {
       const cv = cvs[v], W = W_RV, H = cv.height / cv.width * W_RV, t = base[v].clone();
-      t.needsUpdate = true; t.repeat.set(w / W, h / H); t.offset.set(x / W, 1 - (y + h) / H);
+      t.needsUpdate = true; if (v[0] !== 'D') { t.repeat.set(w / W, h / H); t.offset.set(x / W, 1 - (y + h) / H); }
       W3.tex.push(t);
       m.material[fi] = new THREE.MeshLambertMaterial({ map: t });
     });
@@ -6122,7 +6522,7 @@ function w3Ports(THREE) {
   const S = W3.scene, M = W3.model; if (!M) return;
   if (W3.gPorts) { S.remove(W3.gPorts); }
   const g = W3.gPorts = new THREE.Group(), geo = W3.sphere || (W3.sphere = new THREE.SphereGeometry(3.2, 14, 10));
-  W3.ports = M.ports.map(p => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xd8dde3 })); m.position.copy(w3P(THREE, p.x, p.y, p.z + p.n * 2)); const d = p.P.item.dev, real = d && EXACT[d] && EXACT[d].real;   // plastische Stecker nicht verdecken
+  W3.ports = M.ports.map(p => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xd8dde3 })); m.position.copy(w3P(THREE, p.x + (p.nx || 0) * 2, p.y, p.z + p.n * 2)); const d = p.P.item.dev, real = d && EXACT[d] && EXACT[d].real;   // plastische Stecker nicht verdecken
     m.userData = { port: p.key, small: real ? .55 : 1 }; m.scale.setScalar(m.userData.small); g.add(m); return m; });
   S.add(g); w3Paint();
 }
@@ -6140,7 +6540,7 @@ async function w3Cables(THREE) {
     const path = w3Route(R, w3Free(R, a), w3Free(R, b));
     let pts;
     if (path) {
-      pts = [[a.x, a.y, a.z], [a.x, a.y, a.z + a.n * W3G * .8], ...path.map(q => [R.cx(q % R.nx), R.cy(Math.floor(q / R.nx) % R.ny), R.cz(Math.floor(q / (R.nx * R.ny)))]), [b.x, b.y, b.z + b.n * W3G * .8], [b.x, b.y, b.z]];
+      pts = [[a.x, a.y, a.z], [a.x + a.nx * W3G * .8, a.y, a.z + a.n * W3G * .8], ...path.map(q => [R.cx(q % R.nx), R.cy(Math.floor(q / R.nx) % R.ny), R.cz(Math.floor(q / (R.nx * R.ny)))]), [b.x + b.nx * W3G * .8, b.y, b.z + b.n * W3G * .8], [b.x, b.y, b.z]];
       pts = w3Simplify(pts);
     } else pts = [[a.x, a.y, a.z], [b.x, b.y, b.z]];
     let len = 0; for (let k = 1; k < pts.length; k++) len += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1], pts[k][2] - pts[k - 1][2]);
@@ -6255,7 +6655,7 @@ function v3Events(THREE, V, A, draw, fit) {
     if (e.pointerId !== nav.id) return;
     if (!nav.moved && Math.abs(e.clientX - nav.x0) + Math.abs(e.clientY - nav.y0) <= 4) return;
     if (!nav.moved) { nav.moved = true; A.hover(null); tip.hidden = true; }
-    if (obj) { el.style.cursor = 'grabbing'; say(A.move(obj, cast(e)), e); return; }
+    if (obj) { el.style.cursor = 'grabbing'; say(A.move(obj, cast(e), e), e); return; }
     const dx = e.clientX - nav.x, dy = e.clientY - nav.y; nav.x = e.clientX; nav.y = e.clientY;
     if (nav.b === 0 || (nav.b === 1 && (e.shiftKey || nav.sh))) { V.sph.th -= dx * .006; V.sph.ph = Math.max(.02, Math.min(Math.PI - .02, V.sph.ph - dy * .006)); }
     else {   // pan in the image plane
@@ -6292,7 +6692,7 @@ const RACK3 = {
     const hp = WSHOW ? ray.intersectObjects([...W3.ports, ...W3.cables], false)[0] : null;
     if (hp && (!hi || hp.distance < hi.distance + 25)) return { t: hp.object.userData.port ? 'port' : 'wire', o: hp.object };   // connector bodies stick out a little in front of their port
     const fr = this.free(ray);
-    if (hi && !(fr && fr.rail && fr.dist < hi.distance)) return { t: 'item', id: up(hi.object).userData.item, point: hi.point };
+    if (hi && !(fr && fr.rail && fr.dist < hi.distance)) return { t: 'item', id: up(hi.object).userData.item, dev: up(hi.object).userData.dev, point: hi.point };
     return fr;
   },
   // free half unit on the rail that faces the camera
@@ -6309,7 +6709,9 @@ const RACK3 = {
     if (h.t === 'port') { const P = ctx.idx.get(u.port); return P ? `${P.owner} · ${P.lbl} · ${sideName(P.mate)}` : ''; }
     if (h.t === 'wire') { const w = state.wires.find(x => x.id === u.wire), A = w && ctx.idx.get(w.a), B = w && ctx.idx.get(w.b), L2 = W3.len.get(u.wire); return A && B ? `${u.no}${w.label ? ' „' + w.label + '“' : ''}: ${wireEndTxt(A)} → ${wireEndTxt(B)}${L2 ? ' · ' + fmtN(Math.round(L2.m * 100) / 100) + ' m' + (L2.ok ? '' : ' · ' + tr('kein kollisionsfreier Weg')) : ''}` : ''; }
     if (h.t === 'free') return tr(`Hier einsetzen: ${h.side === 'front' ? 'vorn' : 'hinten'}, HE ${fmtN(h.pos + 1)}`);
-    const it = this.item(h); return it ? `${title(it)} · ${heRange(it)} · ${tr(sideTxt(it))}${it.id === sel ? ' · ' + tr('ziehen verschiebt') : ''}` : '';
+    const it = this.item(h), o = it && h.dev && it.devs && it.devs.find(q => q.id === h.dev);
+    if (o && bayOf(it)) return `${devOf(o.dev).n} · ${Math.round(devPlace(it, o).y)} mm ${tr('hoch')}${it.id === sel ? ' · ' + tr('ziehen verschiebt · Umschalt: Höhe · R dreht') : ''}`;
+    return it ? `${title(it)} · ${heRange(it)} · ${tr(sideTxt(it))}${it.id === sel ? ' · ' + tr('ziehen verschiebt') : ''}` : '';
   },
   cursor: h => h.t === 'free' ? 'copy' : h.t === 'item' && h.id === sel ? 'move' : 'pointer',
   hover(h) {
@@ -6322,16 +6724,20 @@ const RACK3 = {
     if (h.t === 'port') wirePort(h.o.userData.port);
     else if (h.t === 'wire') wireMark(h.o.userData.wire);
     else if (h.t === 'free') { this.hover(null); openAdd(null, h.side, h.pos); }
-    else if (h.id !== sel) { if (sbxEditing()) sbxEdit = null; sel = h.id; selSlot = null; sbxSel = null; sbxHole = null; render(); }
+    else if (h.dev && (h.dev !== SELDEV || h.id !== sel)) { if (sbxEditing()) sbxEdit = null; sel = h.id; SELDEV = h.dev; selSlot = null; render(); }
+    else if (!h.dev && (h.id !== sel || SELDEV)) { if (sbxEditing()) sbxEdit = null; SELDEV = null; sel = h.id; selSlot = null; sbxSel = null; sbxHole = null; render(); }
   },
   // Only the selected module can be dragged, so turning the rack never moves one by accident.
   grab(h) {
     const it = this.item(h); if (!it || it.id !== sel || sbxEditing()) return null;
+    if (h.dev && bayOf(it)) return this.grabDev(h, it, it.devs.find(q => q.id === h.dev));
+    if (isLoose(it)) return null;
     const T = W3.THREE, n = new T.Vector3(); W3.cam.getWorldDirection(n); n.y = 0; if (n.length() < .15) return null;
     return { it, from: h.point.clone(), plane: new T.Plane().setFromNormalAndCoplanarPoint(n.normalize(), h.point), pos: it.pos, side: it.side,
       parts: [W3.gItems, W3.gOld].filter(Boolean).flatMap(g => g.children).filter(o => o.userData && o.userData.item === it.id).map(o => [o, o.position.y]) };
   },
-  move(d, ray) {
+  move(d, ray, e) {
+    if (d.dev) return this.moveDevDrag(d, ray, e);
     const p = ray.ray.intersectPlane(d.plane, new W3.THREE.Vector3()); if (!p) return '';
     const it = d.it, dz = p.z - d.from.z, half = W3.model.RR / 2, lim = Math.max(state.case.he, layout().maxEnd + it.he);
     d.pos = Math.min(lim - it.he, Math.max(0, snapPos(it.pos + (d.from.y - p.y) / HE)));
@@ -6343,12 +6749,55 @@ const RACK3 = {
     return `${heRange({ pos: d.pos, he: it.he })} · ${tr(d.side === 'rear' ? 'hinten' : 'vorn')}${hit ? ' · ' + tr('belegt · schiebt nach unten') : ''}`;
   },
   drop(d) {
+    if (d.dev) return this.dropDev(d);
     this.ghost(null); this.hk = '';
     const it = d.it; if (d.pos === it.pos && d.side === it.side) { this.cancel(d); return; }
     if (it.side !== d.side) { it.side = d.side; if (d.side === 'rear') it.rearFix = false; }
     place(it, d.pos); selSlot = null; render(); toast(`${title(it)} → ${heRange(it)} · ${sideTxt(it)}`);
   },
-  cancel(d) { d.parts.forEach(([o, y]) => { o.position.y = y; }); this.ghost(null); this.hk = ''; w3Paint(); },
+  // a device in a free shelf or free in the case: slides on its level, Shift (or a level view) changes the height
+  grabDev(h, it, o) {
+    const T = W3.THREE, n = new T.Vector3(); W3.cam.getWorldDirection(n);
+    const flat = Math.abs(n.y) < .25; n.y = 0; if (n.length() < .15) n.set(0, 0, 1);
+    const meshes = [W3.gItems, W3.gOld].filter(Boolean).flatMap(g => g.children).filter(m => m.userData && m.userData.item === it.id && m.userData.dev).map(m => [m, m.position.clone()]);
+    const at = q => { const P = devPlace(it, q), A = toCase(it, P); return { x: A.x + A.bw / 2, y: A.y, z: A.z + P.bd / 2 }; };
+    return { dev: true, it, o, at, flat, meshes, from: h.point.clone(), snap: JSON.stringify(it.devs), before: new Map(it.devs.map(q => [q.id, at(q)])),
+      start: { x: +o.x || 0, z: +o.z || 0, lift: devLift(it, o) },
+      level: new T.Plane(new T.Vector3(0, 1, 0), -h.point.y), wall: new T.Plane().setFromNormalAndCoplanarPoint(n.normalize(), h.point) };
+  },
+  restoreDev(d) { JSON.parse(d.snap).forEach((src, i) => libRefill(d.it.devs[i], src)); },
+  moveDevDrag(d, ray, e) {
+    const up = d.flat || (e && e.shiftKey), p = ray.ray.intersectPlane(up ? d.wall : d.level, new W3.THREE.Vector3()); if (!p) return '';
+    const { it, o, start } = d, B = bayOf(it), rear = it.side === 'rear', sc = isLoose(it) ? 1 : BAY_IW() / B.w, m = p.sub(d.from);
+    this.restoreDev(d);
+    const group = it.devs.filter(q => restsOn(it, q, o));
+    o.x = start.x + (rear ? -m.x : m.x) / sc; o.z = start.z + (rear ? m.z : -m.z);
+    const lift = up && Math.abs(m.y) > 6;
+    if (lift) { delete o.on; o.gap = Math.max(0, Math.round(start.lift + m.y)); }
+    const P = devPlace(it, o), cx = P.x + P.bw / 2, cz = P.z + P.bd / 2;
+    d.lifted = lift;
+    d.out = !isLoose(it) && (cx < 0 || cx > B.w || cz < -5 || cz > B.d + 5 || (lift && P.y > B.h + 5));
+    if (!d.out) { if (lift || (!o.on && +o.gap > 0 && !isLoose(it))) clampDev(it, o); else settle(it, o, start.lift); }
+    d.target = null;
+    if (isLoose(it)) { const Q = devPlace(it, o); d.target = shelfAt(toCase(it, Q), Q.y); if (d.target && !shelfAccepts(d.target, devOf(o.dev))) d.target = null; }
+    group.forEach(q => { q.x = (+q.x || 0) + o.x - start.x; q.z = (+q.z || 0) + o.z - start.z; });
+    const now = new Map(it.devs.map(q => [q.id, d.at(q)]));
+    d.meshes.forEach(([mesh, pos]) => { const a = d.before.get(mesh.userData.dev), b = now.get(mesh.userData.dev); if (a && b) mesh.position.set(pos.x + b.x - a.x, pos.y + b.y - a.y, pos.z - (b.z - a.z)); });
+    [W3.gPorts, W3.gCables, W3.gSel].forEach(g => { if (g) g.visible = false; });
+    w3Draw();
+    const R = devPlace(it, o), base = o.on && it.devs.find(q => q.id === o.on);
+    return d.out ? tr('loslassen: frei im Case') : d.target ? `${tr('loslassen: in die Wanne')} ${heRange(d.target)}`
+      : `${Math.round(R.x)} / ${Math.round(R.z)} mm · ${base ? `${tr('auf')} ${devOf(base.dev).n}` : `${Math.round(R.y)} mm ${tr('hoch')}`}`;
+  },
+  dropDev(d) {
+    let { it } = d; const { o } = d;
+    if (JSON.stringify(it.devs) === d.snap) { this.cancel(d); return; }
+    if (d.out) { it = takeOut(it, o); if (!d.lifted) settle(it, o); }
+    else if (d.target) { moveDev(it, o, d.target); it = d.target; o.gap = 0; settle(it, o); }
+    sel = it.id; SELDEV = o.id; selSlot = null; render();
+    toast(`${devOf(o.dev).n} → ${isLoose(it) ? tr('frei im Case') : `${shelfOf(it).short} ${heRange(it)}`}`);
+  },
+  cancel(d) { if (d.dev) { this.restoreDev(d); d.meshes.forEach(([m, pos]) => m.position.copy(pos)); w3Paint(); return; } d.parts.forEach(([o, y]) => { o.position.y = y; }); this.ghost(null); this.hk = ''; w3Paint(); },
   box(x0, x1, y0, y1, z0, z1, o) { o.scale.set(x1 - x0, y1 - y0, z1 - z0); o.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); },
   // translucent target volume while adding or moving
   ghost(side, pos, he, depth, color) {
@@ -6360,10 +6809,12 @@ const RACK3 = {
   },
   // outline of the selected module
   mark() {
-    const T = W3.THREE, B = W3.model ? W3.model.boxes.filter(b => b.id === sel) : [];
+    const T = W3.THREE; let B = W3.model ? W3.model.boxes.filter(b => b.id === sel) : [];
+    if (B.some(b => b.dev && b.dev === SELDEV)) B = B.filter(b => b.dev === SELDEV);
+    w3DevBar();
     if (!W3.gSel) { W3.gSel = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1, 1, 1)), new T.LineBasicMaterial({ color: 0x4f8cff, depthTest: false })); W3.gSel.renderOrder = 6; W3.scene.add(W3.gSel); }
     W3.gSel.visible = !!B.length; if (!B.length) return;
-    const lo = k => Math.min(...B.map(b => b[k])), hi = k => Math.max(...B.map(b => b[k])), Yb = W3.model.yBot + CW, m = 2;
+    const lo = k => Math.min(...B.map(b => (b.bb && k in b.bb ? b.bb : b)[k])), hi = k => Math.max(...B.map(b => (b.bb && k in b.bb ? b.bb : b)[k])), Yb = W3.model.yBot + CW, m = 2;
     this.box(w3X(lo('x0')) - m, w3X(hi('x1')) + m, Yb - hi('y1'), Yb - lo('y0'), -hi('z1') - m, -lo('z0') + m, W3.gSel);
   },
 };
@@ -6782,7 +7233,7 @@ function putDev(id, side, pos, made) {
   if (d.fit === 'rack') return add('device', { dev: id });
   const into = (it, x) => { it.devs.push({ dev: id, x }); return it; };
   const fixed = dpShelf();
-  if (fixed && shelfAccepts(fixed, d)) { const x = shelfFits(fixed, id, dlg.shelf.x) ? dlg.shelf.x : shelfFree(fixed, id); if (x != null) return into(fixed, x); }
+  if (fixed && shelfAccepts(fixed, d)) { const x = shelfFits(fixed, id, dlg.shelf.x) ? dlg.shelf.x : shelfFree(fixed, id); if (x != null) return into(fixed, x); const o = bayOf(fixed) && shelfSpot(fixed, id); if (o) { fixed.devs.push(o); return fixed; } }
   const ok = i => i.kind === 'shelf' && shelfAccepts(i, d) && shelfFree(i, id) != null;
   const pref = d.fit === 'bmd' ? 'bmd_urs' : d.fit === 'half' ? (kitOf(d) === 'ma' ? 'ma_kit' : 'shure_kit') : null;
   const target = made.find(i => ok(i) && devH(d) <= i.he * HE - 3) || state.items.find(i => i.id === sel && ok(i)) || state.items.find(i => ok(i) && i.side === side && Math.abs(i.pos - pos) < 1e-6) || (pref && state.items.find(i => ok(i) && i.shelf === pref && i.side === side));
@@ -7488,7 +7939,7 @@ document.addEventListener('click', e => {
   const pr = t.closest('[data-proc]'); if (pr) {
     const v = pr.dataset.proc.split(':').pop(), key = pr.dataset.proc.slice(0, -v.length - 1);
     const set = o => { o.owned = v === 'own'; o.ask = v === 'ask'; };
-    state.items.forEach(it => { if (key === 'dev_' + it.id) set(it); if (it.kind === 'shelf') it.devs.forEach(o => { if (key === 'sdev_' + (o.id || it.id + '_' + o.x)) set(o); }); });
+    state.items.forEach(it => { if (key === 'dev_' + it.id) set(it); if (hasDevs(it)) it.devs.forEach(o => { if (key === 'sdev_' + (o.id || it.id + '_' + o.x)) set(o); }); });
     renderSoft(); return;
   }
   const oa = t.closest('[data-ovact]'); if (oa) { const [a, id] = oa.dataset.ovact.split(':'), it = state.items.find(i => i.id === id); if (!it) return; if (a === 'dxf' || a === 'dxftxt') cpDxf(it, a === 'dxftxt'); if (a === 'pdf') cpPdf(it); if (a === 'label') exportLabels([it]); return; }
@@ -7696,7 +8147,7 @@ document.addEventListener('click', e => {
 document.addEventListener('click', e => {
   const t = e.target, it = state.items.find(i => i.id === sel);
   if (!it || it.kind !== 'shelf') return;
-  if (t.closest('[data-shadd]')) { const id = $('#f_shadd').value, x = shelfFree(it, id); if (x == null) { toast('Kein Platz mehr in der Wanne'); return; } it.devs.push({ dev: id, x }); render(); return; }
+  if (t.closest('[data-shadd]')) { const o = shelfSpot(it, $('#f_shadd').value); if (!o) { toast('Kein Platz mehr in der Wanne'); return; } o.id = uid(); it.devs.push(o); if (bayOf(it)) SELDEV = o.id; render(); return; }
   const del = t.closest('[data-shdel]'); if (del) { it.devs.splice(+del.dataset.shdel, 1); render(); return; }
   if (t.closest('[data-shpack]')) { shelfPack(it); render(); }
 });
@@ -7706,7 +8157,8 @@ document.addEventListener('change', e => {
   if (t.dataset.shx == null) return;
   const it = state.items.find(i => i.id === sel); if (!it || it.kind !== 'shelf') return;
   const i = +t.dataset.shx, v = parseNum(t.value); if (v == null) return;
-  if (shelfFits(it, it.devs[i].dev, v, i)) it.devs[i].x = v; else toast('Dort ist kein Platz');
+  if (bayOf(it)) { const o = it.devs[i]; editDev(it, o, () => { const lift = devLift(it, o); o.x = v; settle(it, o, lift); }); }
+  else if (shelfFits(it, it.devs[i].dev, v, i)) it.devs[i].x = v; else toast('Dort ist kein Platz');
   render();
 });
 
@@ -7733,7 +8185,13 @@ function shelfDragMove(e) {
   const hd = drag.h, dx = svgX(drag.svg, e) - hd.x0;
   if (!drag.moved && Math.abs(dx) < 2) return;
   drag.moved = true; e.preventDefault();
-  const it = drag.it, Sh = shelfOf(it), iw = W19 - EAR * 2 - 6, o = it.devs[hd.i], d = devOf(o.dev);
+  const it = drag.it, iw = W19 - EAR * 2 - 6, o = it.devs[hd.i], d = devOf(o.dev);
+  if (bayOf(it)) {   // free arrangement: anywhere along the width, stacking is decided on drop
+    const unit = iw / bayOf(it).w * (isLoose(it) && view === 'rear' ? -1 : 1);
+    hd.nx = Math.max(0, Math.min(bayOf(it).w - devPlace(it, o).bw, Math.round(hd.ox + dx / unit)));
+    hd.el.setAttribute('transform', `translate(${((hd.nx - hd.ox) * unit).toFixed(2)} 0)`); return;
+  }
+  const Sh = shelfOf(it);
   const unit = Sh.mode === 'grid' ? iw / Sh.cells : iw / Sh.innerW;
   let want = Math.round(hd.ox + dx / unit);
   want = Math.max(0, Math.min((Sh.mode === 'grid' ? Sh.cells - cellsOf(d, Sh) : Sh.innerW - devW(d)), want));
@@ -7841,7 +8299,8 @@ stage.addEventListener('pointerdown', e => {
   const sd = e.target.closest('[data-shdev]');
   drag.x0s = svgX(svg, e);
   const sb = e.target.closest('[data-sbx]'), sh = e.target.closest('[data-sbxhole]'); drag.sbx = sb ? sb.dataset.sbx : null; drag.sbxh = sh ? +sh.dataset.sbxhole : null;
-  if (sd && it.kind === 'shelf' && drag.can) { const i = +sd.dataset.shdev; drag.h = { i, el: sd, x0: svgX(svg, e), ox: it.devs[i].x, nx: it.devs[i].x }; }
+  if (sd && hasDevs(it) && drag.can) { const i = +sd.dataset.shdev; drag.h = { i, el: sd, x0: svgX(svg, e), ox: it.devs[i].x, nx: it.devs[i].x }; }
+  if (isLoose(it) && !drag.h) drag.can = false;
   if (drag.can) { try { svg.setPointerCapture(e.pointerId); } catch (x) {} }
 });
 stage.addEventListener('pointermove', e => {
@@ -7863,6 +8322,11 @@ function endDrag(e) {
   if (!drag || (e && e.pointerId !== drag.id)) return;
   const d = drag; drag = null;
   if (d.sm) { const from = d.slot, to = d.sm.tgt; if (to != null) swapSlots(d.it, from, to); sel = d.it.id; selSlot = to ?? from; render(); if (to != null) toast(`Loch ${from + 1} ⇄ Loch ${to + 1}`); return; }
+  if (d.h && bayOf(d.it)) {
+    const o = d.it.devs[d.h.i]; sel = d.it.id; selSlot = null; SELDEV = o.id;
+    if (d.moved) editDev(d.it, o, () => { const lift = devLift(d.it, o); o.x = d.h.nx; settle(d.it, o, lift); });
+    render(); return;
+  }
   if (d.h && d.moved) { const o = d.it.devs[d.h.i]; o.x = d.h.nx; sel = d.it.id; selSlot = null; render(); toast(`${devOf(o.dev).n} → ${shelfOf(d.it).mode === 'grid' ? (shelfOf(d.it).cells === 2 ? (o.x ? 'rechts' : 'links') : 'ab ' + (o.x + 1) + '/6') : Math.round(o.x) + ' mm von links'}`); return; }
   if (d.moved) { place(d.it, d.pos); sel = d.it.id; selSlot = null; render(); toast(`${title(d.it)} → ${heRange(d.it)}`); return; }
   sel = d.it.id; selSlot = d.slot;
@@ -7880,7 +8344,7 @@ document.addEventListener('keydown', e => {
   e.preventDefault(); const st = fine() && e.shiftKey ? 10 / HE : posStep(); place(it, it.pos + (e.key === 'ArrowUp' ? -st : st)); render();
 });
 
-$('#labelPdfAll').onclick = () => { layout(); exportLabels([...sideItems('front'), ...sideItems('rear')].filter(i => i.kind === 'label')); };
+$('#labelPdfAll').onclick = () => { layout(); exportLabels(allItems().filter(i => i.kind === 'label')); };
 $('#copyBom').onclick = () => {
   const rows = bom();
   const lines = [['Menge', 'Artikel', 'Art.-Nr.', 'Einzelpreis', 'Summe'].join('\t')].concat(rows.map(r => [r.qty, r.n, r.art, r.price != null ? fmtN(r.price) : '', r.price != null ? fmtN(r.price * r.qty) : ''].join('\t')));
@@ -8274,7 +8738,7 @@ function libSync() {
   RMS.updKeys = new Set(RMS.upd.filter(u => u.kind === 'dev').map(u => u.k));
   libChip();
 }
-const updOf = it => it.kind === 'device' ? (it.dev ? [it.dev] : []) : it.kind === 'shelf' ? (it.devs || []).map(o => o.dev) : [];
+const updOf = it => it.kind === 'device' ? (it.dev ? [it.dev] : []) : hasDevs(it) ? (it.devs || []).map(o => o.dev) : [];
 const libItemUpd = it => RMS.upd.filter(u => u.kind === 'dev' && updOf(it).includes(u.k));
 const libWhat = u => [u.dev && LT('Daten', 'data'), u.view && (u.newView ? LT('neue Ansicht', 'new view') : LT('Ansicht', 'view'))].filter(Boolean).join(' + ');
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-30 – Free arrangement of devices
+
+- **Devices in a free rack shelf can be placed anywhere inside it:** drag them in 3D across the shelf floor (also in depth), turn them (R / Shift+R, buttons or an angle) and put them on top of each other. Shift-drag (or dragging in a level view) changes the height.
+- **Devices can be taken out of the shelf** and placed freely in the case ("Loose in case"), and put back into a shelf. Cables stay connected.
+- Next to the view, position, turn, what a device rests on and the height above it can be typed in. Front, rear and side view show the same arrangement.
+- Warnings for overlaps and devices sticking out; the build notes list stacked and loose devices to be fixed with double-sided hook-and-loop tape.
+- Grid shelves (Blackmagic) and rack kits keep their fixed positions.
+
 ## 2026-12-30 – ProCase cases in 3D
 
 - **The 3D view shows the ProCase cases as real cases:** QSD-Rack 2.0 with aluminium profiles, recessed handles, sliding doors, the rubber-mounted inner cage and blue-wheel castors; Pro rack modules with rounded side walls, lids and (560 mm) the castor board 1355RB2.
