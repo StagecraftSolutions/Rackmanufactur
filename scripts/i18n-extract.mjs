@@ -96,6 +96,9 @@ for (const f of ['devices', 'connectors', 'sysboxx', 'parts', 'wiring']) {
   if (!r.ok) { console.error(`${LIB}rackmanufaktur/${f}.json: HTTP ${r.status}`); process.exit(1); }
   walk(await r.json());
 }
+// folder names of the device browser (category tree); the descriptions are not shown
+const cr = await fetch(`${LIB}rackmanufaktur/catalog.json`);
+if (cr.ok) (function names(list) { for (const c of list) { add(c.name, 'katalog', true); names(c.children || []); } })((await cr.json()).taxonomy);   // optional: Library states before 22.11.2026
 
 // 4) Schreiben (vorhandene Übersetzungen behalten)
 const dir = new URL('data/i18n/', ROOT); if (!existsSync(dir)) mkdirSync(dir, { recursive: true });

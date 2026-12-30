@@ -9,7 +9,7 @@ Cases: **ProCase Pro rack modules** and **ProCase QSD racks** (procaseshop.de) a
 ## Four steps
 
 1. **Project & case:** project name, client, note. Choose a rack case from cards (filter ProCase / Thomann / with rear rail), height, depth, rear rail, lids.
-2. **Configurator:** live view with front, side and rear view. Add elements via a popup with the tabs **Modules**, **Devices** and **Custom elements**, or with the **+** that appears when hovering over a free spot. "In the rack" list, inspector on the right.
+2. **Configurator:** live view with front, side and rear view. Add elements via a popup with the tabs **Modules**, **Devices** (library folders, search, several devices with quantity at once) and **Custom elements**, or with the **+** that appears when hovering over a free spot. "In the rack" list, inspector on the right.
 3. **Wiring:** connect ports, choose cables, 3D view with routed cables.
 4. **Overview:** everything needed to build the rack yourself – finished front, rear and side view (no selection), **modules by panel** from top to bottom (view, parts, connectors with their rear connection: soldered, screwed, plugged …, DXF and drill template for custom panels), case, **devices by mounting location**, cables and small parts, sourcing per supplier with shop links, **build notes in chronological order** (order → build panels → prepare case → shelves and drawers → mount devices → wire → label → test, incl. testing by a qualified electrician for mains panels). Per panel: build yourself, request a kit or request it assembled; per device: procure yourself, request or owned. Requested items leave the sourcing list and appear under "Request" (price on request).
 
@@ -38,6 +38,7 @@ The app has **no built-in product database**, and this repository keeps none. De
 |---|---|
 | `index.json` | library state (commit, date) – checked first, the files below are only fetched when it changed |
 | `rackmanufaktur/devices.json` | device database |
+| `rackmanufaktur/catalog.json` | category tree and category per item (folders when adding devices) |
 | `rackmanufaktur/views.json` | scale views incl. connector function labels (`l`) |
 | `rackmanufaktur/connectors.json` | connector types and parts per supplier, footprints |
 | `rackmanufaktur/sysboxx.json` | SYSBOXX housings and front plates |

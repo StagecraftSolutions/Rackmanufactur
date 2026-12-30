@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – Device browser with folders
+
+- **Adding devices works like choosing from the inventory in StageCraft:** the tab "Devices" shows the folders of the Stagecraft Library (area › category, with counts) on the left, search and device list with front view, size, price and "in the rack" on the right. Pick several devices with a quantity, across folders and searches, and add them together with "Add" or Enter.
+- The first device goes to the chosen rack unit, further ones into the next free gaps; devices without rack ears share a matching shelf or rack kit. A free slot in a shelf only lists devices that fit there.
+- The loader also reads `rackmanufaktur/catalog.json` (category tree). Library states without it show the device groups as folders. An older browser cache still starts the app offline and is renewed once online.
+
 ## 2026-12-30 – Device views closer to the originals
 
 - **Connectors on devices are rear-mounted:** no flange on top of the panel, only cut-out and screws; in 3D almost flush. Views of patch panels keep the front flange (`fm` on the element).

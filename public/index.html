@@ -131,7 +131,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .field label { font-size: 12px; color: var(--muted); }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; }
 .row > .field { flex: 1 1 100px; }
-input[type="text"], input[type="number"], select, textarea {
+input[type="text"], input[type="search"], input[type="number"], select, textarea {
   width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2);
   min-width: 0;
 }
@@ -708,7 +708,50 @@ td input.shop { min-width: 110px; }
 .shlist input, .shlist select { width: 96px; flex: 0 0 auto; }
 .devinfo { font-size: 12.5px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; }
 .devinfo p { margin: 0 0 4px; }
-#devSearch { width: 100%; margin-bottom: 4px; position: sticky; top: -14px; z-index: 2; }
+/* Device browser: folder tree on the left, search and list on the right, selection at the bottom */
+dialog.add.devdlg { width: min(1040px, calc(100vw - 32px)); }
+.dlg-body.devpick { display: grid; grid-template: auto minmax(0, 1fr) auto / 232px minmax(0, 1fr); gap: 0; padding: 0; overflow: hidden; height: min(660px, calc(100vh - 170px)); }
+.dp-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.dp-head input { flex: 1 1 260px; }
+.dp-tree { overflow-y: auto; padding: 8px; border-right: 1px solid var(--line); background: var(--surface-2); }
+.dp-tree ul { list-style: none; margin: 0; padding: 0; }
+.dp-node { display: flex; align-items: center; border-radius: 6px; font-size: 13.5px; }
+.dp-node:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.dp-node.on { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.dp-node button { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.dp-tw { flex: none; width: 24px; height: 30px; padding: 0; display: grid; place-items: center; }
+.dp-tw svg { width: 10px; height: 10px; fill: none; stroke: var(--muted); stroke-width: 1.8; transition: transform .12s; }
+.dp-tw[aria-expanded="true"] svg { transform: rotate(90deg); }
+.dp-open { flex: 1 1 auto; min-width: 0; min-height: 30px; display: flex; align-items: center; gap: 7px; padding: 3px 8px 3px 0; text-align: left; }
+.dp-open > svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; opacity: .6; }
+.dp-open .nm { flex: 1 1 auto; min-width: 0; line-height: 1.25; }
+.dp-open .ct { flex: none; font-family: var(--f-mono); font-size: 11px; font-weight: 400; color: var(--muted); }
+.dp-list { overflow-y: auto; }
+.dp-list table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.dp-list th { position: sticky; top: 0; z-index: 1; background: var(--surface); box-shadow: inset 0 -1px var(--line); padding: 7px 8px; text-align: left; font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.dp-list td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.dp-list .r { text-align: right; }
+.dp-list td.r { font-family: var(--f-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.dp-list tbody tr { cursor: pointer; }
+.dp-list tbody tr:hover { background: var(--surface-2); }
+.dp-list tbody tr.on { background: var(--accent-soft); }
+.dp-list tbody tr.off { cursor: default; opacity: .55; }
+.dp-list td b { display: block; font-size: 13.5px; font-weight: 500; line-height: 1.3; }
+.dp-list td small { display: block; font-size: 11.5px; color: var(--muted); }
+.dp-list .qty { width: 58px; padding: 4px 6px; text-align: right; }
+.dp-thumb { display: block; width: 128px; height: 34px; }
+.dp-thumb svg { display: block; width: 100%; height: 100%; }
+.dp-none { padding: 40px 16px; text-align: center; color: var(--muted); font-size: 13.5px; }
+.dp-none .btn { margin-top: 12px; }
+.dp-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 13px; }
+.dp-foot .hint { flex: 1 1 200px; margin: 0; font-size: 12px; }
+.dp-foot .primary { margin-left: auto; }
+@media (max-width: 700px) {
+  .dlg-body.devpick { grid-template: auto minmax(0, 30%) minmax(0, 1fr) auto / minmax(0, 1fr); height: calc(100vh - 210px); }
+  .dp-tree { border-right: 0; border-bottom: 1px solid var(--line); }
+  .dp-foot .hint, .dp-list .opt-col { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .dp-tw svg { transition: none; } }
 .devcompact .opts { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px; }
 .devcompact .opt { padding: 5px 9px; gap: 1px; border-radius: 6px; }
 .devcompact .opt .on { font-size: 12.5px; font-weight: 500; }
@@ -1109,6 +1152,7 @@ document.documentElement.lang = LANG;
   "{0} entfernt": "{0} removed",
   "{0} erstellt": "{0} created",
   "{0} Frontblech{1} aus den entfallenen Reihen entfernt": "{0} front plate(s) removed from the dropped rows",
+  "{0} Geräte hinzugefügt": "{0} devices added",
   "{0} gespeichert": "{0} saved",
   "{0} gibt es {1}nicht in {2} HE.": "{0} is {1}not available in {2} U.",
   "{0} HE frei": "{0} U free",
@@ -1180,6 +1224,7 @@ document.documentElement.lang = LANG;
   "Alle Einsätze von hinten einbauen (Flansch hinter der Blende), M3-Schrauben von vorn.": "Mount all inserts from the rear (flange behind the panel), M3 screws from the front.",
   "Alle Einsätze von vorn einbauen.": "Mount all inserts from the front.",
   "Alle Entwürfe speichern ({18})": "Save all drafts ({18})",
+  "Alle Geräte": "All devices",
   "Alle Geräte zeigen": "Show all devices",
   "Alle Projekte": "All projects",
   "Alle Projekte sichern": "Back up all projects",
@@ -1229,11 +1274,13 @@ document.documentElement.lang = LANG;
   "Artikel": "Item",
   "auf Anfrage": "on request",
   "Aus „Meine Elemente“ entfernt": "Removed from “My elements”",
+  "ausgewählt": "selected",
   "Ausschnitt leer lassen (Stecker separat)": "Leave the cutout empty (connector separate)",
   "Ausschnitte mit „Maße prüfen“ vor dem Bohren mit dem Maßblatt des Herstellers abgleichen.": "Compare cutouts marked \"check dimensions\" with the manufacturer drawing before drilling.",
   "Ausschnitte zeigen": "Show cutouts",
   "Außenmaß ca. {0} (B × H × T).": "Outer size approx. {0} (W × H × D).",
   "Auswahl": "Selection",
+  "Auswahl leeren": "Clear selection",
   "Basis: {0} · {1} Stecker · Bohrplan in der Fertigung, Bohrschablone (PDF 1:1) im Editor. Doppelklick auf das Steckerfeld öffnet den Editor.": "Base: {0} · {1} connectors · drill plan in the build notes, drill template (PDF 1:1) in the editor. Double-click the panel to open the editor.",
   "Bausatz, montiert, Geräte · Preis auf Anfrage": "Kit, assembled, devices · price on request",
   "Bearbeitungsmodus:": "Edit mode:",
@@ -1376,6 +1423,7 @@ document.documentElement.lang = LANG;
   "Geräte einbauen": "Mount devices",
   "Geräte kommen mit Herstellerpreis in die Bestellung; im Inspektor als „vorhanden“ markieren, wenn sie nicht gekauft werden. Ihre Tiefe zählt für die Kollisionsprüfung. Platzhalter und eigene Geräte: Reiter „Eigene Elemente“. Ist eine Rackwanne ausgewählt und passt das Gerät hinein, landet es dort; sonst wird eine passende Wanne bzw. ein Shure-Rackkit angelegt.": "Devices go into the order at the manufacturer price; mark them as “owned” in the inspector if they are not bought. Their depth counts for the collision check. Placeholders and custom devices: “Custom elements” tab. If a rack shelf is selected and the device fits, it goes there; otherwise a matching shelf or Shure rack kit is created.",
   "Geräte montieren": "Mount devices",
+  "Geräte ohne Rackohren kommen in eine passende Rackwanne oder ein Rackkit. Platzhalter und eigene Geräte: Reiter „Eigene Elemente“.": "Devices without rack ears go into a matching rack shelf or rack kit. Placeholders and custom devices: “Custom elements” tab.",
   "Geräteansichten prüfen": "Review device views",
   "Gerätedaten geprüft (HE, Tiefe, Gewicht, Anschlüsse)": "Device data checked (U, depth, weight, connectors)",
   "geschätzt {9} m": "estimated {9} m",
@@ -1390,6 +1438,7 @@ document.documentElement.lang = LANG;
   "GNU Affero General Public License v3.0": "GNU Affero General Public License v3.0",
   "Größer als die Lücke: folgende Module rutschen nach unten": "Larger than the gap: following modules move down",
   "HALBE BREITE FREI": "HALF WIDTH FREE",
+  "halbe Rackbreite": "half rack width",
   "Halbe Rackbreite · Shure-Rackkit (liegt bei) bzw. MA-Rackkit: zwei Geräte nebeneinander": "Half rack width · Shure rack kit (included) or MA rack kit: two devices side by side",
   "Hälften": "halves",
   "Hersteller": "Manufacturer",
@@ -1404,6 +1453,7 @@ document.documentElement.lang = LANG;
   "Hintere Rackschiene einbauen und auf {0} mm ab Frontschiene einstellen.": "Fit the rear rack rail and set it to {0} mm from the front rail.",
   "Hinweis: beide Anschlüsse am selben Gerät": "Note: both ports are on the same device",
   "Hinzufügen": "Add",
+  "Hinzufügen (Enter)": "Add (Enter)",
   "Höhe": "Height",
   "Höhe (mm)": "Height (mm)",
   "Höhe = Versalhöhe (Großbuchstaben). Für Gravur mind. 2,5 mm, für Lasermarkierung mind. 1,5 mm. Text wird als Umriss exportiert – die Schrift muss in der Werkstatt nicht installiert sein.": "Height = cap height (capital letters). At least 2.5 mm for engraving, 1.5 mm for laser marking. Text is exported as outlines – the font does not need to be installed in the workshop.",
@@ -1413,6 +1463,7 @@ document.documentElement.lang = LANG;
   "Impressum": "Legal notice",
   "In „Meine Elemente“ merken": "Keep in “My elements”",
   "In 100 % / Originalgröße drucken, nicht „an Seite anpassen“. Schnittlinien = Außenkante des Streifens. Geteilte Streifen an der Teilungslinie stoßen.": "Print at 100 % / actual size, not “fit to page”. Cut lines = outer edge of the strip. Join split strips at the division line.",
+  "In allen Ordnern suchen": "Search all folders",
   "in der Ansicht ziehen": "drag in the view",
   "In der App zeigen": "Show in the app",
   "In die Zwischenablage kopiert": "Copied to clipboard",
@@ -1442,6 +1493,7 @@ document.documentElement.lang = LANG;
   "Käfigmuttern an den Positionen der Module setzen.": "Fit cage nuts at the module positions.",
   "Kann über eine Rackwanne gelegt werden (gleiche HE) – die Wanne mit Geräten liegt dann dahinter.": "Can be placed over a rack shelf (same U) – the shelf with devices then sits behind it.",
   "Kaufteile nach Lieferant": "Purchased parts by supplier",
+  "Kein Gerät gefunden.": "No device found.",
   "kein IndexedDB": "no IndexedDB",
   "kein kollisionsfreier Weg": "no collision-free route",
   "Kein Modul ausgewählt. Klicke ein Modul in der Ansicht an oder füge eines hinzu.": "No module selected. Click a module in the view or add one.",
@@ -1498,6 +1550,7 @@ document.documentElement.lang = LANG;
   "Löschen": "Delete",
   "Lose Teile": "Loose parts",
   "Lücken schließen": "Close gaps",
+  "MA-Rackkit": "MA rack kit",
   "Maße selbst eintragen": "Enter dimensions manually",
   "Meine Elemente · in diesem Browser gespeichert": "My elements · stored in this browser",
   "Menge": "Qty",
@@ -1556,9 +1609,11 @@ document.documentElement.lang = LANG;
   "Oder in der Vorder- bzw. Rückansicht mit der Maus über eine freie Stelle fahren und auf": "Or hover over a free spot in the front or rear view and click",
   "Öffnen": "Open",
   "Ohne Gewicht: {0}{1}.": "Without weight: {0}{1}.",
+  "Ohne Ordner": "No folder",
   "opentype fehlt": "opentype missing",
   "opentype konnte nicht geladen werden": "opentype could not be loaded",
   "optional": "optional",
+  "Ordner": "Folders",
   "Ordner wieder verbinden": "Reconnect folder",
   "Ordnerzugriff ist hier nicht erlaubt": "Folder access is not allowed here",
   "Original {2} mm. In der Fertigung steht: mit Winkelschleifer kürzen.": "Original {2} mm. The build notes say: shorten with an angle grinder.",
@@ -1690,6 +1745,7 @@ document.documentElement.lang = LANG;
   "Senden und weiter zur Bestellseite": "Send and continue to the order page",
   "Shockmount": "Shock mount",
   "Shure Antennen-Frontmontage-Kit (BNC an den Seitenteilen)": "Shure antenna front mount kit (BNC on the side brackets)",
+  "Shure-Rackkit": "Shure rack kit",
   "silber": "silver",
   "Sommer Cable SYSBOXX": "Sommer Cable SYSBOXX",
   "Sonst steht das Gerät mit Herstellerpreis in der Stückliste; den Preis kannst du dort ändern.": "Otherwise the device appears in the bill of materials at the manufacturer price; you can change the price there.",
@@ -1959,12 +2015,16 @@ document.documentElement.lang = LANG;
   "Abgekündigt. Anschlussbezeichnungen hinten teils angenommen. Ansicht nach Produktfotos gezeichnet (ungeprüft).": "Discontinued. Rear connector labels partly assumed. View drawn from product photos (unchecked).",
   "adamhall.com · Preis nur mit Login": "adamhall.com · price with login only",
   "am Gerät Stiftleiste, Kabel mit Schraubklemm-Stecker": "pin header on the device, cable with screw-terminal plug",
+  "Anschlussfelder": "Connector panels",
   "Ansicht aus Datenblattangaben erzeugt, Anordnung nicht nach Foto geprüft.": "View generated from data sheet values, layout not checked against a photo.",
   "Ansicht nach d&b-Maßzeichnung (Datenblatt, Front) und Produktfotos (Rückseite) gezeichnet (ungeprüft).": "View drawn from the d&b dimension drawing (datasheet, front) and product photos (rear) (not checked yet).",
   "Ansicht nach d&b-Zeichnungen/Produktfotos gezeichnet (ungeprüft).": "View drawn from d&b drawings/product photos (not checked yet).",
   "Ansicht nach Produktfotos (Rückseite) und DS100M-Front gezeichnet (ungeprüft).": "View drawn from product photos (rear) and the DS100M front (not checked yet).",
   "Ansicht nach Produktfotos gezeichnet (ungeprüft).": "View drawn from product photos (unchecked).",
+  "Antennen & RF-Zubehör": "Antennas & RF accessories",
+  "Audionetzwerk": "Audio network",
   "auf Geräten meist Ausgänge (Stecker); Eingänge sind xlrf": "on devices mostly outputs (male); inputs are xlrf",
+  "Aufnahme & Wiedergabe": "Recording & playback",
   "Ausschnitt 28,8 × 19,4 mm für 0,8–1,5 mm Blech (29,6 × 19,4 mm für 1,6–2 mm)": "Cutout 28.8 × 19.4 mm for 0.8–1.5 mm sheet (29.6 × 19.4 mm for 1.6–2 mm)",
   "Ausschnitt 37 × 18, 2 Löcher „M3“ im Abstand 44,1 nach Neutrik-Zeichnung CP-PMA; ob Gewinde oder Durchgang ist nicht angegeben – hier als Durchgang Ø 3,2.": "Cutout 37 × 18, 2 holes “M3” 44.1 apart per Neutrik drawing CP-PMA; thread or clearance not stated – taken as clearance Ø 3.2.",
   "Ausschnitt Ø 88, Löcher 77 × 85 Ø 6 nach Mennekes-Produktinfo (Zeichnung 1 MB 211).": "Cutout Ø 88, holes 77 × 85 Ø 6 per Mennekes product info (drawing 1 MB 211).",
@@ -1972,11 +2032,14 @@ document.documentElement.lang = LANG;
   "Ausschnitt Ø 95, Löcher 104 × 104 Ø 6,5 nach Mennekes-Produktinfo (Zeichnung 1 MB 212/258).": "Cutout Ø 95, holes 104 × 104 Ø 6.5 per Mennekes product info (drawing 1 MB 212/258).",
   "Ausschnitt Ø 95, Löcher 104 × 104 Ø 6,5 nach Mennekes-Produktinfo (Zeichnung 2 MB 166); Frontkörper Ø 132 steht über den Flansch.": "Cutout Ø 95, holes 104 × 104 Ø 6.5 per Mennekes product info (drawing 2 MB 166); front body Ø 132 protrudes beyond the flange.",
   "Behringer FX2000 Effektgerät": "Behringer FX2000 effects processor",
+  "Bildmischer": "Video switchers",
+  "Bildschirme & Monitore": "Screens & monitors",
   "Bleche mit Ausschnitt · Stecker separat": "Plates with cutout · connector separate",
   "BNC-Crimpstecker 75 Ω passend zum Koaxkabel": "BNC crimp plug 75 Ω matching the coax cable",
   "BNC-Durchführung": "BNC feed-through",
   "Box 200 × 125 × 40,65 mm, XLR-Seite nach vorn": "Box 200 × 125 × 40.65 mm, XLR side to the front",
   "C14 (Eingang) oder C13 (Ausgang) – je Anschluss in ports angeben": "C14 (input) or C13 (output) – specify per port in ports",
+  "Case-Hardware": "Case hardware",
   "CEE 16 A Anbaudose (3-pol; im Konfigurator CEE 16 A 5-/4-pol als Stellvertreter)": "CEE 16 A panel socket (3-pin; the configurator uses CEE 16 A 5/4-pin as a stand-in)",
   "Cinch-Einbaubuchse isoliert, Bohrung Ø 8 mm": "RCA panel socket insulated, hole Ø 8 mm",
   "Cinch/RCA-Durchführung (D-Format)": "RCA feed-through (D-size)",
@@ -2001,12 +2064,15 @@ document.documentElement.lang = LANG;
   "Datenblatt vorläufig („preliminary“); Rackmontage-Kit nicht angegeben. Alle 8 Ports PoE++ (802.3bt Klasse 8, 90 W). Ansicht nach d&b-Zeichnungen/Produktfotos gezeichnet (ungeprüft).": "Datasheet preliminary; rack mounting kit not stated. All 8 ports PoE++ (802.3bt class 8, 90 W). View drawn from d&b drawings/product photos (not checked yet).",
   "dBTechnologies IA3204 D Installationsverstärker (Dante)": "dBTechnologies IA3204 D installation amplifier (Dante)",
   "dBTechnologies IA3204 R Installationsverstärker": "dBTechnologies IA3204 R installation amplifier",
+  "Dimmer": "Dimmers",
+  "DMX-Nodes & Splitter": "DMX nodes & splitters",
   "Eigene Harting-Belegung von Botex (Nutzerhinweis) – vor Einsatz prüfen. Ansicht nach Produktfotos gezeichnet (ungeprüft).": "Botex uses its own Harting pinout (user report) – check before use. View drawn from product photos (unchecked).",
   "Einbaubuchse am Gerät = Stifte (m), Kabelstecker NL4FX = f": "chassis socket on the device = pins (m), cable plug NL4FX = f",
   "Einbaustecker mit eigener Bohrung Ø 6,5 mm; Flanschmaß 10 × 10 geschätzt (Sechskantmutter).": "Panel connector with its own hole Ø 6.5 mm; flange 10 × 10 estimated (hex nut).",
   "Einbaustecker mit eigener Bohrung Ø 8 mm; Flanschmaß 12 × 12 geschätzt (Mutter/Scheibe).": "Panel connector with its own hole Ø 8 mm; flange 12 × 12 estimated (nut/washer).",
   "Einbaustecker mit eigener Bohrung Ø 9,5 mm; Flanschmaß 16 × 16 geschätzt (Mutter/Frontplatte).": "Panel connector with its own hole Ø 9.5 mm; flange 16 × 16 estimated (nut/front plate).",
   "Einzel-Node: Kit mit Blindblech 130281": "Single node: kit with blank plate 130281",
+  "Endstufen & Amped Controller": "Amplifiers & amplified controllers",
   "Euroblocks von DINKLE (nicht Phoenix) laut Handbuch; Rackkit für 2 Geräte auf 1 HE liegt bei. Ansicht nach d&b-Zeichnungen/Produktfotos gezeichnet (ungeprüft).": "Euroblocks by DINKLE (not Phoenix) according to the manual; rack kit for 2 units in 1 U included. View drawn from d&b drawings/product photos (not checked yet).",
   "Eurolite SBM-32B Stromverteiler mit Messung": "Eurolite SBM-32B power distributor with metering",
   "Farbcode wählbar (-0 … -9)": "colour code selectable (-0 … -9)",
@@ -2034,6 +2100,7 @@ document.documentElement.lang = LANG;
   "Frontblech Loch für NL4, NL8MPR, EP, LK08, 2 HE, 2 BE": "Front plate hole for NL4, NL8MPR, EP, LK08, 2 U, 2 WU",
   "Funk · RF-Zubehör": "Wireless · RF accessories",
   "Funk · Shure · RF-Zubehör": "Wireless · Shure · RF accessories",
+  "Funk & In-Ear": "Wireless & in-ear",
   "Gehäuse 220 mm breit (Foto, wie DN2); Datenblatt nennt 9,5″ = 241 mm inkl. Montagewinkel. Rackmontage mit Kit Z2624.000 (zwei Geräte nebeneinander) bzw. Z2624.001 (einzeln). PoE 15,4 W pro Port, 25 W gesamt. Ansicht nach d&b-Zeichnungen/Produktfotos gezeichnet (ungeprüft).": "Housing 220 mm wide (photo, like DN2); datasheet states 9.5″ = 241 mm incl. mounting brackets. Rack mounting with kit Z2624.000 (two units side by side) or Z2624.001 (single). PoE 15.4 W per port, 25 W in total. View drawn from d&b drawings/product photos (not checked yet).",
   "Gehäuse von vorn aufgesetzt, Einsatz von hinten; Ausschnitt 82 × 35, Löcher 103 × 32, Ø 4,4 nach Harting-Katalog S. 31.51.": "Housing mounted from the front, insert from the rear; cutout 82 × 35, holes 103 × 32, Ø 4.4 per Harting catalogue p. 31.51.",
   "gelistet bei Huss, kein Preis": "listed at Huss, no price",
@@ -2055,10 +2122,12 @@ document.documentElement.lang = LANG;
   "Heritage-Produkt; Ansicht nach d&b-Maßzeichnung (Datenblatt, Front) und Produktfotos (Rückseite) gezeichnet (ungeprüft).": "Heritage product; view drawn from the d&b dimension drawing (datasheet, front) and product photos (rear) (not checked yet).",
   "Im Bestand als „Showtec PSA321“ bezeichnet – Modell prüfen. Ansicht nach Produktfotos gezeichnet (ungeprüft).": "Listed in the inventory as \"Showtec PSA321\" – check the model. View drawn from product photos (unchecked).",
   "im Lieferumfang der Geräte": "included with the devices",
+  "In-Ear-Sender": "In-ear transmitters",
   "Innenrack, Systemtiefe 715 mm · stufenlose RSS-Rackschiene vorne · hinten je 2 Kabeldurchführungen · inkl. 4 Geräteschrauben-Sätze. Nutztiefe nicht angegeben, 637 mm abgeleitet – bitte messen.": "Inner rack, system depth 715 mm · stepless RSS rack rail at the front · 2 cable entries at the rear on each side · incl. 4 device screw sets. Usable depth not specified, 637 mm derived – please measure.",
   "Kabel bis Ø 12 mm": "cable up to Ø 12 mm",
   "Kabelabfangschiene (Lacing Bar) 1 HE, Rückseite": "Cable lacing bar 1 U, rear",
   "Kabelbinder für Zugentlastung (Pack)": "Cable ties for strain relief (pack)",
+  "Kabelmanagement & Zubehör": "Cable management & accessories",
   "Käfigmuttern M6, 20 Stk. (für 2-mm-Stahlschienen)": "M6 cage nuts, 20 pcs (for 2 mm steel rails)",
   "Kaltgeräte (C13/C14, Typ offen)": "IEC (C13/C14, type open)",
   "Kaltgeräte C13/C14": "IEC C13/C14",
@@ -2068,13 +2137,20 @@ document.documentElement.lang = LANG;
   "Kaltgerätedose C13 zum Selbstanschluss": "Rewireable IEC C13 connector",
   "Kaltgerätekabel Schuko/C13": "Power cord Schuko/C13",
   "Kaltgeräteverlängerung C14/C13": "IEC extension C14/C13",
+  "Kameras": "Cameras",
   "Katalog S. 418 · Preis nicht gefunden · ob der Bausatz ab 4 HE schon Verbindungsprofile enthält, bei Sommer prüfen": "Catalogue p. 418 · price not found · check with Sommer whether kits from 4 U already include connecting profiles",
   "kein Adam-Hall-Artikel gefunden": "no Adam Hall item found",
   "kein Euro-Preis gefunden": "no euro price found",
   "kein Preis gefunden": "no price found",
   "Klinken-Einbaubuchse 6,3 mm stereo, Bohrung Ø 9,5 mm": "6.3 mm stereo jack panel socket, hole Ø 9.5 mm",
   "Klinkeneinbaubuchse 6,3 mm stereo, Bohrung Ø 9,5 mm (z. B. Neutrik NMJ6HCD2)": "6.3 mm stereo jack panel socket, hole Ø 9.5 mm (e.g. Neutrik NMJ6HCD2)",
+  "Konverter & Verteiler": "Converters & distribution",
+  "Kreuzschienen": "Video routers",
   "Laut Hersteller abgekündigt (02/2024). Ansicht nach Produktfotos gezeichnet (ungeprüft).": "Discontinued according to the manufacturer (02/2024). View drawn from product photos (unchecked).",
+  "Lautsprecher & Subwoofer": "Loudspeakers & subwoofers",
+  "LED-Steuerung": "LED control",
+  "Licht": "Lighting",
+  "Lichtsteuerung": "Lighting control",
   "liegt 5D/5DM bei; für DN1 als Z2624.000 (einzeln Z2624.001)": "included with 5D/5DM; for DN1 as Z2624.000 (single unit Z2624.001)",
   "liegt Shure-Empfängern/-Sendern halber Breite bei": "included with Shure half-width receivers/transmitters",
   "Loch offen": "Hole open",
@@ -2089,17 +2165,23 @@ document.documentElement.lang = LANG;
   "Meterware, Preis je m": "Sold by the metre, price per m",
   "Midas DL155 Stagebox 16/8 mit Split": "Midas DL155 stagebox 16/8 with split",
   "Mikro-Schaumstoffeinlage für Schublade 2 HE": "Micro foam insert for drawer 2 U",
+  "Mikrofone": "Microphones",
+  "Mischpulte & Rack-Cores": "Mixing consoles & rack cores",
+  "Monitoring & Messtechnik": "Monitoring & measurement",
+  "Motorsteuerungen": "Motor controllers",
   "Music Store / Thomann (dort als 872005 VR)": "Music Store / Thomann (listed there as 872005 VR)",
   "Nachfolger DS110; Ansicht nach d&b-Maßzeichnung (Datenblatt, Front) und Produktfotos (Rückseite) gezeichnet (ungeprüft).": "Successor DS110; view drawn from the d&b dimension drawing (datasheet, front) and product photos (rear) (not checked yet).",
   "Netzanschluss hinten (Kaltgeräte laut Handbuch), Lage geschätzt": "Power inlet at the rear (IEC per manual), position estimated",
   "Netzanschlüsse hinten (Kaltgeräte laut Handbuch), Lage geschätzt": "Power inlets at the rear (IEC per manual), position estimated",
   "Netzkabel powerCON TRUE1 auf Kaltgeräte C13": "Power cord powerCON TRUE1 to IEC C13",
+  "Netzwerk": "Network",
   "Offene Wanne, ca. 435 mm innen, 255 mm tief. Geräte mit Kabelbinder oder Schrauben befestigen, bündig zur Vorderkante.": "Open shelf, approx. 435 mm inside, 255 mm deep. Fix devices with cable ties or screws, flush with the front edge.",
   "Panel aus dem d&b Touring Rack (im Rack fest verkabelt, nicht einzeln erhältlich); Tiefe und Gewicht nicht angegeben. Ansicht nach d&b-Zeichnungen/Produktfotos gezeichnet (ungeprüft).": "Panel from the d&b touring rack (hard-wired in the rack, not sold separately); depth and weight not stated. View drawn from d&b drawings/product photos (not checked yet).",
   "Panel aus dem d&b Touring Rack (im Rack fest verkabelt, nicht einzeln erhältlich); Tiefe und Gewicht nicht angegeben. Höhe aus dem Rackaufbau abgeleitet; Z5578.001 für D40/D25/D90. Ansicht nach d&b-Zeichnungen/Produktfotos gezeichnet (ungeprüft).": "Panel from the d&b touring rack (hard-wired in the rack, not sold separately); depth and weight not stated. Height derived from the rack layout; Z5578.001 for D40/D25/D90. View drawn from d&b drawings/product photos (not checked yet).",
   "Panel aus dem d&b Touring Rack (im Rack fest verkabelt, nicht einzeln erhältlich); Tiefe und Gewicht nicht angegeben. Höhe aus dem Rackaufbau abgeleitet. Ansicht nach d&b-Zeichnungen/Produktfotos gezeichnet (ungeprüft).": "Panel from the d&b touring rack (hard-wired in the rack, not sold separately); depth and weight not stated. Height derived from the rack layout. View drawn from d&b drawings/product photos (not checked yet).",
   "Panel aus dem d&b Touring Rack (im Rack fest verkabelt, nicht einzeln erhältlich); Tiefe und Gewicht nicht angegeben. Höhe aus der Zeichnung. Ansicht nach d&b-Zeichnungen/Produktfotos gezeichnet (ungeprüft).": "Panel from the d&b touring rack (hard-wired in the rack, not sold separately); depth and weight not stated. Height from the drawing. View drawn from d&b drawings/product photos (not checked yet).",
   "passend zur Thon-Schiene prüfen": "check fit with the Thon rail",
+  "Personal-Monitoring": "Personal monitoring",
   "Platzhalter: 3 HE und Ausgänge nach Händlerseite/Handbuch GenVI V1.0; Tiefe 300 mm und 19 kg von der Socapex-Version (Panavision), Einspeisung nicht angegeben.": "Placeholder: 3 U and outputs per dealer page/GenVI manual V1.0; depth 300 mm and 19 kg from the Socapex version (Panavision), mains input not stated.",
   "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft": "Placeholder: data from manufacturer list, dimensions/connectors not checked yet",
   "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft; abgekündigt": "Placeholder: data from manufacturer list, dimensions/connectors not checked yet; discontinued",
@@ -2126,9 +2208,13 @@ document.documentElement.lang = LANG;
   "Preis und D-Ausschnitt prüfen": "check price and D cut-out",
   "procaseshop.de · auch 4er (11920) und 100er (11924)": "procaseshop.de · also 4-pack (11920) and 100-pack (11924)",
   "procaseshop.de · auch 4er (11925) und 100er (11929)": "procaseshop.de · also 4-pack (11925) and 100-pack (11929)",
+  "Prozessoren & Effekte": "Processors & effects",
   "Quick-Slide-Door: Deckel vorn und hinten schieben sich seitlich ins Case. Gummigelagerter Innenkäfig, Stahl-Rackschienen für Käfigmuttern vorn und hinten verstellbar (Schiene–Schiene 373–490 mm, Frontschiene bis Deckel hinten max. 548 mm). 200 kg, Rollen, LKW-Maß 60 × 60 cm, inkl. 24 Geräteschrauben.": "Quick-slide door: front and rear lids slide sideways into the case. Rubber-mounted inner cage, steel rack rails for cage nuts adjustable front and rear (rail to rail 373–490 mm, front rail to rear lid max. 548 mm). 200 kg, castors, truck size 60 × 60 cm, incl. 24 device screws.",
   "Rack Screw M3 × 12 schwarz, 48 Stk. (für D-Einsätze)": "Rack screw M3 × 12 black, 48 pcs (for D inserts)",
+  "Rack-Cases & Rackmodule": "Rack cases & rack modules",
   "Rackkit für 2 Geräte auf 1 HE liegt bei (Handbuch 5D/5DM). Ansicht nach d&b-Maßzeichnung (Datenblatt, Front) und Produktfotos (Rückseite) gezeichnet (ungeprüft).": "Rack kit for 2 units in 1 U included (5D/5DM manual). View drawn from the d&b dimension drawing (datasheet, front) and product photos (rear) (not checked yet).",
+  "Racks & Cases": "Racks & cases",
+  "Rackschienen & Befestigung": "Rack rails & fixings",
   "Rackschublade 2 HE Short, Stahl, abschließbar, 210 mm tief": "Rack drawer 2 U short, steel, lockable, 210 mm deep",
   "Rackschublade 2 HE, Stahl, abschließbar, 280 mm Einbautiefe": "Rack drawer 2 U, steel, lockable, 280 mm mounting depth",
   "Rackschublade 2 HE, Stahl, Vollauszug, abschließbar, 392 mm": "Rack drawer 2 U, steel, full extension, lockable, 392 mm",
@@ -2143,14 +2229,20 @@ document.documentElement.lang = LANG;
   "Rackwanne mit festen Verschraubungspunkten für Blackmagic-Geräte: Raster in Sechsteln, 1/3 (2/6) und 1/2 (3/6) Rackbreite kombinierbar, z. B. 3 × Teranex Mini. Lieferumfang: 2 × 1/3- und 1 × 1/6-Blindplatte.": "Rack shelf with fixed mounting points for Blackmagic devices: grid in sixths, 1/3 (2/6) and 1/2 (3/6) rack width can be combined, e.g. 3 × Teranex Mini. Supplied: 2 × 1/3 and 1 × 1/6 blank plate.",
   "Rackwanne mit Rackohren, 2 HE. Geräte frei anordnen, bündig zur Vorderkante. Innenbreite ca. 440 mm (prüfen).": "Rack shelf with rack ears, 2 U. Arrange devices freely, flush with the front edge. Inner width approx. 440 mm (check).",
   "Rackwanne mit Rackohren. Geräte mit Kabelbinder oder Schrauben befestigen, bündig zur Vorderkante. Innenbreite ca. 440 mm (prüfen).": "Rack shelf with rack ears. Fix devices with cable ties or screws, flush with the front edge. Inner width approx. 440 mm (check).",
+  "Rackwannen & Systemrahmen": "Rack shelves & system frames",
+  "Rigging & Stative": "Rigging & stands",
+  "Router & Gateways": "Routers & gateways",
   "S/FTP AWG 23, für RJ45-Feldstecker": "S/FTP AWG 23, for RJ45 field plugs",
   "Schaumstoffeinlage für Schublade 1 HE": "Foam insert for drawer 1 U",
   "Schaumstoffeinlage für Schublade 3 HE": "Foam insert for drawer 3 U",
   "Schaumstoffeinlage für Schublade 4 HE": "Foam insert for drawer 4 U",
+  "Scheinwerfer": "Luminaires",
+  "Schubladen & Einlagen": "Drawers & inlays",
   "Schuko-Einbausteckdose mit Klappdeckel, Flansch 50 × 50": "Schuko panel socket with hinged lid, flange 50 × 50",
   "Schuko-Stecker zum Selbstanschluss": "Rewireable Schuko plug",
   "SDI-Durchführung BNC 75 Ω, isoliert": "SDI feed-through BNC 75 Ω, insulated",
   "Senkschraube M2,5 × 10 Torx 8 für SYSBOXX-Frontbleche": "Countersunk screw M2.5 × 10 Torx 8 for SYSBOXX front plates",
+  "Serverschränke & Racks": "Server cabinets & racks",
   "SFP/SFP+/QSFP-Schacht (Modul nötig)": "SFP/SFP+/QSFP cage (module needed)",
   "Shure ANX4 Netzwerk-Empfänger": "Shure ANX4 network receiver",
   "Shure GLXD4R+ (Rack-Empfänger)": "Shure GLXD4R+ (rack receiver)",
@@ -2163,6 +2255,9 @@ document.documentElement.lang = LANG;
   "SMA-Schottverbinder Buchse/Buchse, Bohrung Ø 6,5 mm": "SMA bulkhead connector female/female, hole Ø 6.5 mm",
   "sommercable.com · 2 Stück je Profil": "sommercable.com · 2 pcs per profile",
   "sommercable.com · Preis je Stück, VPE 50 prüfen": "sommercable.com · price per piece, check pack of 50",
+  "Speicher & Rekorder": "Storage & recorders",
+  "Stageboxen & I/O": "Stage boxes & I/O",
+  "Steckdosenleisten": "Power strips",
   "Steckverbinder-Modul 1 × Schuko schwarz mit Deckel, 16 A, 2 HE, 2 BE": "Connector module 1 × Schuko black with lid, 16 A, 2 U, 2 WU",
   "Steckverbinder-Modul 2 × speakON NL4MDV, 2 HE, 1 BE": "Connector module 2 × speakON NL4MDV, 2 U, 1 WU",
   "Steckverbinder-Modul 3 × Cinch/RCA female Patch A/V, 2 HE, 1 BE": "Connector module 3 × RCA female patch A/V, 2 U, 1 WU",
@@ -2179,6 +2274,9 @@ document.documentElement.lang = LANG;
   "Steckverbinder-Modul speakON NL8MDV → 6,3 mm Flachstecker, 2 HE, 2 BE": "Connector module speakON NL8MDV → 6.3 mm flat tabs, 2 U, 2 WU",
   "Steckverbinder-Modul USB 2.0 female → Schraubklemme 4-pol, 2 HE, 1 BE": "Connector module USB 2.0 female → 4-pin screw terminal, 2 U, 1 WU",
   "Steckverbinder-Module · bestückt": "Connector modules · fitted",
+  "Strom": "Power",
+  "Stromverteiler": "Power distribution",
+  "SYSBOXX-System": "SYSBOXX system",
   "Systemtiefe 560 mm · Nutztiefe Rackschiene bis Kastenende 482 mm · vorne stufenlose Alu-Rackschiene (RSS) mit Gummikeder · Seitenwände 12 mm, Boden/Deckel 15 mm Multiplex · inkl. 4 Geräteschrauben-Sätze.": "System depth 560 mm · usable depth rack rail to case end 482 mm · stepless aluminium rack rail (RSS) at the front with rubber seal · side walls 12 mm, bottom/lid 15 mm plywood · incl. 4 device screw sets.",
   "Thomann · Ethernet zusätzlich: Kabelsatz 210628": "Thomann · Ethernet additionally: cable set 210628",
   "Thomann · für 3,5-mm-Alu-Schienen: 5650": "Thomann · for 3.5 mm aluminium rails: 5650",
@@ -2204,6 +2302,7 @@ document.documentElement.lang = LANG;
   "U-Rackblende 1 HE mit Bürstenleiste (Öffnung 400 × 21 mm)": "U blank panel 1 U with brush strip (opening 400 × 21 mm)",
   "USB-3.0-Durchführung": "USB 3.0 feed-through",
   "USB-Durchführung": "USB feed-through",
+  "USV": "UPS",
   "Wie QSD 600, aber tiefer: Schiene–Schiene 573–690 mm, Frontschiene bis Deckel hinten max. 748 mm. LKW-Maß 60 × 80 cm. 26 und 28 HE als „slam door“-Version. Inkl. 24 Geräteschrauben.": "Like QSD 600 but deeper: rail to rail 573–690 mm, front rail to rear lid max. 748 mm. Truck size 60 × 80 cm. 26 and 28 U as “slam door” version. Incl. 24 device screws.",
   "Zwei d&b-Geräte halber Breite (5D, 5DM, DN1) nebeneinander mit Rackohren und 19″-Brückenadapter auf 1 HE.": "Two half-width d&b devices (5D, 5DM, DN1) side by side with rack ears and 19″ bridge adapter in 1 U.",
   "Zwei Geräte halber Breite mittig nebeneinander mit Verbindungsblech und Seitenteilen (Rackohren) verschrauben – liegt den Geräten bei. Optional Antennen nach vorn: BNC an den Seitenteilen.": "Bolt two half-width devices together in the centre with the joining plate and side brackets (rack ears) – included with the devices. Optional antennas to the front: BNC on the side brackets.",
@@ -5948,6 +6047,7 @@ function gapAt(side, pos) {
 }
 function openAdd(tab, side, pos, shelf = null) {
   dlg.shelf = shelf;
+  DP.picked.clear(); DP.q = '';
   if (tab) dlg.tab = tab;
   dlg.side = side || (view === 'rear' ? 'rear' : 'front');
   if (dlg.side === 'rear' && !state.case.rear) dlg.side = 'front';
@@ -5955,6 +6055,7 @@ function openAdd(tab, side, pos, shelf = null) {
   renderDlg();
   const d = $('#addDlg');
   if (!d.open) { if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); }
+  dpFocus();
 }
 function closeAdd() { const d = $('#addDlg'); if (d.open) { if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); } }
 const HE_DEV = [0.5, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12];
@@ -5990,31 +6091,8 @@ function renderDlg() {
       <div class="opt"><span class="on">Bürstenblende</span><span class="oa">${esc(ART.brush.art)} · ${price(ART.brush)} · Kabeldurchführung</span><div class="chips">${chip('brush', 1)}</div></div>
     </div></div>`;
   }
-  const shIt = dlg.shelf && state.items.find(i => i.id === dlg.shelf.id && i.kind === 'shelf');
-  if (dlg.tab === 'geraete' && shIt) {
-    const Sh = shelfOf(shIt), x = dlg.shelf.x;
-    const list = Object.entries(DEVDB).filter(([k]) => shelfFits(shIt, k, x));
-    const where = Sh.mode === 'grid' ? (Sh.cells === 2 ? (x ? 'rechte Hälfte' : 'linke Hälfte') : `ab ${x + 1}/6`) : `ab ${x} mm von links`;
-    h += `<div class="row" style="align-items:center"><span class="eyebrow" style="flex:1 1 auto">${esc(Sh.short)} · ${heRange(shIt)} · ${esc(where)} · ${list.length} passende Geräte</span><button type="button" class="btn sm" data-shall>Alle Geräte zeigen</button></div>`;
-    const groups = [...new Set(list.map(([, d]) => d.g))];
-    h += groups.length ? groups.map(gr => `<div class="cgroup devcompact"><h3>${esc(gr)}</h3><div class="opts">${list.filter(([, d]) => d.g === gr).map(([k, d]) => `
-      <button type="button" class="opt" data-insdb="${k}"><span class="on">${esc(d.n)}</span><span class="oa">${esc(fitTxt(d))}${d.ph ? ' · Platzhalter' : ''}${d.price != null ? ' · ' + EUR.format(d.price) : ''}</span></button>`).join('')}</div></div>`).join('') : '<p class="hint">An dieser Stelle passt kein Gerät aus der Datenbank.</p>';
-  }
-  else if (dlg.tab === 'geraete') {
-    h += `<input id="devSearch" type="search" placeholder="Gerät suchen, z. B. Teranex, ULXD, UniFi …" aria-label="Gerät suchen">`;
-    const SECT = [
-      ['rack', '19″-Rackgeräte · eigene Rackohren'],
-      ['half', 'Halbe Rackbreite · Shure-Rackkit (liegt bei) bzw. MA-Rackkit: zwei Geräte nebeneinander'],
-      ['bmd', 'Blackmagic 1/3 und 1/2 Rackbreite · Universal Rack Shelf'],
-      ['free', 'Nicht 19″ · in eine Rackwanne'],
-      ['desk', 'Nicht rackfähig · nur zur Info'],
-    ];
-    h += SECT.map(([fit, head]) => { const list = Object.entries(DEVDB).filter(([, d]) => d.fit === fit); if (!list.length) return '';
-      const groups = [...new Set(list.map(([, d]) => d.g))];
-      return `<div class="cgroup devcompact" data-devgroup><h3>${esc(head)}</h3>${groups.map(gr => `<h4 class="subh">${esc(gr)}</h4><div class="opts">${list.filter(([, d]) => d.g === gr).map(([k, d]) => `
-        ${fit === 'desk' ? '<div class="opt" aria-disabled="true" style="opacity:.6">' : `<button type="button" class="opt" data-insdb="${k}">`}<span class="on">${esc(d.n)}</span><span class="oa">${esc(fitTxt(d))}${d.ph ? ' · Platzhalter' : ''}${d.price != null ? ' · ' + EUR.format(d.price) : ''}</span>${fit === 'desk' ? '</div>' : '</button>'}`).join('')}</div>`).join('')}</div>`; }).join('');
-    h += `<p class="dlg-foot">Geräte kommen mit Herstellerpreis in die Bestellung; im Inspektor als „vorhanden“ markieren, wenn sie nicht gekauft werden. Ihre Tiefe zählt für die Kollisionsprüfung. Platzhalter und eigene Geräte: Reiter „Eigene Elemente“. Ist eine Rackwanne ausgewählt und passt das Gerät hinein, landet es dort; sonst wird eine passende Wanne bzw. ein Shure-Rackkit angelegt.</p>`;
-  }
+  const shIt = dpShelf();
+  if (dlg.tab === 'geraete') h = dpHtml(shIt);
   if (dlg.tab === 'eigene') {
     const list = tpls();
     h += `<div class="cgroup"><h3>Eigenes Steckerfeld · Rackblende mit frei platzierten Steckern</h3><div class="opts"><div class="opt"><span class="on">Rackblende Stahl mit eigenen Ausschnitten</span><span class="oa">Adam Hall 8722x STL · D-Einsätze, CEE, Schuko, Kaltgeräte … frei platzieren · Bohrplan und Bohrschablone</span><div class="chips">${[1, 2, 3, 4].map(x => chip('cpanel', x)).join('')}</div></div></div></div>`;
@@ -6044,8 +6122,11 @@ function renderDlg() {
       <div class="tpl"><span>${esc(x.name)}<small>${fmtHE(x.he)} · ${x.depth} mm${x.art ? ' · ' + esc(x.art) : ''}${x.price != null ? ' · ' + EUR.format(x.price) : ''}</small></span><button type="button" class="btn sm primary" data-tpl="${x.id}">Einsetzen</button><button type="button" class="btn sm danger" data-tpldel="${x.id}" aria-label="${esc(x.name)} löschen">×</button></div>`).join('') : '<p class="hint">Noch keine eigenen Elemente gespeichert.</p>'}</div>`;
   }
   document.querySelector('#addDlg .target').style.visibility = shIt && dlg.tab === 'geraete' ? 'hidden' : '';
+  $('#addDlg').classList.toggle('devdlg', dlg.tab === 'geraete');
+  $('#dlgBody').classList.toggle('devpick', dlg.tab === 'geraete');
   $('#dlgBody').innerHTML = h;
   $('#dlgBody').scrollTop = 0;
+  if (dlg.tab === 'geraete') dpDraw();
 }
 function insertItem(kind, o = {}) {
   const it = makeItem(kind, { ...o, side: dlg.side });
@@ -6060,24 +6141,178 @@ function insertItem(kind, o = {}) {
   render();
   toast(`${title(it)} → ${heRange(it)} · ${sideTxt(it)}`);
 }
-function insertDev(id) {
-  const d = DEVDB[id]; if (!d) return;
-  if (d.fit === 'rack') { insertItem('device', { dev: id }); return; }
-  const fixed = dlg.shelf && state.items.find(i => i.id === dlg.shelf.id && i.kind === 'shelf');
-  if (fixed && shelfAccepts(fixed, d)) { const x = shelfFits(fixed, id, dlg.shelf.x) ? dlg.shelf.x : shelfFree(fixed, id); if (x != null) { fixed.devs.push({ dev: id, x }); sel = fixed.id; dlg.shelf = null; closeAdd(); state.step = 2; render(); toast(`${d.n} → ${shelfOf(fixed).short} ${heRange(fixed)}`); return; } }
+
+/* ---------- Popup, tab "Devices": device browser ----------
+   Folder tree = category tree of the Stagecraft Library (rackmanufaktur/catalog.json: taxonomy + category per item).
+   Library states without it fall back to the device groups (d.g) as flat folders. Several devices can be picked with a
+   quantity; the selection survives folder changes and searches. Only the tree, the list and the footer are redrawn, so
+   the search field keeps the focus. */
+const DP = { folder: null, open: new Set(), q: '', picked: new Map() };   // picked: device key → quantity as typed
+const DP_NONE = '~none', DP_MAX = 99;
+const dpShelf = () => (dlg.shelf && state.items.find(i => i.id === dlg.shelf.id && i.kind === 'shelf')) || null;
+const dpFold = s => String(s).toLowerCase().replace(/,(?=\d)/g, '.').replace(/(\d)\s+(?=(mm|cm|kg|he|u|w|v|a)(?![a-zäöü]))/g, '$1');
+const dpQty = k => Math.min(DP_MAX, Math.max(1, parseInt(DP.picked.get(k), 10) || 1));
+function dpModel(shIt) {
+  const tree = (libCat() || {}).tree, items = tree && tree.items || {}, names = new Map(), nodes = new Map();
+  const walk = (list, parent, trail) => list.map(c => {
+    const id = parent ? `${parent}/${c.id}` : c.id, path = [...trail, c.name], n = { id, name: c.name, count: 0, kids: [] };
+    names.set(id, path); nodes.set(id, n); n.kids = walk(c.children || [], id, path); return n;
+  });
+  const roots = tree ? walk(tree.taxonomy, '', []) : [];
+  const devs = Object.entries(DEVDB).filter(([k]) => !shIt || shelfFits(shIt, k, dlg.shelf.x)).map(([k, d]) => {
+    let c = tree ? (items['dev:' + k] || {}).c : d.g;
+    if (!tree && c && !nodes.has(c)) { const n = { id: c, name: c, count: 0, kids: [] }; nodes.set(c, n); names.set(c, [c]); roots.push(n); }
+    if (!nodes.has(c)) c = DP_NONE;
+    return { k, d, c };
+  });
+  let loose = 0;
+  devs.forEach(({ c }) => { if (c === DP_NONE) { loose++; return; } for (let id = c; id; id = tree && id.includes('/') ? id.slice(0, id.lastIndexOf('/')) : '') nodes.get(id).count++; });
+  devs.sort((a, b) => (a.d.fit === 'desk') - (b.d.fit === 'desk') || a.d.n.localeCompare(b.d.n, LOC, { numeric: true }));
+  return { devs, roots, nodes, names, loose };
+}
+const dpIn = (c, folder) => folder == null || c === folder || c.startsWith(folder + '/');
+function dpMatches(M, folder) {
+  const words = dpFold(DP.q.trim()).split(/\s+/).filter(Boolean);
+  return M.devs.filter(({ k, d, c }) => {
+    if (!dpIn(c, folder)) return false;
+    if (!words.length) return true;
+    const path = (M.names.get(c) || []).join(' '), fit = fitTxt(d);
+    const txt = dpFold([d.n, tr(d.n), d.mk, d.art, d.g, k.replace(/_/g, ' '), path, tr(path), fit, tr(fit)].filter(Boolean).join(' '));
+    return words.every(w => txt.includes(w));
+  });
+}
+function dpHtml(shIt) {
+  const Sh = shIt && shelfOf(shIt), x = shIt && dlg.shelf.x;
+  const where = !shIt ? '' : Sh.mode === 'grid' ? (Sh.cells === 2 ? (x ? 'rechte Hälfte' : 'linke Hälfte') : `ab ${x + 1}/6`) : `ab ${x} mm von links`;
+  return `<div class="dp-head"><input id="devSearch" type="search" autocomplete="off" value="${esc(DP.q)}" placeholder="Gerät suchen, z. B. Teranex, ULXD, UniFi …" aria-label="Gerät suchen">`
+    + (shIt ? `<span class="eyebrow">${esc(Sh.short)} · ${heRange(shIt)} · ${esc(where)}</span><button type="button" class="btn sm" data-shall>Alle Geräte zeigen</button>` : '')
+    + `</div><nav class="dp-tree" id="dpTree" aria-label="Ordner"></nav><div class="dp-list" id="dpList"></div><div class="dp-foot" id="dpFoot"></div>`;
+}
+function dpDraw() {
+  const M = dpModel(dpShelf());
+  if (DP.folder != null && !(DP.folder === DP_NONE ? M.loose : (M.nodes.get(DP.folder) || {}).count)) DP.folder = null;
+  dpTree(M); dpList(M); dpFoot();
+}
+function dpTree(M) {
+  const el = $('#dpTree'), act = document.activeElement, had = el.contains(act) ? [act.dataset.dpopen, act.dataset.dptw] : null, top = el.scrollTop;
+  const icon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4v8.5h13V5.5H8L6.5 4z"/></svg>';
+  const row = (id, name, n, depth, kids) => {
+    const on = DP.folder === (id || null), open = DP.open.has(id);
+    return `<div class="dp-node${on ? ' on' : ''}" style="padding-left:${depth * 14}px">`
+      + (kids ? `<button type="button" class="dp-tw" data-dptw="${esc(id)}" aria-expanded="${open}" aria-label="${esc(tr(name))}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4"/></svg></button>` : '<span class="dp-tw"></span>')
+      + `<button type="button" class="dp-open" data-dpopen="${esc(id)}"${on ? ' aria-current="true"' : ''}>${icon}<span class="nm">${esc(name)}</span><span class="ct">${n}</span></button></div>`;
+  };
+  // folders without devices (cables, cases …) are left out
+  const list = (nodes, depth) => `<ul>${nodes.filter(n => n.count).map(n => { const kids = n.kids.some(c => c.count); return `<li>${row(n.id, n.name, n.count, depth, kids)}${kids && DP.open.has(n.id) ? list(n.kids, depth + 1) : ''}</li>`; }).join('')}</ul>`;
+  el.innerHTML = row('', 'Alle Geräte', M.devs.length, 0, false) + list(M.roots, 0) + (M.loose ? row(DP_NONE, 'Ohne Ordner', M.loose, 0, false) : '');
+  el.scrollTop = top;
+  if (had) { const b = [...el.querySelectorAll('button')].find(q => had[0] != null ? q.dataset.dpopen === had[0] : q.dataset.dptw === had[1]); if (b) b.focus(); }
+}
+let dpSeen = null;   // draws the front views only when a row scrolls into sight
+function dpList(M) {
+  const el = $('#dpList'), rows = dpMatches(M, DP.folder), used = new Map();
+  state.items.forEach(it => updOf(it).forEach(k => used.set(k, (used.get(k) || 0) + 1)));
+  if (dpSeen) dpSeen.disconnect();
+  el.scrollTop = 0;
+  if (!rows.length) {
+    const n = DP.folder != null && DP.q.trim() ? dpMatches(M, null).length : 0;
+    el.innerHTML = `<div class="dp-none"><div>${M.devs.length ? 'Kein Gerät gefunden.' : 'An dieser Stelle passt kein Gerät aus der Datenbank.'}</div>${n ? `<button type="button" class="btn sm" data-dpopen=""><span>In allen Ordnern suchen</span> <b>${n}</b></button>` : ''}</div>`;
+    return;
+  }
+  el.innerHTML = `<table><colgroup><col style="width:36px"><col class="opt-col" style="width:144px"><col><col class="opt-col" style="width:96px"><col class="opt-col" style="width:104px"><col style="width:78px"></colgroup>
+    <thead><tr><th><span class="sr">Auswahl</span></th><th class="opt-col">Ansicht</th><th>Gerät</th><th class="r opt-col">Preis</th><th class="r opt-col">Im Rack</th><th class="r">Menge</th></tr></thead><tbody>${rows.map(({ k, d, c }) => {
+    const on = DP.picked.has(k), off = d.fit === 'desk', path = c !== DP_NONE && c !== DP.folder && M.names.get(c);
+    return `<tr data-dprow="${esc(k)}" class="${off ? 'off' : on ? 'on' : ''}"><td>${off ? '' : `<input type="checkbox" data-dpck="${esc(k)}" aria-label="${esc(tr(d.n))}"${on ? ' checked' : ''}>`}</td>
+      <td class="opt-col"><span class="dp-thumb" data-dpth="${esc(k)}" aria-hidden="true"></span></td>
+      <td><b>${esc(d.n)}</b><small>${esc(fitTxt(d))}${d.d && !off ? ` · ${d.d} mm tief` : ''}${d.ph ? ' · Platzhalter' : ''}</small>${path ? `<small>${path.map(p => `<span>${esc(p)}</span>`).join(' › ')}</small>` : ''}</td>
+      <td class="r opt-col">${d.price != null ? EUR.format(d.price) : '–'}</td><td class="r opt-col">${used.get(k) || ''}</td>
+      <td class="r">${off ? '' : `<input class="qty" type="text" inputmode="numeric" data-dpq="${esc(k)}" aria-label="${esc(`${tr('Menge')} ${tr(d.n)}`)}" value="${esc(DP.picked.get(k) ?? '')}">`}</td></tr>`; }).join('')}</tbody></table>`;
+  dpSeen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { dpSeen.unobserve(e.target); dpThumb(e.target); } }), { root: el, rootMargin: '200px' });
+  el.querySelectorAll('[data-dpth]').forEach(t => dpSeen.observe(t));
+}
+function dpThumb(el) {   // front view; narrow devices are shown at the scale of a 19″ front
+  const d = DEVDB[el.dataset.dpth]; if (!d) return;
+  const w = d.fit === 'rack' ? W19 : devW(d), h = d.fit === 'rack' ? d.he * HE - .8 : devH(d), W = Math.max(W19, h * 128 / 34);
+  el.innerHTML = trSvg(`<svg viewBox="${((w - W) / 2).toFixed(1)} 0 ${W.toFixed(1)} ${h.toFixed(1)}">${d.fit === 'rack' && isExact(d.id, 'f') ? `<rect width="${W19}" height="${h}" class="dev-black"/>` + exactFace(d, d.id, 'f', 0, 0) : devFace(d, 0, 0, w, h, 'f')}</svg>`);
+}
+function dpFoot() {
+  const ks = [...DP.picked.keys()], n = ks.reduce((s, k) => s + dpQty(k), 0);
+  const he = ks.reduce((s, k) => s + (DEVDB[k] && DEVDB[k].fit === 'rack' ? DEVDB[k].he * dpQty(k) : 0), 0);
+  $('#dpFoot').innerHTML = (n ? `<span aria-live="polite"><b>${n}</b> <span>ausgewählt</span>${he ? ` · <span>${fmtHE(he)}</span>` : ''}</span><button type="button" class="btn sm" data-dpclear>Auswahl leeren</button>`
+    : '<p class="hint">Geräte ohne Rackohren kommen in eine passende Rackwanne oder ein Rackkit. Platzhalter und eigene Geräte: Reiter „Eigene Elemente“.</p>')
+    + `<button type="button" class="btn primary" data-dpadd${n ? '' : ' disabled'}>Hinzufügen (Enter)</button>`;
+}
+// quantity as typed, null = not selected; keeps the row in step without redrawing the list
+function dpPick(k, v) {
+  if (v == null) DP.picked.delete(k); else DP.picked.set(k, v);
+  const row = [...document.querySelectorAll('#dpList [data-dprow]')].find(r => r.dataset.dprow === k);
+  if (row) {
+    const on = DP.picked.has(k), q = row.querySelector('[data-dpq]');
+    row.classList.toggle('on', on); row.querySelector('[data-dpck]').checked = on;
+    if (q !== document.activeElement || v == null) q.value = v ?? '';
+  }
+  dpFoot();
+}
+function dpFocus() { const i = $('#devSearch'); if (i && window.matchMedia('(hover: hover)').matches) i.focus(); }
+function dpClick(t) {
+  const tw = t.closest('[data-dptw]'); if (tw) { const id = tw.dataset.dptw; DP.open.has(id) ? DP.open.delete(id) : DP.open.add(id); dpTree(dpModel(dpShelf())); return true; }
+  const op = t.closest('[data-dpopen]'); if (op) { const id = op.dataset.dpopen; DP.folder = id || null; if (id) DP.open.add(id); dpDraw(); return true; }
+  if (t.closest('[data-dpclear]')) { DP.picked.clear(); dpDraw(); dpFocus(); return true; }
+  if (t.closest('[data-dpadd]')) { dpAdd(); return true; }
+  const row = t.closest('[data-dprow]');
+  if (row && !row.classList.contains('off') && !t.closest('[data-dpq]')) { const k = row.dataset.dprow; dpPick(k, DP.picked.has(k) ? null : '1'); return true; }
+  return false;
+}
+document.addEventListener('input', e => {
+  if (e.target.id === 'devSearch') { DP.q = e.target.value; dpList(dpModel(dpShelf())); return; }
+  if (e.target.dataset.dpq != null) { const v = e.target.value = e.target.value.replace(/\D/g, '').slice(0, 2); dpPick(e.target.dataset.dpq, v || null); }
+});
+$('#addDlg').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || dlg.tab !== 'geraete' || e.target.closest('button, a')) return;
+  e.preventDefault(); if (DP.picked.size) dpAdd();
+});
+// Puts one device into the rack and returns its rack item. made: items of the same run, side/pos: where a new item goes.
+function putDev(id, side, pos, made) {
+  const d = DEVDB[id], add = (kind, o) => { const it = makeItem(kind, { ...o, side }); state.items.push(it); place(it, pos); return it; };
+  if (d.fit === 'rack') return add('device', { dev: id });
+  const into = (it, x) => { it.devs.push({ dev: id, x }); return it; };
+  const fixed = dpShelf();
+  if (fixed && shelfAccepts(fixed, d)) { const x = shelfFits(fixed, id, dlg.shelf.x) ? dlg.shelf.x : shelfFree(fixed, id); if (x != null) return into(fixed, x); }
   const ok = i => i.kind === 'shelf' && shelfAccepts(i, d) && shelfFree(i, id) != null;
   const pref = d.fit === 'bmd' ? 'bmd_urs' : d.fit === 'half' ? (kitOf(d) === 'ma' ? 'ma_kit' : 'shure_kit') : null;
-  const target = state.items.find(i => i.id === sel && ok(i)) || state.items.find(i => ok(i) && i.side === dlg.side && Math.abs(i.pos - dlg.pos) < 1e-6) || (pref && state.items.find(i => ok(i) && i.shelf === pref && i.side === dlg.side));
-  if (target) { target.devs.push({ dev: id, x: shelfFree(target, id) }); sel = target.id; closeAdd(); state.step = 2; render(); toast(`${d.n} → ${shelfOf(target).short} ${heRange(target)}`); return; }
-  insertItem('shelf', { shelf: pref || (devH(d) > HE - 4 ? 'ah_2u' : 'ah_1u'), devs: [{ dev: id, x: 0 }] });
+  const target = made.find(i => ok(i) && devH(d) <= i.he * HE - 3) || state.items.find(i => i.id === sel && ok(i)) || state.items.find(i => ok(i) && i.side === side && Math.abs(i.pos - pos) < 1e-6) || (pref && state.items.find(i => ok(i) && i.shelf === pref && i.side === side));
+  if (target) return into(target, shelfFree(target, id));
+  return add('shelf', { shelf: pref || (devH(d) > HE - 4 ? 'ah_2u' : 'ah_1u'), devs: [{ dev: id, x: 0 }] });
+}
+// next gap of the given height below from, else the first one from the top (or below everything)
+function nextFree(side, he, from) {
+  const s = sideItems(side);
+  for (let p = Math.ceil(from * 2 - 1e-6) / 2; p + he <= state.case.he + 1e-6; p += 0.5) if (!s.some(o => ovl({ pos: p, he }, o))) return p;
+  return firstFree(side, he);
+}
+// The first device goes to the chosen position (modules below move down, as for all elements), the others into the next gaps.
+function dpAdd() {
+  const list = [...DP.picked.keys()].filter(k => DEVDB[k] && DEVDB[k].fit !== 'desk').flatMap(k => Array(dpQty(k)).fill(k));
+  if (!list.length) return;
+  const side = dlg.side, made = []; let last = null, pos = dlg.pos, used = !!dlg.shelf;
+  list.forEach(k => {
+    const d = DEVDB[k], he = d.fit === 'rack' ? d.he : devH(d) > HE - 4 && d.fit === 'free' ? 2 : 1, n = state.items.length;
+    last = putDev(k, side, used ? nextFree(side, he, pos) : pos, made);
+    if (state.items.length > n) { made.push(last); used = true; pos = last.pos + last.he; }
+  });
+  sel = last.id; selSlot = null; sbxSel = null; sbxHole = null; sbxRow = 0;
+  if (view !== 'side') view = last.side;
+  DP.picked.clear(); dlg.shelf = null;
+  closeAdd(); state.step = 2; render();
+  toast(list.length > 1 ? tr('{0} Geräte hinzugefügt').replace('{0}', list.length) : `${DEVDB[list[0]].n} → ${last.kind === 'shelf' ? shelfOf(last).short + ' ' : ''}${heRange(last)} · ${sideTxt(last)}`);
 }
 function dlgClick(t) {
   if (t.closest('[data-close]')) { closeAdd(); return true; }
-  const tab = t.closest('[data-tab]'); if (tab) { dlg.tab = tab.dataset.tab; if (dlg.tab !== 'geraete') dlg.shelf = null; renderDlg(); return true; }
+  if (dlg.tab === 'geraete' && dpClick(t)) return true;
+  const tab = t.closest('[data-tab]'); if (tab) { dlg.tab = tab.dataset.tab; if (dlg.tab !== 'geraete') dlg.shelf = null; renderDlg(); dpFocus(); return true; }
   const ts = t.closest('[data-tside]'); if (ts) { dlg.side = ts.dataset.tside; dlg.pos = gapAt(dlg.side, dlg.pos) ? dlg.pos : firstFree(dlg.side, 1); renderDlg(); return true; }
   const ins = t.closest('[data-ins]'); if (ins) { insertItem(ins.dataset.ins, { he: +ins.dataset.he, variant: ins.dataset.variant, shelf: ins.dataset.shelf, dw: ins.dataset.dw, depth: ins.dataset.depth ? +ins.dataset.depth : undefined }); return true; }
   if (t.closest('[data-shall]')) { dlg.shelf = null; renderDlg(); return true; }
-  const db = t.closest('[data-insdb]'); if (db) { insertDev(db.dataset.insdb); return true; }
   const shi = t.closest('[data-insshelf]'); if (shi) { insertItem('shelf', { shelf: shi.dataset.insshelf }); return true; }
   const dv = t.closest('[data-insdev]'); if (dv) { const d = DEVICES[+dv.dataset.insdev]; insertItem('device', { ...d }); return true; }
   if (t.closest('[data-insdevown]')) { insertItem('device', { name: $('#dName').value.trim() || undefined, he: +$('#dHe').value, depth: parseNum($('#dDepth').value) ?? 250 }); return true; }
@@ -6968,16 +7203,6 @@ document.addEventListener('change', e => {
   if (shelfFits(it, it.devs[i].dev, v, i)) it.devs[i].x = v; else toast('Dort ist kein Platz');
   render();
 });
-document.addEventListener('input', e => {
-  if (e.target.id !== 'devSearch') return;
-  const q = e.target.value.trim().toLowerCase();
-  document.querySelectorAll('#dlgBody [data-devgroup]').forEach(gr => {
-    let any = false;
-    gr.querySelectorAll('.opt').forEach(o => { const sh = o.parentElement.previousElementSibling; const hit = !q || o.textContent.toLowerCase().includes(q) || (o.dataset.insdb || '').replace(/_/g, ' ').includes(q) || (sh && sh.tagName === 'H4' && sh.textContent.toLowerCase().includes(q)); o.hidden = !hit; any = any || hit; });
-    gr.querySelectorAll('h4.subh').forEach(h4 => { h4.hidden = ![...h4.nextElementSibling.children].some(o => !o.hidden); });
-    gr.hidden = !any;
-  });
-});
 
 /* ---------- Ziehen in der Ansicht ---------- */
 const stage = $('#stage');
@@ -7695,9 +7920,9 @@ LIB.init();
 (() => {
   'use strict';
   const DEF = 'https://library.stagecraft.solutions/api/v1/';
-  const FILES = { dev: 'rackmanufaktur/devices.json', view: 'rackmanufaktur/views.json', con: 'rackmanufaktur/connectors.json', sbx: 'rackmanufaktur/sysboxx.json', kg: 'rackmanufaktur/weights.json', part: 'rackmanufaktur/parts.json', wire: 'rackmanufaktur/wiring.json' };
-  const OPTIONAL = new Set(['wire']);   // wiring.json: Library states before 21.11.2026 do not have it
-  const FMT = 3;   // cache format: 2 = with parts, 3 = with wiring
+  const FILES = { dev: 'rackmanufaktur/devices.json', view: 'rackmanufaktur/views.json', con: 'rackmanufaktur/connectors.json', sbx: 'rackmanufaktur/sysboxx.json', kg: 'rackmanufaktur/weights.json', part: 'rackmanufaktur/parts.json', wire: 'rackmanufaktur/wiring.json', tree: 'rackmanufaktur/catalog.json' };
+  const OPTIONAL = new Set(['wire', 'tree']);   // Library states before 21./22.11.2026 do not have wiring.json / catalog.json
+  const FMT = 4, FMT_MIN = 3;   // cache format: 2 = with parts, 3 = with wiring, 4 = with category tree; FMT_MIN still starts the app (offline)
   const KEY = 'rackwerk-v1', URLKEY = 'rm-library-url', SRCKEY = 'rm-library-src', FNAMEKEY = 'rm-library-folder';
   const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
   const de = (ls.get('rm-lang') || (/^de\b/i.test(navigator.language || '') ? 'de' : 'en')) === 'de';
@@ -7729,7 +7954,8 @@ LIB.init();
   function catalog(d, meta) {
     if (!isObj(d.dev) || !isObj(d.view) || !isObj(d.con) || !isObj(d.con.types) || !isObj(d.con.connectors) || !isObj(d.sbx) || !isObj(d.kg) || !partsOk(d.part)) throw new Error(L('unerwartete Daten aus der Library', 'unexpected data from the library'));
     const { _source, ...sbx } = d.sbx;
-    return { fmt: FMT, ...meta, fetched: new Date().toISOString(), dev: d.dev, view: d.view, con: d.con, sbx, kg: d.kg, part: d.part, wire: isObj(d.wire) ? d.wire : null };
+    return { fmt: FMT, ...meta, fetched: new Date().toISOString(), dev: d.dev, view: d.view, con: d.con, sbx, kg: d.kg, part: d.part, wire: isObj(d.wire) ? d.wire : null,
+      tree: isObj(d.tree) && Array.isArray(d.tree.taxonomy) && isObj(d.tree.items) ? { taxonomy: d.tree.taxonomy, items: d.tree.items } : null };
   }
 
   // ---------- Source: Library API ----------
@@ -7814,8 +8040,8 @@ LIB.init();
       const opt = async path => { const t = await text(path); if (t == null) return undefined; try { return JSON.parse(t); } catch (e) { throw new Error(`${path}: ${e.message}`); } };
       const rm = exportRM(articles, { connectorTypes: await json('data/meta/connector-types.json'), sysboxxMeta: await json('data/meta/sysboxx.json'), views, rmDrawers: await json('data/meta/rackmanufaktur-drawers.json'),
         connectorFaces: await opt('data/meta/connector-faces.json'), terminations: await opt('data/meta/terminations.json'), ioFaces: await opt('data/meta/io-faces.json'),
-        models3d: await opt('data/meta/models3d.json') });
-      d = { dev: rm.devices, view: rm.views, con: rm.connectors, sbx: rm.sysboxx, kg: rm.weights, part: rm.parts, wire: rm.wiring || null };
+        models3d: await opt('data/meta/models3d.json'), taxonomy: await opt('data/taxonomy.json') });
+      d = { dev: rm.devices, view: rm.views, con: rm.connectors, sbx: rm.sysboxx, kg: rm.weights, part: rm.parts, wire: rm.wiring || null, tree: rm.catalog || null };
     } else {
       // built API in the folder (api/v1 itself or a checkout after `node scripts/build.mjs`)
       const pre = await rd.file(FILES.dev) ? '' : await rd.file('public/api/v1/' + FILES.dev) ? 'public/api/v1/' : null;
@@ -7933,7 +8159,7 @@ LIB.init();
     try { const p = JSON.parse(ls.get(KEY)); snap = p && p.lib && p.lib.con ? p.lib : null; } catch (e) {}
     if (R.mode === 'folder' && !R.folder) { const h = await kvGet('folder'); R.folder = h ? { name: h.name, handle: h } : { name: ls.get(FNAMEKEY) || '', missing: true }; }
     R.cat = await cacheGet();
-    if (R.cat && R.cat.fmt !== FMT) R.cat = null;              // older cache without parts: load again
+    if (R.cat && !(R.cat.fmt >= FMT_MIN)) R.cat = null;       // older cache without wiring: load again
     if (R.cat) { start(snap); return; }                      // cached: start now, the client checks for news
     const folder = R.mode === 'folder';
     splash(`<b>Rack Manufaktur</b><p>${folder ? L('Lese Gerätedaten aus dem Library-Ordner …', 'Reading device data from the library folder …') : L('Lade Gerätedaten aus der Stagecraft Library …', 'Loading device data from the Stagecraft Library …')}</p><small>${escH(folder ? (R.folder.name || '') : BASE)}</small>`);
