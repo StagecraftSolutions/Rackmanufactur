@@ -273,6 +273,8 @@ dialog.add.vedit[open] { margin: 12px auto auto; max-height: calc(100vh - 24px);
 .traylinex { fill: none; stroke: var(--hw-ink-dim); stroke-width: .4; stroke-dasharray: 2 2; opacity: .55; }
 .traytxtx { fill: var(--hw-ink-dim); font-family: var(--f-mono); font-size: 3.4px; letter-spacing: .3px; }
 .veil { fill: var(--hw-well); opacity: .6; }
+.item .veil { opacity: .32; }
+.item:hover .veil { opacity: .18; }
 .traytxt { fill: var(--hw-tr1); font-size: 3.6px; }
 .gapbox { fill: none; stroke: var(--hw-ink-dim); stroke-width: .5; stroke-dasharray: 2 2; }
 .freetxt { fill: var(--hw-ink-dim); font-size: 6px; text-anchor: middle; dominant-baseline: central; letter-spacing: .5px; }
@@ -536,18 +538,22 @@ button.opt:hover, .opt .chip:hover { border-color: var(--accent); }
 .wbar input { flex: 1 1 160px; }
 .chip.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .wtab td { vertical-align: top; }
-.wdraw { grid-column: 1 / -1; }
-.wsvg svg { display: block; width: 100%; max-height: 72vh; }
-.wdraw .wbar { margin-bottom: 6px; }
+.edbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 8px 14px; border-top: 1px solid var(--line); font-size: 13px; min-height: 44px; }
+.edsel { flex: 1 1 260px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; color: var(--accent); font-size: 12.5px; }
+.edsel > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stage.is3d { padding: 0; }
+.stage.is3d .w3wrap { border-radius: 0 0 var(--r) var(--r); }
+.portpop { position: absolute; z-index: 5; width: 270px; max-height: 300px; overflow: auto; display: grid; gap: 5px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 28px rgba(0, 0, 0, .28); }
+.portpop[hidden] { display: none; }
+.wcl-n { fill: #14171a; font-size: 4px; font-family: var(--f-mono); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .whide { white-space: nowrap; }
-.wselhint { color: var(--accent); }
 .wl.stub .wl-line { stroke-dasharray: 2 1.5; }
 .w3d { position: relative; }
 .w3wrap { position: relative; height: min(72vh, 680px); border-radius: 8px; overflow: hidden; background: linear-gradient(#f3f5f8, #c9d1db); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .w3wrap { background: linear-gradient(#2b3038, #14171b); } }
 :root[data-theme="dark"] .w3wrap { background: linear-gradient(#2b3038, #14171b); }
 .w3wrap canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
-.w3cube { position: absolute; top: 14px; right: 18px; width: 64px; height: 64px; }
+.w3cube { position: absolute; top: 28px; right: 28px; width: 64px; height: 64px; }
 .w3cb { position: absolute; inset: 0; transform-style: preserve-3d; }
 .w3f { position: absolute; inset: 0; display: grid; place-items: center; font: 600 10px/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; color: #39424e; background: rgba(236, 240, 245, .94); border: 1px solid #8995a3; backface-visibility: hidden; cursor: pointer; user-select: none; }
 .w3f:hover { background: #cfe0ff; color: #1d5bd0; }
@@ -892,9 +898,8 @@ dialog.add.reqdlg { width: min(680px, calc(100vw - 32px)); }
 
 <nav class="steps" aria-label="Arbeitsschritte">
   <button type="button" data-step="1"><span class="num">1</span><span class="lbl"><b>Projekt &amp; Case</b><small>Name, Rackcase wählen</small></span></button>
-  <button type="button" data-step="2"><span class="num">2</span><span class="lbl"><b>Konfigurator</b><small>Module, Zubehör, Geräte platzieren</small></span></button>
-  <button type="button" data-step="3"><span class="num">3</span><span class="lbl"><b>Verkabelung</b><small>Anschlüsse verbinden, Kabel wählen</small></span></button>
-  <button type="button" data-step="4"><span class="num">4</span><span class="lbl"><b>Übersicht</b><small>Ansichten, Module, Fertigung, Bezug</small></span></button>
+  <button type="button" data-step="2"><span class="num">2</span><span class="lbl"><b>Editor</b><small>Bestücken und verkabeln, 2D und 3D</small></span></button>
+  <button type="button" data-step="4"><span class="num">3</span><span class="lbl"><b>Übersicht</b><small>Ansichten, Module, Fertigung, Bezug</small></span></button>
 </nav>
 
 <!-- Stufe 1: Projekt & Case -->
@@ -945,10 +950,10 @@ dialog.add.reqdlg { width: min(680px, calc(100vw - 32px)); }
       </section>
     </div>
   </div>
-  <div class="stepnav"><span></span><button type="button" class="btn primary lg" data-goto="2">Weiter zum Konfigurator →</button></div>
+  <div class="stepnav"><span></span><button type="button" class="btn primary lg" data-goto="2">Weiter zum Editor →</button></div>
 </div>
 
-<!-- Stufe 2: Konfigurator -->
+<!-- Stufe 2: Editor (Bestückung und Verkabelung in einer Ansicht: vorn, hinten, Seite, 3D) -->
 <div class="step" data-step="2">
   <main class="grid">
     <div class="col">
@@ -961,7 +966,7 @@ dialog.add.reqdlg { width: min(680px, calc(100vw - 32px)); }
             <button type="button" class="btn" data-open="geraete">Geräte</button>
             <button type="button" class="btn" data-open="eigene">Eigene Elemente</button>
           </div>
-          <p class="hint">Oder in der Vorder- bzw. Rückansicht mit der Maus über eine freie Stelle fahren und auf <b>+</b> klicken. Module per Ziehen verschieben.</p>
+          <p class="hint">Oder in einer der Ansichten auf eine freie Stelle im Rack klicken. Module per Ziehen verschieben, in 3D vorher anklicken.</p>
         </div>
       </section>
       <section class="card">
@@ -977,14 +982,21 @@ dialog.add.reqdlg { width: min(680px, calc(100vw - 32px)); }
     <div class="col">
       <section class="card stage-card">
         <header>
-          <h2>Live-Ansicht</h2>
+          <h2>Rack</h2>
           <div class="tabs" role="group" aria-label="Ansicht">
-            <button type="button" id="tabFront" aria-pressed="true">Vorderansicht</button>
-            <button type="button" id="tabSide" aria-pressed="false">Seitenansicht</button>
-            <button type="button" id="tabRear" aria-pressed="false">Rückansicht</button>
+            <button type="button" data-view="front" aria-pressed="true">Vorn</button>
+            <button type="button" data-view="rear" aria-pressed="false">Hinten</button>
+            <button type="button" data-view="side" aria-pressed="false">Seite</button>
+            <button type="button" data-view="3d" aria-pressed="false">3D</button>
           </div>
         </header>
+        <div class="edbar">
+          <label class="check"><input type="checkbox" id="wshow" checked> Anschlüsse und Kabel</label>
+          <label class="check" id="whideBox"><input type="checkbox" id="whide"> Vordere Ebene ausblenden</label>
+          <div class="edsel" id="edSel" role="status"></div>
+        </div>
         <div class="stage" id="stage"></div>
+        <div class="portpop" id="portPop" role="group" aria-label="Anschluss wählen" hidden></div>
         <div class="warns" id="warns"></div>
         <div class="stage-foot">
           <span class="legend"><span class="sw" style="background:var(--hw-tr1)"></span>powerCON TRUE1 / Rackwanne</span>
@@ -1003,13 +1015,8 @@ dialog.add.reqdlg { width: min(680px, calc(100vw - 32px)); }
       </section>
     </div>
   </main>
-  <div class="stepnav"><button type="button" class="btn lg" data-goto="1">← Projekt &amp; Case</button><button type="button" class="btn primary lg" data-goto="3">Weiter: Verkabelung →</button></div>
-</div>
-
-<!-- Stufe 3: Verkabelung -->
-<div class="step" data-step="3">
   <div class="s3w" id="wiring"></div>
-  <div class="stepnav"><button type="button" class="btn lg" data-goto="2">← Konfigurator</button><button type="button" class="btn primary lg" data-goto="4">Weiter: Übersicht →</button></div>
+  <div class="stepnav"><button type="button" class="btn lg" data-goto="1">← Projekt &amp; Case</button><button type="button" class="btn primary lg" data-goto="4">Weiter: Übersicht →</button></div>
 </div>
 
 <!-- Stufe 4: Übersicht – alles zum Nachbauen: Ansichten, Module nach Blenden, Case, Geräte, Kabel, Bezug, Fertigung -->
@@ -1069,7 +1076,7 @@ dialog.add.reqdlg { width: min(680px, calc(100vw - 32px)); }
     <div class="body"><p class="hint">„Warenkorb“ = Preis aus deiner Liste. „Webpreis 11/2026“ = Händlerpreis aus der Recherche; vor der Bestellung prüfen. Art.-Nr., Lieferant und leere Preise kannst du direkt eintragen, sie bleiben in diesem Browser gespeichert.</p></div>
   </details>
   <details class="card ovmore" id="cableCard">
-    <summary><h2>Kabelliste</h2><span class="eyebrow">alle Verbindungen aus Schritt 3</span></summary>
+    <summary><h2>Kabelliste</h2><span class="eyebrow">alle Verbindungen aus dem Editor</span></summary>
     <div class="cardacts"><button type="button" class="btn sm" id="copyCables">Als Tabelle kopieren</button><button type="button" class="btn sm" id="csvCables">CSV</button></div>
     <div class="tablewrap"><table class="wtab" id="cables"></table></div>
     <div class="body"><p class="hint" id="cablesHint"></p></div>
@@ -1078,7 +1085,7 @@ dialog.add.reqdlg { width: min(680px, calc(100vw - 32px)); }
     <summary><h2>Geräte &amp; Anschlüsse</h2><span class="eyebrow">Ein- und Ausgänge, Links</span></summary>
     <div class="body devwrap" id="devlist"></div>
   </details>
-  <div class="stepnav"><button type="button" class="btn lg" data-goto="3">← Verkabelung</button><span></span></div>
+  <div class="stepnav"><button type="button" class="btn lg" data-goto="2">← Editor</button><span></span></div>
 </div>
 
 <footer class="site-foot no-print">
@@ -3431,7 +3438,8 @@ function normalize(s) {
   if (CASES[c.type].rear === 'std') c.rear = true;
   s.project = s.project || { name: c.name || '', client: '', note: '' };
   if ((s.v || 1) < 6 && s.step === 3) s.step = 4;   // v6: new step 3 "Verkabelung", order & build is step 4
-  s.step = [1, 2, 3, 4].includes(s.step) ? s.step : 2;
+  if (s.step === 3) s.step = 2;   // wiring is part of the editor (step 2) now; the overview keeps the number 4
+  s.step = [1, 2, 4].includes(s.step) ? s.step : 2;
   s.req = { assemble: !!(s.req && s.req.assemble), wire: !!(s.req && s.req.wire) };   // Rack-Leistungen für die Anfrage
   s.wires = (Array.isArray(s.wires) ? s.wires : []).filter(w => w && typeof w.a === 'string' && typeof w.b === 'string' && w.a !== w.b)
     .map(w => ({ id: w.id || uid(), a: w.a, b: w.b, cable: typeof w.cable === 'string' ? w.cable : '', len: +w.len > 0 ? +w.len : null, label: String(w.label || '') }));
@@ -3503,7 +3511,8 @@ let state = load() || Object.assign(example(), { example: true });
 if (!state.id) { state.id = uid() + uid(); state.created = state.updated = new Date().toISOString(); }
 let sel = state.items[0]?.id ?? null;
 let selSlot = null;
-let view = 'front';
+let view = 'front';   // 'front' | 'rear' | 'side' | '3d'
+const lookAt = side => { if (view === 'front' || view === 'rear') view = side; };   // side view and 3D show both rails, stay there
 
 /* ---------- Ableitungen ---------- */
 const ovl = (a, b) => a.pos < b.pos + b.he - 1e-6 && b.pos < a.pos + a.he - 1e-6;
@@ -4279,11 +4288,15 @@ function rackSVG(L, mode, opt = {}) {   // mode: 'front' | 'rear' · opt.sfx: ei
     sideItems(own).forEach(it => { s += behindSVG(it, xL, mode === 'front' ? 'VORN: ' : 'HINTEN: '); });
     s += '</g>';
   } else {
-  s += '<g class="other" pointer-events="none" aria-hidden="true">';
+  const live = mode === 'rear' && !opt.still;   // front-mounted modules can be selected and moved from behind
+  s += `<g class="other"${live ? '' : ' pointer-events="none" aria-hidden="true"'}>`;
   if (mode === 'front') sideItems('rear').forEach(it => { s += behindSVG(it, xL, 'HINTEN: '); });
   else {
-    sideItems('front').forEach(it => { s += backSVG(it, xL, W); });
-    if (sideItems('front').length) s += `<rect x="${xL}" y="${CW}" width="${W19}" height="${rows * HE}" class="veil"/>`;
+    sideItems('front').forEach(it => {
+      const b = backSVG(it, xL, W), y = CW + it.pos * HE;
+      s += live ? `<g class="item dr" data-id="${it.id}">${b}<rect x="${xL}" y="${y}" width="${W19}" height="${it.he * HE}" class="veil"/>${it.id === keepSel ? `<rect x="${xL + 1}" y="${y + 1}" width="${W19 - 2}" height="${it.he * HE - 2}" class="selbox"/>` : ''}<title>${esc(title(it))} · ${heRange(it)} · vorn montiert</title></g>` : b;
+    });
+    if (!live && sideItems('front').length) s += `<rect x="${xL}" y="${CW}" width="${W19}" height="${rows * HE}" class="veil" pointer-events="none"/>`;
   }
   s += '</g>';
   }
@@ -4307,7 +4320,9 @@ function rackSVG(L, mode, opt = {}) {   // mode: 'front' | 'rear' · opt.sfx: ei
     for (let p = 0; p + 0.5 <= he + 1e-6; p += 0.5) {
       if (mine.some(o => ovl({ pos: p, he: 0.5 }, o))) continue;
       const y = CW + p * HE, cy = y + HE / 4;
-      s += `<g class="free" data-free="${p}"><rect x="${xL}" y="${y}" width="${W19}" height="${HE / 2}" class="freehit"/><g class="plus" pointer-events="none"><circle cx="${W / 2}" cy="${cy}" r="7"/><path d="M${W / 2 - 3.5} ${cy}h7M${W / 2} ${cy - 3.5}v7"/></g><title>Hier einsetzen: ${mode === 'front' ? 'vorn' : 'hinten'}, HE ${fmtN(p + 1)}</title></g>`;
+      // a front-mounted module is visible here: only the rear rails take new modules, the area in between selects it
+      const behind = mode === 'rear' && sideItems('front').some(o => ovl({ pos: p, he: 0.5 }, o)), px = behind ? xL + EAR / 2 : W / 2;
+      s += `<g class="free" data-free="${p}">${behind ? [xL, xL + W19 - EAR].map(x => `<rect x="${x}" y="${y}" width="${EAR}" height="${HE / 2}" class="freehit"/>`).join('') : `<rect x="${xL}" y="${y}" width="${W19}" height="${HE / 2}" class="freehit"/>`}<g class="plus" pointer-events="none"><circle cx="${px}" cy="${cy}" r="7"/><path d="M${px - 3.5} ${cy}h7M${px} ${cy - 3.5}v7"/></g><title>Hier einsetzen: ${mode === 'front' ? 'vorn' : 'hinten'}, HE ${fmtN(p + 1)}</title></g>`;
     }
   }
   if (L.maxEnd > he) {
@@ -4335,16 +4350,27 @@ function sideLabelY() {
   });
   return out;
 }
-function sideSVG(L) {
+const SIDE_PAD = 14;   // room for the + in front of the front rail
+const sideX0 = () => CW + 6 + SIDE_PAD - Math.min(0, ...state.items.map(it => span(it)[0]));   // x of the front rail in the side view
+function sideSVG(L, still) {
   const c = state.case, he = c.he, rows = Math.max(he, L.maxEnd), D = +c.depth || 0;
   const maxD = Math.max(D, ...state.items.map(it => span(it)[1]));
   const minD = Math.min(0, ...state.items.map(it => span(it)[0]));
-  const X0 = CW + 6 - minD, W = X0 + maxD + CW + 20, caseH = he * HE + CW * 2, H = rows * HE + CW * 2 + 26;
+  const X0 = CW + 6 - minD + SIDE_PAD, W = X0 + maxD + CW + 20, caseH = he * HE + CW * 2, H = rows * HE + CW * 2 + 26;
   let s = `<svg class="side" viewBox="0 0 ${W} ${H}" role="img" aria-label="Seitenansicht mit Einbautiefen und Kollisionen">`;
-  s += `<rect x="${X0 - CW - 6}" y="0" width="${D + CW * 2 + 6}" height="${caseH}" rx="5" class="case"/>`;
+  s += `<rect x="${X0 - CW - 6 - SIDE_PAD}" y="0" width="${D + CW * 2 + 6 + SIDE_PAD}" height="${caseH}" rx="5" class="case"/>`;
   s += `<rect x="${X0}" y="${CW}" width="${D}" height="${he * HE}" class="well"/>`;
   s += `<rect x="${X0}" y="${CW}" width="3" height="${he * HE}" class="rail"/>`;
   if (c.rear) s += `<rect x="${X0 + c.railRear - 1.5}" y="${CW}" width="3" height="${he * HE}" class="rail"/>`;
+  if (!still) ['front', 'rear'].forEach(side => {
+    if (side === 'rear' && !c.rear) return;
+    const x = side === 'front' ? X0 - 15 : X0 + c.railRear + 2, cx = x + 6.5;
+    for (let p = 0; p + 0.5 <= he + 1e-6; p += 0.5) {
+      if (sideItems(side).some(o => ovl({ pos: p, he: 0.5 }, o))) continue;
+      const y = CW + p * HE, cy = y + HE / 4;
+      s += `<g class="free" data-free="${p}" data-fside="${side}"><rect x="${x}" y="${y}" width="13" height="${HE / 2}" class="freehit"/><g class="plus" pointer-events="none"><circle cx="${cx}" cy="${cy}" r="5.5"/><path d="M${cx - 3} ${cy}h6M${cx} ${cy - 3}v6"/></g><title>Hier einsetzen: ${side === 'front' ? 'vorn' : 'hinten'}, HE ${fmtN(p + 1)}</title></g>`;
+    }
+  });
   const labY = sideLabelY();
   state.items.forEach(it => {
     const y = CW + it.pos * HE + .4, h = it.he * HE - .8, d = itemDepth(it), [a, b] = span(it), rear = it.side === 'rear', ly = labY.get(it.id) ?? y + h / 2;
@@ -4799,7 +4825,7 @@ function notesBase() {   // Arbeitsschritte je Element (ph = Phase); notesData()
   const wr = wireRows();
   if (wr.length) {
     const bad = wr.filter(r => r.broken || r.ck.st === 'bad');
-    if (bad.length) out.push({ ph: 'wire',  drill: true, h: 'Verkabelung prüfen', t: 'Diese Verbindungen passen nicht oder verweisen auf entfernte Anschlüsse – in Schritt 3 korrigieren, sie stehen nicht in der Stückliste.',
+    if (bad.length) out.push({ ph: 'wire',  drill: true, h: 'Verkabelung prüfen', t: 'Diese Verbindungen passen nicht oder verweisen auf entfernte Anschlüsse – im Editor korrigieren, sie stehen nicht in der Stückliste.',
       map: bad.map(r => r.broken ? `${r.no}: ${tr('Anschluss fehlt')}` : `${r.no}: ${wireEndTxt(r.A)} → ${wireEndTxt(r.B)} – ${r.ck.msg}`).join(' · ') });
     const by = new Map();
     wr.filter(r => !r.broken && r.ck.st !== 'bad' && !r.cable).forEach(r => [[r.A, r.B], [r.B, r.A]].forEach(([P, O]) => {
@@ -4877,7 +4903,7 @@ function renderOverview(L) {
       ${rear ? `<figure><div class="mini">${stillSVG(L, 'rear', 'or')}</div><figcaption>Rückansicht (seitenverkehrt)</figcaption></figure>` : ''}
       <figure><div class="mini">${stillSVG(L, 'side', 'os')}</div><figcaption>Seitenansicht mit Einbautiefen</figcaption></figure>
     </div>
-    <p class="hint">Die 3D-Ansicht mit verlegten Kabeln steht in Schritt 3 (Verkabelung).</p>`;
+    <p class="hint">Die 3D-Ansicht mit verlegten Kabeln steht im Editor (Ansicht 3D).</p>`;
   renderOvModules(L, rows); renderOvCase(rows); renderOvDevices(rows); renderOvSmall(rows); renderOvRequest();
 }
 function renderOvModules(L, rows) {
@@ -4924,7 +4950,7 @@ function renderOvDevices(rows) {
 }
 function renderOvSmall(rows) {
   const w = rowsOf(rows, 'wire'), s = rowsOf(rows, 'small'), n = state.wires.length;
-  $('#ovSmall').innerHTML = (w ? `<p class="ovsub">Kabel und Kabelstecker</p><ul class="ovlist">${w}</ul>` : `<p class="hint">${n ? 'Kabel ohne Stücklistenposition.' : 'Noch keine Verbindungen – in Schritt 3 verkabeln.'}</p>`)
+  $('#ovSmall').innerHTML = (w ? `<p class="ovsub">Kabel und Kabelstecker</p><ul class="ovlist">${w}</ul>` : `<p class="hint">${n ? 'Kabel ohne Stücklistenposition.' : 'Noch keine Verbindungen – im Editor verkabeln.'}</p>`)
     + (s ? `<p class="ovsub">Kleinmaterial</p><ul class="ovlist">${s}</ul>` : '')
     + (n ? `<p class="hint">${n} Verbindung${n > 1 ? 'en' : ''} – Details in der Kabelliste unten.</p>` : '');
 }
@@ -4936,7 +4962,7 @@ function renderOvRequest() {
     : '<p class="hint">Noch nichts angefragt. Bei einer Blende „Bausatz anfragen“ oder „Montiert anfragen“ wählen, bei einem Gerät „Anfragen“ – oder unten eine Rack-Leistung.</p>';
   $('#ovRequest').innerHTML = list + `<p class="ovsub">Rack-Leistungen</p>
     <label class="check"><input type="checkbox" data-reqsvc="assemble" ${r.assemble ? 'checked' : ''}> Rack montieren <small style="color:var(--muted)">· Module und Geräte ins Case einbauen</small></label>
-    <label class="check"><input type="checkbox" data-reqsvc="wire" ${r.wire ? 'checked' : ''}> Rack verkabeln <small style="color:var(--muted)">· laut Kabelliste aus Schritt 3</small></label>
+    <label class="check"><input type="checkbox" data-reqsvc="wire" ${r.wire ? 'checked' : ''}> Rack verkabeln <small style="color:var(--muted)">· laut Kabelliste</small></label>
     <div class="ovacts"><button type="button" class="btn primary" data-reqact="open" ${reqWanted() ? '' : 'disabled'}>Anfrage senden …</button></div>
     <p class="hint">Preis auf Anfrage, unverbindlich. Vor dem Senden siehst du, welche Daten übertragen werden; deine Kontaktdaten gibst du erst auf der Bestellseite ein.</p>`;
 }
@@ -5062,17 +5088,48 @@ function renderNotes() {
   $('#labelPdfAll').disabled = !state.items.some(i => i.kind === 'label');
 }
 const HINTS = {
-  front: 'Module der Vorderseite per Ziehen verschieben. Gestrichelt: hinten montierte Module (zum Bearbeiten in die Rückansicht wechseln).',
-  rear: 'Von hinten gesehen, seitenverkehrt. Hinten montierte Module per Ziehen verschieben; vorne montierte sind abgedunkelt und zeigen ihre Rückseite (bearbeiten in der Vorderansicht).',
-  side: 'Front links. Rot = Kollision zwischen vorn und hinten montierten Modulen. Alle Module per Ziehen verschiebbar.',
+  front: 'Freie Stelle anklicken fügt ein, Ziehen verschiebt, zwei Punkte antippen verbindet. Gestrichelt: hinten montierte Module.',
+  rear: 'Von hinten gesehen, seitenverkehrt. Auch vorn montierte Module (abgedunkelt) lassen sich ziehen. Neue Module hinten: an den Schienen auf + klicken.',
+  side: 'Front links. Rot = Kollision zwischen vorn und hinten montierten Modulen. Punkte mit Zahl fassen mehrere Anschlüsse zusammen.',
+  '3d': 'Modul anklicken, dann ziehen: hoch und runter, von der Seite gesehen auch zwischen vorderer und hinterer Schiene. Freie Stelle anklicken fügt ein, zwei Punkte antippen verbindet. Neben dem Rack ziehen dreht, rechts ziehen verschiebt, Mausrad zoomt.',
 };
-function renderStage(L) {
-  $('#stage').innerHTML = view === 'side' ? sideSVG(L) : rackSVG(L, view);
-  $('#stageHint').textContent = HINTS[view];
-  $('#tabFront').setAttribute('aria-pressed', view === 'front');
-  $('#tabRear').setAttribute('aria-pressed', view === 'rear');
-  $('#tabSide').setAttribute('aria-pressed', view === 'side');
+/* ---------- Editor stage: one view for fitting and wiring ----------
+   All four views offer the same actions: add into a free slot, move a module, connect two ports. The 2D views draw the
+   ports and cables on top of the rack (wireOverlay), 3D uses RACK3 on top of the generic viewer (v3Events). */
+let WSHOW = true;   // ports and cables visible
+const hasWireData = () => !!(WIRE.ioFaces && WIRE.faces);
+function wireCtx() {
+  state.wires = state.wires || [];   // new projects start without a list
+  const groups = hasWireData() ? wireEnds() : [], idx = new Map(), used = new Map();
+  groups.forEach(g => g.ports.forEach(p => idx.set(p.key, p)));
+  state.wires.forEach(w => { used.set(w.a, w); used.set(w.b, w); });
+  if (WSEL && !idx.has(WSEL)) WSEL = null;
+  if (WHI && !state.wires.some(w => w.id === WHI)) WHI = null;
+  return { groups, idx, used };
 }
+function renderStage(L) {
+  const st = $('#stage'), ctx = wireCtx(), flat = view === 'front' || view === 'rear', inner = flat && WHIDE;
+  st.classList.toggle('is3d', view === '3d');
+  $('#portPop').hidden = true;
+  if (view === '3d') {
+    if (!$('#w3d')) st.innerHTML = '<div id="w3d" class="w3d"></div>';
+    w3Mount(ctx.groups, ctx.idx, ctx.used);
+  } else {
+    const svg = view === 'side' ? sideSVG(L) : rackSVG(L, view, { inner });
+    st.innerHTML = WSHOW && !sbxEditing() ? svg.slice(0, -6) + wireOverlay(ctx) + '</svg>' : svg;
+  }
+  $('#stageHint').textContent = inner ? 'Vordere Ebene ausgeblendet: Rückseiten der gegenüberliegenden Module, zum Verkabeln. Zum Verschieben wieder einblenden.' : HINTS[view];
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
+  $('#wshow').checked = WSHOW; $('#whide').checked = WHIDE; $('#whideBox').hidden = !flat;
+  renderEdSel(ctx);
+}
+// Line above the stage: port waiting for its partner, or the highlighted cable
+function renderEdSel({ idx }) {
+  const P = WSEL && idx.get(WSEL), i = state.wires.findIndex(w => w.id === WHI), w = state.wires[i], A = w && idx.get(w.a), B = w && idx.get(w.b);
+  $('#edSel').innerHTML = P ? `<span title="${esc(wireEndTxt(P))}">Gewählt: <b>${esc(wireEndTxt(P))}</b></span> <span>Zweiten Anschluss antippen</span><button type="button" class="btn sm" data-edact="cancel">Abbrechen</button>`
+    : A && B ? `<span title="${esc(wireEndTxt(A) + ' → ' + wireEndTxt(B))}">Kabel ${i + 1}: <b>${esc(wireEndTxt(A))} → ${esc(wireEndTxt(B))}</b></span><button type="button" class="btn sm danger" data-edact="wdel">Kabel löschen</button>` : '';
+}
+function renderWire() { renderStage(layout()); renderWiring(); }
 function renderSummary(L, B) {
   if (!$('#summary')) return;   // Leiste oben entfällt, dort steht die Projektverwaltung
   const he = state.case.he, over = L.maxEnd > he, coll = collisions().length;
@@ -5333,23 +5390,26 @@ function wirePoints(groups) {
 }
 const W_LCOL = { ok: '#3ddc84', make: '#f0a050', warn: '#f0a050', bad: '#ff5a4f' };
 let WHI = null;   // hervorgehobene Verbindung (id)
-// Vorder- und Rückansicht in einer Zeichnung (nebeneinander, schmal untereinander), Kabel darüber
-// eine Rackansicht, umschaltbar (WVIEW): Vorderansicht, Seitenansicht oder Rückansicht (seitenverkehrt). Ein gewählter
-// Anschluss bleibt beim Umschalten gewählt – so lässt sich eine Verbindung in der anderen Ansicht abschließen.
-let WVIEW = 'r';
-function wireDrawing(groups, idx, used) {
-  const L = layout();
-  if (WVIEW === 's') return sideSVG(L);
-  if (WVIEW === '3d') return '<div id="w3d" class="w3d"></div>';
-  const pts = wirePoints(groups), keep = sel; sel = null;
-  const svg = rackSVG(L, WVIEW === 'f' ? 'front' : 'rear', { sfx: 'w', still: true, inner: WHIDE }); sel = keep;
-  const here = p => p && p.v === WVIEW;
+// Ports and cables on top of the current 2D view. A selected port stays selected when the view changes, so a connection
+// can be finished in another view. Side view: ports in one line of sight share a dot with a number (list on click).
+function wireOverlay({ groups, idx, used }) {
+  const f = v => v.toFixed(1), side = view === 'side', me = view === 'front' ? 'f' : 'r', pts = new Map(), dots = [];
+  if (side) {
+    const X0 = sideX0(), cl = new Map();
+    w3Model(groups).ports.forEach(p => {
+      const id = `${p.P.item.id}|${Math.round(p.z / 16)}|${Math.round(p.y / 9)}`, c = cl.get(id) || { x: 0, y: 0, keys: [], vis: true };
+      if (!cl.has(id)) { cl.set(id, c); dots.push(c); }
+      c.keys.push(p.key); c.x += X0 + p.z; c.y += p.y; pts.set(p.key, c);
+    });
+    dots.forEach(c => { c.x /= c.keys.length; c.y /= c.keys.length; });
+  } else wirePoints(groups).forEach((p, key) => { pts.set(key, p); if (p.v === me) dots.push({ ...p, keys: [key] }); });
+  const here = p => side || p.v === me;
   let g = '<g class="wlines">';
-  // Kabel zuerst, Punkte darüber. Liegt ein Ende in der anderen Ansicht, nur ein kurzes gestricheltes Stück mit Nummer.
+  // cables first, dots on top; an end in the opposite view is drawn as a short dashed stub with the number
   state.wires.forEach((w, i) => {
     const a0 = pts.get(w.a), b0 = pts.get(w.b), A = idx.get(w.a), B = idx.get(w.b); if (!a0 || !b0 || !A || !B) return;
     if (!here(a0) && !here(b0)) return;
-    const st = wireCheck(A, B).st, on = WHI === w.id, f = v => v.toFixed(1);
+    const st = wireCheck(A, B).st, on = WHI === w.id;
     const tip = `${i + 1}${w.label ? ' „' + w.label + '“' : ''}: ${wireEndTxt(A)} → ${wireEndTxt(B)}`;
     let dpath, mx, my, stub = '';
     if (here(a0) && here(b0)) {
@@ -5365,12 +5425,13 @@ function wireDrawing(groups, idx, used) {
       + `<path d="${dpath}" class="wl-halo"/><path d="${dpath}" class="wl-line" style="stroke:${W_LCOL[st]}"/><path d="${dpath}" class="wl-hit"/>`
       + `<circle cx="${f(mx)}" cy="${f(my)}" r="4.2" class="wl-tag" style="stroke:${W_LCOL[st]}"/><text x="${f(mx)}" y="${f(my)}" class="wl-no">${i + 1}</text></g>`;
   });
-  pts.forEach((p, key) => {
-    if (!here(p)) return;
-    const cls = key === WSEL ? ' on' : used.has(key) ? ' used' : '', Q = idx.get(key); if (!Q) return;
-    g += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${key === WSEL ? 3.4 : 2.3}" class="wdot${cls}${p.vis ? '' : ' hid'}${p.ghost ? ' ghost' : ''}" data-wport="${esc(key)}"><title>${esc(`${Q.owner} · ${Q.lbl} · ${sideName(Q.mate)}${p.vis ? '' : ' · ' + tr('verdeckt – zum Verbinden die vordere Ebene ausblenden')}`)}</title></circle>`;
+  dots.forEach(p => {
+    const Q = idx.get(p.keys[0]); if (!Q) return;
+    const many = p.keys.length > 1, on = p.keys.includes(WSEL), cls = on ? ' on' : p.keys.every(k => used.has(k)) ? ' used' : '';
+    const tip = many ? `${Q.owner} · ${p.keys.length} ${tr('Anschlüsse')}` : `${Q.owner} · ${Q.lbl} · ${sideName(Q.mate)}${p.vis ? '' : ' · ' + tr('verdeckt – zum Verbinden die vordere Ebene ausblenden')}`;
+    g += `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${many ? 3.6 : on ? 3.4 : 2.3}" class="wdot${cls}${p.vis ? '' : ' hid'}${p.ghost ? ' ghost' : ''}" ${many ? `data-wmany="${esc(p.keys.join('|'))}"` : `data-wport="${esc(p.keys[0])}"`}><title>${esc(tip)}</title></circle>${many ? `<text x="${f(p.x)}" y="${f(p.y)}" class="wcl-n">${p.keys.length}</text>` : ''}`;
   });
-  return svg.slice(0, -6) + g + '</g></svg>';
+  return g + '</g>';
 }
 /* ---------- Verkabelung 3D: Rack aus Vorder-/Rückansicht und Einbautiefe, Kabelwege kollisionsfrei geroutet ----------
    Modell in mm: x/y wie in der Vorderansicht (inkl. Casewand CW), z = Tiefe ab Frontschiene (nach hinten positiv).
@@ -5693,7 +5754,7 @@ function w3Mount(groups, idx, used) {
   W3.ctx = { groups, idx, used };
   loadThree().then(THREE => {
     if (!W3.r) { if (!w3Init(THREE)) { host.innerHTML = '<p class="hint">3D-Ansicht nicht möglich: WebGL ist in diesem Browser nicht verfügbar.</p>'; return; } }
-    host.appendChild(W3.wrap); w3Resize();
+    if (W3.wrap.parentNode !== host) { host.appendChild(W3.wrap); w3Resize(); }
     const sg = w3Sig(), sw = w3SigW();
     if (sg !== W3.sigGeo) { W3.sigGeo = sg; W3.sigW = ''; w3Build(THREE, groups); }
     else w3Ports(THREE);
@@ -5727,8 +5788,13 @@ const w3X = x => x - W_RV / 2;
 function w3Build(THREE, groups) {
   const M = W3.model = w3Model(groups), S = W3.scene, Yb = M.yBot + CW;
   const Y = y => Yb - y;
-  [W3.gItems, W3.gCase].forEach(g => { if (g) { S.remove(g); g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } });
+  const drop = g => { if (g) { S.remove(g); g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } };
+  drop(W3.gCase);
+  // the model shown so far stays on screen until the new one has its textures (no flash while editing)
+  if (W3.gItems && W3.gItems.visible) { drop(W3.gOld); W3.gOld = W3.gItems; } else drop(W3.gItems);
   const gI = W3.gItems = new THREE.Group(), gC = W3.gCase = new THREE.Group();
+  gI.visible = !W3.gOld;
+  const show = () => { gI.visible = true; drop(W3.gOld); W3.gOld = null; };
   const side = new THREE.MeshLambertMaterial({ color: 0x3b4048 }), sideL = new THREE.MeshLambertMaterial({ color: 0x8d949d });
   const edgeM = new THREE.LineBasicMaterial({ color: 0x15181c, transparent: true, opacity: .55 });
   // Kollisionen (Seitenansicht) und Überstand über Front/Rückwand rot
@@ -5747,7 +5813,7 @@ function w3Build(THREE, groups) {
     const mats = [0, 1, 2, 3, 4, 5].map(() => b.plain ? sideL : body && hot.has(b.id) ? hotM : realItem(b.it) ? bodyM(b.it) : side);
     const m = new THREE.Mesh(geo, mats); m.position.set(w3X((b.x0 + b.x1) / 2), Y((b.y0 + b.y1) / 2), -(b.z0 + b.z1) / 2);
     m.userData = { item: b.id }; gI.add(m);
-    const ed = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeM); ed.position.copy(m.position); gI.add(ed);
+    const ed = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeM); ed.position.copy(m.position); ed.userData = { item: b.id }; gI.add(ed);
     if (b.tex) {
       const rear = b.it.side === 'rear', fo = rear ? 5 : 4, fb = rear ? 4 : 5;   // BoxGeometry: 4 = +Z (vorn), 5 = −Z (hinten)
       if (b.tex.o) faces.push([m, fo, ...b.tex.o]);
@@ -5806,8 +5872,8 @@ function w3Build(THREE, groups) {
       m.material[fi] = new THREE.MeshLambertMaterial({ map: t });
     });
     Object.values(base).forEach(t => W3.tex.push(t));
-    W3.busy = false; w3Busy(''); w3Draw();
-  }).catch(() => { W3.busy = false; w3Busy(''); });
+    show(); W3.busy = false; w3Busy(''); w3Draw();
+  }).catch(() => { if (seq !== W3.build) return; show(); W3.busy = false; w3Busy(''); w3Draw(); });
 }
 function w3Busy(t) { const b = W3.wrap && W3.wrap.querySelector('.w3busy'); if (b) { b.hidden = !t; b.textContent = t ? tr(t) : ''; } }
 const w3P = (THREE, x, y, z) => new THREE.Vector3(w3X(x), W3.model.yBot + CW - y, -z);
@@ -5850,7 +5916,7 @@ async function w3Cables(THREE) {
   w3Busy(''); w3Paint();
   const bad = [...W3.len.values()].filter(x => !x.ok).length;
   if (bad) toast(`${bad} Kabel ohne kollisionsfreien Weg (rot gestrichelt) – Anschluss eingebaut (Kollision?) oder kein Durchgang: Bürstenblende oder freie HE vorsehen`);
-  const el = $('#wiring'); if (el && state.step === 3) el.querySelectorAll('[data-w3len]').forEach(s => { const L2 = W3.len.get(s.dataset.w3len); if (L2 && L2.ok) s.textContent = tr(`Kabelweg 3D ${fmtN(Math.round(L2.m * 100) / 100)} m`); });
+  const el = $('#wiring'); if (el && state.step === 2) el.querySelectorAll('[data-w3len]').forEach(s => { const L2 = W3.len.get(s.dataset.w3len); if (L2 && L2.ok) s.textContent = tr(`Kabelweg 3D ${fmtN(Math.round(L2.m * 100) / 100)} m`); });
 }
 // gerade Abschnitte zusammenfassen
 function w3Simplify(p) {
@@ -5882,6 +5948,8 @@ function w3Curve(THREE, P) {
 // Farben/Hervorhebung nach Auswahl (WSEL), Verbindungen (used) und hervorgehobenem Kabel (WHI)
 function w3Paint() {
   if (!W3.r || !W3.ctx) return;
+  if (W3.gPorts) W3.gPorts.visible = WSHOW; if (W3.gCables) W3.gCables.visible = WSHOW;
+  RACK3.mark();
   const { idx, used } = W3.ctx, S = WSEL && idx.get(WSEL);
   W3.ports.forEach(m => {
     const k = m.userData.port, P = idx.get(k); let col = 0xd8dde3, sc = 1, op = 1;
@@ -5907,7 +5975,7 @@ function w3Draw() {
 function w3View(v, instant) {
   const M = W3.model; if (!M) return;
   const H = M.yBot - M.yTop + 2 * CW, D = M.zMax - M.zMin;
-  const fitR = Math.max(W_RV, H, D) * 1.9;
+  const fitR = Math.hypot(W_RV, H, D) / 2 / Math.sin(W3.cam.fov * Math.PI / 360) / Math.min(1, W3.cam.aspect) * .8;
   const to = { f: [0, Math.PI / 2], b: [Math.PI, Math.PI / 2], r: [Math.PI / 2, Math.PI / 2], l: [-Math.PI / 2, Math.PI / 2], t: [0, .0001], u: [0, Math.PI - .0001], home: [.55, 1.05], fit: [W3.sph.th, W3.sph.ph] }[v];
   if (!to) return;
   W3.tgt.set(0, H / 2, -M.D / 2);
@@ -5919,59 +5987,154 @@ function w3View(v, instant) {
     W3.sph.th = st.th + dth * e2; W3.sph.ph = st.ph + (end.ph - st.ph) * e2; W3.sph.r = st.r + (end.r - st.r) * e2; w3Draw(); if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
-function w3Events(THREE) {
-  const el = W3.r.domElement, wrap = W3.wrap, ray = new THREE.Raycaster(), tip = wrap.querySelector('.w3tip');
-  let drag = null;
+/* ---------- 3D viewer: generic navigation and direct manipulation ----------
+   v3Events knows nothing about racks. It turns the camera (V.sph around V.tgt), casts the pointer ray and asks an adapter:
+     pick(ray, e) → hit { t, … } | null   what is under the pointer
+     tip(hit) → text, hover(hit)          tooltip, highlight
+     click(hit)                           tap without moving
+     grab(hit, ray) → drag | null         starts moving an object; null = the drag turns the camera
+     move(drag, ray), drop(drag), cancel(drag)
+   RACK3 is the adapter of the rack editor; other planners can use the viewer with their own adapter. */
+function v3Events(THREE, V, A, draw, fit) {
+  const el = V.r.domElement, wrap = V.wrap, ray = new THREE.Raycaster(), tip = wrap.querySelector('.w3tip');
+  let nav = null, obj = null;
+  const cast = e => { const r = el.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), V.cam); return ray; };
+  const say = (t, e) => { const r = wrap.getBoundingClientRect(); tip.textContent = t || ''; tip.hidden = !t; tip.style.left = Math.min(r.width - 200, e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; };
+  const stop = () => { if (obj) A.cancel(obj); obj = nav = null; tip.hidden = true; };
   el.addEventListener('contextmenu', e => e.preventDefault());
-  const ndc = e => { const r = el.getBoundingClientRect(); return new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); };
-  const pick = e => { ray.setFromCamera(ndc(e), W3.cam); ray.params.Line = { threshold: 4 }; const hit = ray.intersectObjects([...W3.ports, ...W3.cables], false)[0]; return hit ? hit.object : null; };
-  el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, b: e.button, sh: e.shiftKey, moved: false }; });
+  el.addEventListener('pointerdown', e => {
+    if (nav) return;   // second finger or button
+    el.setPointerCapture(e.pointerId);
+    const h = e.button === 0 ? A.pick(cast(e), e) : null;
+    nav = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, b: e.button, sh: e.shiftKey, moved: false, h };
+    obj = h ? A.grab(h, ray) : null;
+  });
   el.addEventListener('pointermove', e => {
-    if (!drag) {   // Hover: Anschluss/Kabel benennen
-      const o = pick(e), ctx = W3.ctx; if (!o || !ctx) { tip.hidden = true; el.style.cursor = 'grab'; return; }
-      el.style.cursor = 'pointer';
-      let t = '';
-      if (o.userData.port) { const P = ctx.idx.get(o.userData.port); t = P ? `${P.owner} · ${P.lbl} · ${sideName(P.mate)}` : ''; }
-      else { const w = state.wires.find(x => x.id === o.userData.wire), A = w && ctx.idx.get(w.a), B = w && ctx.idx.get(w.b), L2 = W3.len.get(o.userData.wire); t = A && B ? `${o.userData.no}${w.label ? ' „' + w.label + '“' : ''}: ${wireEndTxt(A)} → ${wireEndTxt(B)}${L2 ? ' · ' + fmtN(Math.round(L2.m * 100) / 100) + ' m' + (L2.ok ? '' : ' · ' + tr('kein kollisionsfreier Weg')) : ''}` : ''; }
-      const r = wrap.getBoundingClientRect(); tip.textContent = t; tip.hidden = !t; tip.style.left = (e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px'; return;
+    if (!nav) { const h = A.pick(cast(e), e); el.style.cursor = h ? (A.cursor ? A.cursor(h) : 'pointer') : 'grab'; A.hover(h); say(h ? A.tip(h) : '', e); return; }
+    if (e.pointerId !== nav.id) return;
+    if (!nav.moved && Math.abs(e.clientX - nav.x0) + Math.abs(e.clientY - nav.y0) <= 4) return;
+    if (!nav.moved) { nav.moved = true; A.hover(null); tip.hidden = true; }
+    if (obj) { el.style.cursor = 'grabbing'; say(A.move(obj, cast(e)), e); return; }
+    const dx = e.clientX - nav.x, dy = e.clientY - nav.y; nav.x = e.clientX; nav.y = e.clientY;
+    if (nav.b === 0 || (nav.b === 1 && (e.shiftKey || nav.sh))) { V.sph.th -= dx * .006; V.sph.ph = Math.max(.02, Math.min(Math.PI - .02, V.sph.ph - dy * .006)); }
+    else {   // pan in the image plane
+      const c = V.cam, k = V.sph.r * Math.tan(c.fov * Math.PI / 360) * 2 / el.clientHeight;
+      V.tgt.add(new THREE.Vector3().setFromMatrixColumn(c.matrixWorld, 0).multiplyScalar(-dx * k)).add(new THREE.Vector3().setFromMatrixColumn(c.matrixWorld, 1).multiplyScalar(dy * k));
     }
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
-    drag.x = e.clientX; drag.y = e.clientY; tip.hidden = true;
-    const orbit = drag.b === 0 || (drag.b === 1 && (e.shiftKey || drag.sh));
-    if (orbit) { W3.sph.th -= dx * .006; W3.sph.ph = Math.max(.02, Math.min(Math.PI - .02, W3.sph.ph - dy * .006)); }
-    else {   // verschieben in der Bildebene
-      const c = W3.cam, k = W3.sph.r * Math.tan(c.fov * Math.PI / 360) * 2 / el.clientHeight;
-      const right = new THREE.Vector3().setFromMatrixColumn(c.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(c.matrixWorld, 1);
-      W3.tgt.add(right.multiplyScalar(-dx * k)).add(up.multiplyScalar(dy * k));
-    }
-    w3Draw();
+    draw();
   });
   el.addEventListener('pointerup', e => {
-    const d = drag; drag = null; if (!d || d.moved || d.b !== 0) return;
-    const o = pick(e); if (!o) return;
-    if (o.userData.port) wirePort(o.userData.port);
-    else if (o.userData.wire) { WHI = WHI === o.userData.wire ? null : o.userData.wire; renderWiring(); const r = WHI && document.querySelector(`[data-wrow="${WHI}"]`); if (r) r.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    if (!nav || e.pointerId !== nav.id) return;
+    const n = nav, o = obj; nav = obj = null; tip.hidden = true;
+    if (n.moved) { if (o) A.drop(o); } else { if (o) A.cancel(o); if (n.b === 0) A.click(n.h); }
   });
-  // Rad: zum Mauszeiger zoomen
-  el.addEventListener('wheel', e => {
+  el.addEventListener('pointercancel', stop);
+  el.addEventListener('pointerleave', () => { if (!nav) { A.hover(null); tip.hidden = true; } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && obj) stop(); });
+  el.addEventListener('wheel', e => {   // zoom towards the pointer
     e.preventDefault();
-    const f = Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .0015), c = W3.cam;
-    ray.setFromCamera(ndc(e), c);
-    const n = new THREE.Vector3(); c.getWorldDirection(n);
-    const p = new THREE.Vector3(); if (ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(n, W3.tgt), p)) W3.tgt.lerp(p, 1 - f);
-    W3.sph.r = Math.max(80, Math.min(12000, W3.sph.r * f)); w3Draw();
+    const f = Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .0015), n = new THREE.Vector3(), p = new THREE.Vector3(); V.cam.getWorldDirection(n);
+    if (cast(e).ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(n, V.tgt), p)) V.tgt.lerp(p, 1 - f);
+    V.sph.r = Math.max(80, Math.min(12000, V.sph.r * f)); draw();
   }, { passive: false });
-  el.addEventListener('dblclick', () => w3View('fit'));
-  wrap.addEventListener('click', e => { const v = e.target.closest('[data-w3v]'); if (v) w3View(v.dataset.w3v); });
-  wrap.addEventListener('change', e => { if (e.target.matches('[data-w3case]')) { W3.showCase = e.target.checked; if (W3.gCase) W3.gCase.visible = W3.showCase; w3Draw(); } });
+  el.addEventListener('dblclick', e => { if (!A.pick(cast(e), e)) fit(); });
+}
+/* Rack adapter: hits are { t: 'port' | 'wire', o }, { t: 'item', id, point } or { t: 'free', side, pos } */
+const RACK3 = {
+  item: h => h && h.t === 'item' && state.items.find(i => i.id === h.id),
+  railZ: side => side === 'rear' ? -W3.model.RR : 0,   // three.js z of the rail plane
+  pick(ray) {
+    const M = W3.model; if (!M || !W3.gItems) return null;
+    ray.params.Line = { threshold: 4 };
+    const up = o => { while (o && !(o.userData && o.userData.item)) o = o.parent; return o; };
+    const hi = ray.intersectObjects(W3.gItems.children, true).find(h => h.object.isMesh && up(h.object));
+    const hp = WSHOW ? ray.intersectObjects([...W3.ports, ...W3.cables], false)[0] : null;
+    if (hp && (!hi || hp.distance < hi.distance + 25)) return { t: hp.object.userData.port ? 'port' : 'wire', o: hp.object };   // connector bodies stick out a little in front of their port
+    const fr = this.free(ray);
+    if (hi && !(fr && fr.rail && fr.dist < hi.distance)) return { t: 'item', id: up(hi.object).userData.item, point: hi.point };
+    return fr;
+  },
+  // free half unit on the rail that faces the camera
+  free(ray) {
+    const M = W3.model, d = ray.ray.direction, o = ray.ray.origin, side = d.z < 0 ? 'front' : 'rear';
+    if (side === 'rear' && !state.case.rear || Math.abs(d.z) < .15) return null;
+    const t = (this.railZ(side) - o.z) / d.z; if (t <= 0) return null;
+    const x = o.x + d.x * t, u = (M.yBot + CW - (o.y + d.y * t) - CW) / HE, pos = Math.floor(u * 2) / 2;
+    if (Math.abs(x) > W19 / 2 || pos < 0 || pos + .5 > state.case.he || gapAt(side, pos) <= 0) return null;
+    return { t: 'free', side, pos, dist: t, rail: Math.abs(x) > W19 / 2 - EAR - 8 };
+  },
+  tip(h) {
+    const ctx = W3.ctx, u = h.o && h.o.userData;
+    if (h.t === 'port') { const P = ctx.idx.get(u.port); return P ? `${P.owner} · ${P.lbl} · ${sideName(P.mate)}` : ''; }
+    if (h.t === 'wire') { const w = state.wires.find(x => x.id === u.wire), A = w && ctx.idx.get(w.a), B = w && ctx.idx.get(w.b), L2 = W3.len.get(u.wire); return A && B ? `${u.no}${w.label ? ' „' + w.label + '“' : ''}: ${wireEndTxt(A)} → ${wireEndTxt(B)}${L2 ? ' · ' + fmtN(Math.round(L2.m * 100) / 100) + ' m' + (L2.ok ? '' : ' · ' + tr('kein kollisionsfreier Weg')) : ''}` : ''; }
+    if (h.t === 'free') return tr(`Hier einsetzen: ${h.side === 'front' ? 'vorn' : 'hinten'}, HE ${fmtN(h.pos + 1)}`);
+    const it = this.item(h); return it ? `${title(it)} · ${heRange(it)} · ${tr(sideTxt(it))}${it.id === sel ? ' · ' + tr('ziehen verschiebt') : ''}` : '';
+  },
+  cursor: h => h.t === 'free' ? 'copy' : h.t === 'item' && h.id === sel ? 'move' : 'pointer',
+  hover(h) {
+    const k = h && h.t === 'free' ? h.side + h.pos : ''; if (k === this.hk) return; this.hk = k;
+    if (k) this.ghost(h.side, h.pos, Math.min(1, gapAt(h.side, h.pos)), 0, 0x4f8cff); else this.ghost(null);
+    w3Draw();
+  },
+  click(h) {
+    if (!h) return;
+    if (h.t === 'port') wirePort(h.o.userData.port);
+    else if (h.t === 'wire') wireMark(h.o.userData.wire);
+    else if (h.t === 'free') { this.hover(null); openAdd(null, h.side, h.pos); }
+    else if (h.id !== sel) { if (sbxEditing()) sbxEdit = null; sel = h.id; selSlot = null; sbxSel = null; sbxHole = null; render(); }
+  },
+  // Only the selected module can be dragged, so turning the rack never moves one by accident.
+  grab(h) {
+    const it = this.item(h); if (!it || it.id !== sel || sbxEditing()) return null;
+    const T = W3.THREE, n = new T.Vector3(); W3.cam.getWorldDirection(n); n.y = 0; if (n.length() < .15) return null;
+    return { it, from: h.point.clone(), plane: new T.Plane().setFromNormalAndCoplanarPoint(n.normalize(), h.point), pos: it.pos, side: it.side,
+      parts: [W3.gItems, W3.gOld].filter(Boolean).flatMap(g => g.children).filter(o => o.userData && o.userData.item === it.id).map(o => [o, o.position.y]) };
+  },
+  move(d, ray) {
+    const p = ray.ray.intersectPlane(d.plane, new W3.THREE.Vector3()); if (!p) return '';
+    const it = d.it, dz = p.z - d.from.z, half = W3.model.RR / 2, lim = Math.max(state.case.he, layout().maxEnd + it.he);
+    d.pos = Math.min(lim - it.he, Math.max(0, snapPos(it.pos + (d.from.y - p.y) / HE)));
+    d.side = it.side === 'front' ? (state.case.rear && dz < -half ? 'rear' : 'front') : (dz > half ? 'front' : 'rear');
+    d.parts.forEach(([o, y]) => { o.position.y = y + (it.pos - d.pos) * HE; });
+    [W3.gPorts, W3.gCables, W3.gSel].forEach(g => { if (g) g.visible = false; });   // they follow after the drop
+    const hit = state.items.some(o => o !== it && o.side === d.side && clash({ ...it, pos: d.pos }, o));
+    this.ghost(d.side, d.pos, it.he, itemDepth(it), hit ? 0xf0a050 : 0x4f8cff); w3Draw();
+    return `${heRange({ pos: d.pos, he: it.he })} · ${tr(d.side === 'rear' ? 'hinten' : 'vorn')}${hit ? ' · ' + tr('belegt · schiebt nach unten') : ''}`;
+  },
+  drop(d) {
+    this.ghost(null); this.hk = '';
+    const it = d.it; if (d.pos === it.pos && d.side === it.side) { this.cancel(d); return; }
+    if (it.side !== d.side) { it.side = d.side; if (d.side === 'rear') it.rearFix = false; }
+    place(it, d.pos); selSlot = null; render(); toast(`${title(it)} → ${heRange(it)} · ${sideTxt(it)}`);
+  },
+  cancel(d) { d.parts.forEach(([o, y]) => { o.position.y = y; }); this.ghost(null); this.hk = ''; w3Paint(); },
+  box(x0, x1, y0, y1, z0, z1, o) { o.scale.set(x1 - x0, y1 - y0, z1 - z0); o.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); },
+  // translucent target volume while adding or moving
+  ghost(side, pos, he, depth, color) {
+    const T = W3.THREE; if (!T) return;
+    if (!W3.gGhost) { W3.gGhost = new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ transparent: true, opacity: .32, depthWrite: false })); W3.gGhost.renderOrder = 5; W3.scene.add(W3.gGhost); }
+    const g = W3.gGhost; g.visible = !!side; if (!side) return;
+    const y = W3.model.yBot - pos * HE, z = this.railZ(side); g.material.color.setHex(color);
+    this.box(-W19 / 2 - 1, W19 / 2 + 1, y - he * HE, y, ...(side === 'rear' ? [z - 5, z + Math.max(1, depth)] : [z - Math.max(1, depth), z + 5]), g);
+  },
+  // outline of the selected module
+  mark() {
+    const T = W3.THREE, B = W3.model ? W3.model.boxes.filter(b => b.id === sel) : [];
+    if (!W3.gSel) { W3.gSel = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1, 1, 1)), new T.LineBasicMaterial({ color: 0x4f8cff, depthTest: false })); W3.gSel.renderOrder = 6; W3.scene.add(W3.gSel); }
+    W3.gSel.visible = !!B.length; if (!B.length) return;
+    const lo = k => Math.min(...B.map(b => b[k])), hi = k => Math.max(...B.map(b => b[k])), Yb = W3.model.yBot + CW, m = 2;
+    this.box(w3X(lo('x0')) - m, w3X(hi('x1')) + m, Yb - hi('y1'), Yb - lo('y0'), -hi('z1') - m, -lo('z0') + m, W3.gSel);
+  },
+};
+function w3Events(THREE) {
+  v3Events(THREE, W3, RACK3, w3Draw, () => w3View('fit'));
+  W3.wrap.addEventListener('click', e => { const v = e.target.closest('[data-w3v]'); if (v) w3View(v.dataset.w3v); });
+  W3.wrap.addEventListener('change', e => { if (e.target.matches('[data-w3case]')) { W3.showCase = e.target.checked; if (W3.gCase) W3.gCase.visible = W3.showCase; w3Draw(); } });
 }
 function renderWiring() {
   const el = $('#wiring'); if (!el) return;
-  if (!WIRE.ioFaces || !WIRE.faces) { el.innerHTML = `<section class="card"><header><h2>Verkabelung</h2></header><div class="body"><p class="hint">Die geladene Stagecraft Library enthält noch keine Verkabelungsdaten (wiring.json). Library im Fenster „Library“ aktualisieren.</p></div></section>`; return; }
-  const groups = wireEnds(), idx = new Map(), used = new Map();
-  groups.forEach(g => g.ports.forEach(p => idx.set(p.key, p)));
-  state.wires.forEach(w => { used.set(w.a, w); used.set(w.b, w); });
-  if (WSEL && !idx.has(WSEL)) WSEL = null;
+  if (!hasWireData()) { el.innerHTML = `<section class="card"><header><h2>Verkabelung</h2></header><div class="body"><p class="hint">Die geladene Stagecraft Library enthält noch keine Verkabelungsdaten (wiring.json). Library im Fenster „Library“ aktualisieren.</p></div></section>`; return; }
+  const { groups, idx, used } = wireCtx();
   const nPorts = idx.size, nUsed = [...idx.keys()].filter(k => used.has(k)).length;
   const S = WSEL && idx.get(WSEL);
   const rows = state.wires.map((w, i) => {
@@ -5991,15 +6154,7 @@ function renderWiring() {
       <td><span class="wst ${st}" title="${esc(ck.msg)}"><span aria-hidden="true">${W_ICON[st]}</span> ${W_ST[st]}</span>${ck.msg ? `<small>${esc(ck.msg)}</small>` : ''}${cur && !list.some(c => c.id === cur.id) ? '<small>gewähltes Kabel passt nicht zu den Anschlüssen</small>' : ''}</td>
       <td><button type="button" class="btn sm danger" data-wdel="${w.id}" title="Verbindung löschen">✕</button></td></tr>`;
   });
-  const VIEWS = [['f', 'Vorderansicht'], ['s', 'Seitenansicht'], ['r', 'Rückansicht'], ['3d', '3D']];
-  el.innerHTML = `<section class="card wdraw"><header><h2>Rack mit Kabeln</h2><span class="eyebrow">${WVIEW === 'r' ? 'seitenverkehrt · Punkte antippen zum Verbinden' : 'Punkte antippen zum Verbinden'}</span></header>
-      <div class="body"><div class="wbar"><div class="chips" role="group" aria-label="Ansicht">${VIEWS.map(([k, t]) => `<button type="button" class="chip${WVIEW === k ? ' on' : ''}" data-wview="${k}">${t}</button>`).join('')}</div>
-        ${WVIEW === 's' || WVIEW === '3d' ? '' : `<label class="check whide"><input type="checkbox" id="whide" ${WHIDE ? 'checked' : ''}> Vordere Ebene ausblenden</label>`}</div>
-      <p class="hint">${WVIEW === '3d' ? '3D aus Vorder-, Rückansicht und Einbautiefe. Links ziehen dreht, rechts oder mit dem Mausrad gedrückt ziehen verschiebt (Umschalt + Mitte dreht), Rad zoomt zum Mauszeiger, Doppelklick zeigt alles, Würfel oben rechts wählt die Ansicht. Kabel laufen kollisionsfrei um Geräte, Blenden und Schienen (Bürstenblenden sind durchlässig). Anschlüsse antippen verbindet wie in 2D.' : WVIEW === 's' ? 'Seitenansicht zur Orientierung (Einbautiefen) – zum Verbinden Vorder- oder Rückansicht wählen.' : 'Vordere Ebene ausblenden nimmt die Schiene davor samt ihren Modulen weg. So sind die Rückseiten der Module der anderen Schiene erreichbar, auch wenn vorn und hinten alle HE belegt sind.'}</p>
-      ${S ? `<p class="hint wselhint">Gewählt: <b>${esc(S.owner)} · ${esc(S.lbl)}</b> – bleibt beim Umschalten der Ansicht gewählt. Jetzt den zweiten Anschluss antippen.</p>` : ''}
-      <div class="wsvg">${wireDrawing(groups, idx, used)}</div>
-      <p class="hint"><span class="wkey"><i class="d"></i>frei</span><span class="wkey"><i class="d u"></i>verbunden</span><span class="wkey"><i class="d h"></i>verdeckt</span><span class="wkey"><i class="l ok"></i>passt</span><span class="wkey"><i class="l mk"></i>selbst konfektionieren / prüfen</span><span class="wkey"><i class="l bd"></i>passt nicht</span> · Linie antippen zeigt die Verbindung in der Liste.</p></div></section>
-    <section class="card"><header><h2>Anschlüsse</h2><span class="eyebrow">${nUsed} von ${nPorts} verbunden</span></header>
+  el.innerHTML = `<section class="card"><header><h2>Anschlüsse</h2><span class="eyebrow">${nUsed} von ${nPorts} verbunden</span></header>
       <div class="body">
         <p class="hint">${S ? `Gewählt: <b>${esc(S.owner)} · ${esc(S.lbl)}</b> (${esc(sideName(S.mate))}). Jetzt den zweiten Anschluss antippen – grün umrandet passt direkt, blass passt nicht. Nochmal antippen hebt die Auswahl auf.` : 'Ersten Anschluss antippen, dann den zweiten – daraus wird eine Verbindung. Blendenstecker zeigen ihre Rückseite (Löt-/Schraubanschluss oder Durchführung).'}</p>
         <div class="wbar"><div class="chips">${[['all', 'Alle'], ['free', 'Frei'], ['used', 'Verbunden']].map(([k, t]) => `<button type="button" class="chip${WFILT === k ? ' on' : ''}" data-wfilt="${k}">${t}</button>`).join('')}</div>
@@ -6010,37 +6165,55 @@ function renderWiring() {
       ${state.wires.length ? `<div class="tablewrap"><table class="wtab"><thead><tr><th>#</th><th>Von</th><th>Nach</th><th>Kabel · Länge</th><th>Bezeichnung</th><th>Prüfung</th><th></th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : ''}
       <div class="body"><p class="hint">${state.wires.length ? 'Längen sind aus den Rackpositionen geschätzt (Höhen- und Tiefenabstand + 40 cm Führung und Reserve) und auf die nächste lieferbare Länge aufgerundet.' : 'Noch keine Verbindungen.'} Kabel und Stecker kommen aus der Stagecraft Library.</p></div></section>`;
   el._wctx = { groups, used, idx };
-  if (WVIEW === '3d') w3Mount(groups, idx, used);
 }
 $('#wiring').addEventListener('click', e => {
   const t = e.target;
-  const vw = t.closest('[data-wview]'); if (vw) { WVIEW = vw.dataset.wview; renderWiring(); return; }
   const f = t.closest('[data-wfilt]'); if (f) { WFILT = f.dataset.wfilt; renderWiring(); return; }
-  const ln = t.closest('[data-wline]'); if (ln) { WHI = WHI === ln.dataset.wline ? null : ln.dataset.wline; renderWiring(); const r = WHI && document.querySelector(`[data-wrow="${WHI}"]`); if (r) r.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   const d = t.closest('[data-wdel]'); if (d) { state.wires = state.wires.filter(w => w.id !== d.dataset.wdel); renderSoft(); return; }
   const p = t.closest('[data-wport]'); if (!p) return;
   wirePort(p.dataset.wport);
 });
 // Anschluss antippen (Liste, 2D- oder 3D-Ansicht): erster wählt, zweiter verbindet
 function wirePort(k) {
-  const ctx = $('#wiring')._wctx || {}, idx = ctx.idx || new Map();
-  const w = state.wires.find(x => x.a === k || x.b === k);
-  if (!WSEL) { if (w) { toast('Anschluss ist schon verbunden – Verbindung in der Liste rechts löschen, um ihn neu zu verbinden'); const r = document.querySelector(`[data-wrow="${w.id}"]`); if (r) r.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } WSEL = k; renderWiring(); return; }
-  if (WSEL === k) { WSEL = null; renderWiring(); return; }
-  if (w) { toast('Anschluss ist schon verbunden'); return; }
+  const { idx } = wireCtx(), w = state.wires.find(x => x.a === k || x.b === k);
+  if (WSEL === k) { WSEL = null; renderWire(); return; }
+  if (w) { WHI = w.id; toast('Anschluss ist schon verbunden – Kabel löschen, um ihn neu zu verbinden'); renderWire(); return; }
+  if (!WSEL) { WSEL = k; WHI = null; renderWire(); return; }
   const A = idx.get(WSEL), B = idx.get(k); WSEL = null;
-  if (!A || !B) { renderWiring(); return; }
+  if (!A || !B) { renderWire(); return; }
   if (A.item === B.item && A.key.split(':').slice(0, 3).join(':') === B.key.split(':').slice(0, 3).join(':') && !A.panel) toast('Hinweis: beide Anschlüsse am selben Gerät');
   const nw = newWire(A, B); state.wires.push(nw);
   const ck = wireCheck(A, B); if (ck.st === 'bad') toast(`Verbunden, aber: ${ck.msg}`);
   renderSoft();
 }
+const wireMark = id => { WHI = WHI === id ? null : id; WSEL = null; renderWire(); };
+// Actions on the editor card (all views): ports, cables, view switch, display options
+$('.stage-card').addEventListener('click', e => {
+  const t = e.target, pop = $('#portPop');
+  const v = t.closest('[data-view]'); if (v) { view = v.dataset.view; renderSoft(); return; }
+  const a = t.closest('[data-edact]'); if (a) { if (a.dataset.edact === 'wdel') { state.wires = state.wires.filter(w => w.id !== WHI); WHI = null; renderSoft(); } else { WSEL = null; renderWire(); } return; }
+  const p = t.closest('[data-wport]'); if (p) { pop.hidden = true; wirePort(p.dataset.wport); return; }
+  const m = t.closest('[data-wmany]');
+  if (m) {
+    const { idx, used } = wireCtx(), S = WSEL && idx.get(WSEL), card = $('.stage-card').getBoundingClientRect();
+    pop.innerHTML = m.dataset.wmany.split('|').map(k => { const P = idx.get(k), st = S && P !== S && !used.has(k) ? wireCheck(S, P).st : ''; return `<button type="button" class="wp${k === WSEL ? ' on' : used.has(k) ? ' used' : st === 'bad' ? ' dim' : st === 'ok' ? ' fit' : ''}" data-wport="${esc(k)}"><b>${esc(P.lbl)}</b><small>${esc(P.owner)} · ${esc(sideName(P.mate))}</small></button>`; }).join('');
+    pop.hidden = false;
+    pop.style.left = Math.max(8, Math.min(card.width - 278, e.clientX - card.left + 8)) + 'px'; pop.style.top = (e.clientY - card.top + 8) + 'px';
+    return;
+  }
+  const l = t.closest('[data-wline]'); if (l) { wireMark(l.dataset.wline); return; }
+  if (!t.closest('#portPop')) pop.hidden = true;
+});
+$('.stage-card').addEventListener('change', e => {
+  if (e.target.id === 'wshow') WSHOW = e.target.checked; else if (e.target.id === 'whide') WHIDE = e.target.checked; else return;
+  renderStage(layout());
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && (WSEL || WHI) && !sbxEditing() && !document.querySelector('dialog[open]')) { WSEL = WHI = null; if (state.step === 2) renderWire(); } });
 $('#wiring').addEventListener('input', e => {
   if (e.target.id === 'wq') { WQ = e.target.value; const c = $('#wiring')._wctx; if (c) $('#wlist').innerHTML = wireListHTML(c.groups, c.used, c.idx); return; }
   const t = e.target.closest('[data-wf="label"]'); if (t) { const w = state.wires.find(x => x.id === t.dataset.wid); if (w) { w.label = t.value; save(); } }
 });
 $('#wiring').addEventListener('change', e => {
-  if (e.target.id === 'whide') { WHIDE = e.target.checked; renderWiring(); return; }
   const t = e.target.closest('[data-wf]'); if (!t || t.dataset.wf === 'label') return;
   const w = state.wires.find(x => x.id === t.dataset.wid); if (!w) return;
   if (t.dataset.wf === 'cable') {
@@ -6059,7 +6232,7 @@ function renderCables() {
   const L = cableLines();
   $('#cableCard').hidden = !L.length;
   $('#cables').innerHTML = L.length ? `<thead><tr>${W_COLS.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${L.map(l => `<tr>${l.map((c, i) => `<td${i === 0 || i === 5 ? ' class="num"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>` : '';
-  $('#cablesHint').textContent = L.length ? 'Verbindungen aus Schritt 3 „Verkabelung“. Kabel, Meterware und Kabelstecker stehen in der Stückliste, Lötarbeiten unter Fertigung.' : '';
+  $('#cablesHint').textContent = L.length ? 'Verbindungen aus dem Editor. Kabel, Meterware und Kabelstecker stehen in der Stückliste, Lötarbeiten unter Fertigung.' : '';
 }
 function renderSoft() {
   const L = layout();
@@ -6068,7 +6241,7 @@ function renderSoft() {
   if (state.step === 2) { renderStage(L); renderWarns(L); renderInrack(); renderCaseMini(); }
   renderNotes();
   const B = renderBom(); renderSummary(L, B);
-  if (state.step === 3) renderWiring();
+  if (state.step === 2) renderWiring();
   if (state.step === 4) { renderOrders(buyRows(B.rows)); renderOverview(L); renderDevList(); renderCables(); }
   const it = state.items.find(i => i.id === sel);
   $('#inspTag').textContent = it ? `${heRange(it)} · ${sideTxt(it)}` : '';
@@ -6189,7 +6362,7 @@ function insertItem(kind, o = {}) {
   place(it, dlg.pos);
   sel = it.id; selSlot = kind === 'dpanel' ? 2 : null; sbxSel = null; sbxHole = null; sbxRow = 0;
   if (kind === 'cpanel') { setTimeout(() => openCP(it.id), 0); }
-  if (view !== 'side') view = it.side;
+  lookAt(it.side);
   closeAdd();
   state.step = 2;
   render();
@@ -6383,7 +6556,7 @@ function dpAdd() {
     if (state.items.length > n) { made.push(last); used = true; pos = last.pos + last.he; }
   });
   sel = last.id; selSlot = null; sbxSel = null; sbxHole = null; sbxRow = 0;
-  if (view !== 'side') view = last.side;
+  lookAt(last.side);
   DP.picked.clear(); dlg.shelf = null;
   closeAdd(); state.step = 2; render();
   toast(list.length > 1 ? tr('{0} Geräte hinzugefügt').replace('{0}', list.length) : `${DEVDB[list[0]].n} → ${last.kind === 'shelf' ? shelfOf(last).short + ' ' : ''}${heRange(last)} · ${sideTxt(last)}`);
@@ -6519,7 +6692,7 @@ const STYLE_PROPS = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-d
 function viewSVG(mode) {
   const L = layout(), keepSel = sel, keepSlot = selSlot;
   sel = null; selSlot = null;
-  const svg = mode === 'side' ? sideSVG(L) : rackSVG(L, mode, { sfx: 'x', still: true });
+  const svg = mode === 'side' ? sideSVG(L, true) : rackSVG(L, mode, { sfx: 'x', still: true });
   sel = keepSel; selSlot = keepSlot;
   return svg;
 }
@@ -6556,6 +6729,7 @@ function svgToPng(svgText, scale = 4) {
 }
 const VIEW_NAME = LANG === 'en' ? { front: 'front-view', rear: 'rear-view', side: 'side-view' } : { front: 'vorderansicht', rear: 'rueckansicht', side: 'seitenansicht' };
 async function exportPng(mode) {
+  if (mode === '3d') { if (!W3.r) return; w3Draw(); W3.r.domElement.toBlob(b => { if (b) saveFile(`${slug()}-3d.png`, b, 'PNG'); }); return; }
   try { const r = await svgToPng(viewSVG(mode)); await saveFile(`${slug()}-${VIEW_NAME[mode]}.png`, r.blob, 'PNG'); }
   catch (e) { toast('PNG konnte nicht erstellt werden'); }
 }
@@ -7070,17 +7244,17 @@ document.addEventListener('click', e => {
   const oa = t.closest('[data-ovact]'); if (oa) { const [a, id] = oa.dataset.ovact.split(':'), it = state.items.find(i => i.id === id); if (!it) return; if (a === 'dxf' || a === 'dxftxt') cpDxf(it, a === 'dxftxt'); if (a === 'pdf') cpPdf(it); if (a === 'label') exportLabels([it]); return; }
   const png = t.closest('[data-png]'); if (png) { exportPng(png.dataset.png === 'view' ? view : png.dataset.png); return; }
   const sf = t.closest('[data-shfree]'); if (sf) { const [id, k] = sf.dataset.shfree.split(':'); const it = state.items.find(i => i.id === id); if (it) { sel = it.id; openAdd('geraete', it.side, it.pos, { id, x: +k }); } return; }
-  const fr = t.closest('[data-free]'); if (fr) { openAdd(null, view, +fr.dataset.free); return; }
+  const fr = t.closest('[data-free]'); if (fr) { openAdd(null, fr.dataset.fside || view, +fr.dataset.free); return; }
   const go = t.closest('[data-goto], .steps [data-step]');
   if (go) { state.step = +(go.dataset.goto || go.dataset.step); render(); window.scrollTo({ top: 0 }); return; }
   const cf = t.closest('[data-cfilter]'); if (cf) { caseFilter = cf.dataset.cfilter; renderPicker(); return; }
   const cty = t.closest('[data-ctype]'); if (cty) { setCaseType(cty.dataset.ctype); render(); return; }
-  const si = t.closest('[data-selid]'); if (si) { const it = state.items.find(i => i.id === si.dataset.selid); if (it) { sel = it.id; selSlot = null; if (view !== 'side') view = it.side; render(); } return; }
+  const si = t.closest('[data-selid]'); if (si) { const it = state.items.find(i => i.id === si.dataset.selid); if (it) { sel = it.id; selSlot = null; lookAt(it.side); render(); } return; }
   const cs = t.closest('[data-copyshop]'); if (cs) { const g = orderGroups(buyRows(bom())).find(([s]) => s === cs.dataset.copyshop); if (g) copy(orderText(g[0], g[1])); return; }
   if (t.closest('[data-accadd]')) { const inp = t.closest('.row').querySelector('.accNew'); const v = inp.value.trim(); if (!v) return; state.acc.push({ id: uid(), n: v, art: '', qty: 1 }); renderAcc(); renderSoft(); toast('Position hinzugefügt'); return; }
   const sbE = t.closest('[data-sbxedit]'); if (sbE) { const it = state.items.find(i => i.id === sbE.dataset.sbxedit); if (it) sbxToggleEdit(it); return; }
   const sbA = t.closest('[data-sbxadd]');
-  if (sbA) { const [id, r] = sbA.dataset.sbxadd.split(':'); const it = state.items.find(i => i.id === id); if (it) { sel = it.id; selSlot = null; sbxSel = null; sbxHole = null; sbxRow = +r; if (view !== 'side') view = it.side; render(); const el = $('#f_sbxk'); if (el) { el.scrollIntoView({ block: 'nearest' }); el.focus({ preventScroll: true }); } } return; }
+  if (sbA) { const [id, r] = sbA.dataset.sbxadd.split(':'); const it = state.items.find(i => i.id === id); if (it) { sel = it.id; selSlot = null; sbxSel = null; sbxHole = null; sbxRow = +r; lookAt(it.side); render(); const el = $('#f_sbxk'); if (el) { el.scrollIntoView({ block: 'nearest' }); el.focus({ preventScroll: true }); } } return; }
   const sbP = t.closest('[data-sbxpick]'); if (sbP) { const [r, i] = sbP.dataset.sbxpick.split(':').map(Number); sbxSel = { r, i }; sbxHole = null; sbxRow = r; renderInsp(); renderSoft(); return; }
   const sbH = t.closest('[data-sbxholepick]'); if (sbH) { sbxHole = +sbH.dataset.sbxholepick; renderInsp(); renderSoft(); return; }
   const sbX = t.closest('[data-sbxassign]');
@@ -7323,7 +7497,7 @@ function draggable(it, g) { return g.classList.contains('dr') && it; }
 /* ---------- SYSBOXX-Bearbeitungsmodus: Ziehen nur innerhalb der Box ---------- */
 const sbxEditing = () => !!sbxEdit && state.items.some(i => i.id === sbxEdit && i.kind === 'sysboxx');
 function sbxToggleEdit(it) {
-  sbxEdit = sbxEdit === it.id ? null : it.id; sel = it.id; selSlot = null; if (view === 'side') view = it.side;
+  sbxEdit = sbxEdit === it.id ? null : it.id; sel = it.id; selSlot = null; if (view === 'side' || view === '3d') view = it.side;
   render(); toast(sbxEdit ? 'SYSBOXX bearbeiten: Bleche und Stecker ziehen · Rack-Elemente sind gesperrt' : 'SYSBOXX-Bearbeitung beendet');
 }
 const sbxRef = el => { const pl = el && el.closest('[data-sbx]'); if (!pl) return null; const [r, i] = pl.dataset.sbx.split(':').map(Number), h = el.closest('[data-sbxhole]'); return { r, i, h: h ? +h.dataset.sbxhole : null, el: h || pl }; };
@@ -7456,9 +7630,6 @@ document.addEventListener('keydown', e => {
   e.preventDefault(); const st = fine() && e.shiftKey ? 10 / HE : posStep(); place(it, it.pos + (e.key === 'ArrowUp' ? -st : st)); render();
 });
 
-$('#tabFront').onclick = () => { view = 'front'; renderSoft(); };
-$('#tabRear').onclick = () => { view = 'rear'; renderSoft(); };
-$('#tabSide').onclick = () => { view = 'side'; renderSoft(); };
 $('#labelPdfAll').onclick = () => { layout(); exportLabels([...sideItems('front'), ...sideItems('rear')].filter(i => i.kind === 'label')); };
 $('#copyBom').onclick = () => {
   const rows = bom();
