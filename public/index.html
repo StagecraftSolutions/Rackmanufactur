@@ -4669,7 +4669,7 @@ function backSVG(it, xL, W) {
       if (!S.kit) g += `<rect x="${x0}" y="${y + .6}" width="${iw}" height="${h - 1.2}" rx="1" class="trayback"/>`;
       if (S.mode === 'grid') { const cw = iw / S.cells; it.devs.forEach(o => { const d = devOf(o.dev), n = cellsOf(d, S); g += devFace(d, mx(x0 + (o.x + n) * cw) + .4, y + 1.2, n * cw - .8, h - 2.4, 'r'); }); }
       else g += bayDevsSVG(it, 'r');
-      if (!it.devs.length && !S.kit) g += `<text x="${W / 2}" y="${y + h / 2}" class="traytxt" text-anchor="middle" dominant-baseline="central">${esc(S.short.toUpperCase())} · RÜCKKANTE BEI ${S.depth} MM</text>`;
+      if (!it.devs.length && !S.kit) g += `<text x="${W / 2}" y="${y + h / 2}" class="traytxt" text-anchor="middle" dominant-baseline="central">${esc(S.short.toUpperCase())} · RÜCKKANTE BEI ${shelfDepth(it)} MM</text>`;
       break;
     }
     case 'label': case 'brush':
