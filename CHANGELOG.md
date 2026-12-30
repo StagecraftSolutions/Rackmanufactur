@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – Device views closer to the originals
+
+- **Connectors on devices are rear-mounted:** no flange on top of the panel, only cut-out and screws; in 3D almost flush. Views of patch panels keep the front flange (`fm` on the element).
+- Chassis finishes (anthracite, slate, silver) for front plate and 3D body; oblong rack slots; chrome handles; hex-mesh sheets; screw terminals.
+- Realistic drawing for combo, speakON, powerCON, DIN, USB, optical, D-Sub, push buttons and displays.
+
 ## 2026-12-01 – 3D connectors from the library
 
 - **Panel connectors as 3D bodies:** the 3D view (step 3) now draws every panel connector from the library's body dimensions (`b3d`, from manufacturer drawings): flange and front protrusion, body behind the panel and, for plugged connectors, the rear socket – round or rectangular, also for rear-mounted panels. Connectors without dimensions get a light placeholder body.
