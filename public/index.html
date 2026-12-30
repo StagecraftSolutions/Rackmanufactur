@@ -6472,7 +6472,7 @@ function w3Build(THREE, groups) {
       gC.add(m); const ed = new THREE.LineSegments(new THREE.EdgesGeometry(geo), cEdge); ed.position.copy(m.position); gC.add(ed);
     };
       cb(0, CW, 0, caseB + CW, z0, z1, shell); cb(W_RV - CW, W_RV, 0, caseB + CW, z0, z1, shell);
-    cb(CW, W_RV - CW, 0, CW, z0, z1, shell); cb(CW, W_RV - CW, caseB, caseB + CW, z0, z1, shell); cb(CW, W_RV - CW, CW, caseB, M.D, z1, shell);
+    cb(CW, W_RV - CW, 0, CW, z0, z1, shell); cb(CW, W_RV - CW, caseB, caseB + CW, z0, z1, shell); if (state.case.lidR) cb(CW, W_RV - CW, CW, caseB, M.D, z1, shell);   // hinten offen, nur der aufgesetzte Deckel schließt
     const rail = new THREE.MeshLambertMaterial({ color: 0x23272d });
     [[CW, CW + EAR], [W_RV - CW - EAR, W_RV - CW]].forEach(([a, b2]) => { cb(a, b2, CW, caseB, 0, 2, rail); if (state.case.rear) cb(a, b2, CW, caseB, M.RR - 2, M.RR, rail); });
   }
