@@ -4944,10 +4944,10 @@ function devPorts(d, base, owner, where, item, depth) {
   });
   return out;
 }
-function conPort(k, key, owner, where, lbl, item) {
+function conPort(k, key, owner, where, lbl, item, mount) {
   const c = CON[k]; if (!c || c.nobom || c.g === 'blank' || c.g === 'open') return null;
   const sd = c.sides || {};
-  return { key, item, owner, where, lbl: `${lbl} · ${c.s || c.n}`, front: sd.front || null, mate: sd.rear || null, panel: true, con: k, z: portZ(item, 'f', 0) };
+  return { key, item, owner, where, lbl: `${lbl} · ${c.s || c.n}`, front: sd.front || null, mate: sd.rear || null, panel: true, con: k, mount, z: portZ(item, 'f', 0) };
 }
 // alle Anschlusspunkte, gruppiert nach Rackelement bzw. Gerät
 function wireEnds() {
@@ -4958,9 +4958,9 @@ function wireEnds() {
     if (it.kind === 'shelf') (it.devs || []).forEach(o => { const d = devOf(o.dev); if (d && o.id) out.push({ id: it.id + ':' + o.id, title: d.n, where: `${where} · ${shelfOf(it).short}`, ports: devPorts(d, `s:${it.id}:${o.id}`, d.n, `${where} · ${shelfOf(it).short}`, it) }); });
     const grp = { id: it.id, title: title(it), where, ports: [] };
     const add = p => { if (p) grp.ports.push(p); };
-    if (it.kind === 'dpanel') it.slots.forEach((k, i) => add(conPort(k, `p:${it.id}:${i}`, title(it), where, tr(`Loch ${i + 1}`) + (it.labels[i] ? ' „' + it.labels[i] + '“' : ''), it)));
-    if (it.kind === 'cpanel') it.cons.forEach((c, i) => add(conPort(c.k, `c:${it.id}:${c.id}`, title(it), where, tr(`Stecker ${i + 1}`) + (c.label ? ' „' + c.label + '“' : ''), it)));
-    if (it.kind === 'sysboxx') it.rows.forEach((row, r) => row.forEach((p, pi) => p.slots.forEach((k, i) => { if (k) add(conPort(k, `x:${it.id}:${p.id}:${i}`, title(it), where, [tr(`Reihe ${r + 1}`), tr(`Blech ${pi + 1}`), tr(`Loch ${i + 1}`)].join(' · ') + (p.labels[i] ? ' „' + p.labels[i] + '“' : ''), it)); })));
+    if (it.kind === 'dpanel') it.slots.forEach((k, i) => add(conPort(k, `p:${it.id}:${i}`, title(it), where, tr(`Loch ${i + 1}`) + (it.labels[i] ? ' „' + it.labels[i] + '“' : ''), it, it.mounts[i])));
+    if (it.kind === 'cpanel') it.cons.forEach((c, i) => add(conPort(c.k, `c:${it.id}:${c.id}`, title(it), where, tr(`Stecker ${i + 1}`) + (c.label ? ' „' + c.label + '“' : ''), it, c.mount)));
+    if (it.kind === 'sysboxx') it.rows.forEach((row, r) => row.forEach((p, pi) => p.slots.forEach((k, i) => { if (k) add(conPort(k, `x:${it.id}:${p.id}:${i}`, title(it), where, [tr(`Reihe ${r + 1}`), tr(`Blech ${pi + 1}`), tr(`Loch ${i + 1}`)].join(' · ') + (p.labels[i] ? ' „' + p.labels[i] + '“' : ''), it, p.mounts[i])); })));
     if (grp.ports.length) out.push(grp);
   });
   return out.filter(g => g.ports.length);
@@ -5247,7 +5247,7 @@ function w3Part(THREE, e) {
   if (T) {
     if (T.size && e[T.size] === undefined) return null;   // z. B. DIN-Schiene (w/h) statt DIN-Buchse (r)
     const inner = new THREE.Group(); g.add(inner);
-    T.parts.forEach(q => { if (!q.when || Object.entries(q.when).every(([k, v]) => (e[k] || 'm') === v)) w3Prim(THREE, inner, q, e); });
+    T.parts.forEach(q => { if (!(e.noFlange && q.fl) && (!q.when || Object.entries(q.when).every(([k, v]) => (e[k] || 'm') === v))) w3Prim(THREE, inner, q, e); });
     inner.scale.setScalar((e[T.size || 's'] || T.ref) / T.ref);
     return g;
   }
@@ -5274,10 +5274,24 @@ function w3Part(THREE, e) {
   return g;
 }
 /* Einbaustecker in Steckerfeldern: Modell zum Stecktyp (models3d.connectors), sonst null */
-function w3ConModel(THREE, k) {
+function w3ConModel(THREE, k, mount) {
   const C = CON[k] || {}, map = (WIRE.models3d || {}).connectors || {}, t = String(C.type || '');
   const n = map[k] ? k : Object.keys(map).find(n => t === n || t.startsWith(n + '_'));   // erst der Stecker selbst, dann sein Typ
-  return n ? w3Part(THREE, { ...map[n], t: map[n].model }) : null;
+  const P = n ? w3Part(THREE, { ...map[n], t: map[n].model, noFlange: true }) : null;
+  if (!P) return null;
+  // Von vorn: Flansch liegt auf der Blende. Von hinten: Flansch hinter der Blende, vorn nur Loch mit Stecker bündig und Schrauben.
+  const rear = mount === 'r', d = C.fit === 'd' && !dDrill(C), G = new THREE.Group(), { mat } = w3Kit(THREE);
+  const add = (gm, m, x, y, z) => { const o = new THREE.Mesh(gm, mat(m)); o.position.set(x, y, z); G.add(o); };
+  const screws = (dx, dy, z) => [-1, 1].forEach(a => add(new THREE.CylinderGeometry(1.5, 1.5, .6, 14).rotateX(Math.PI / 2), 'metal', a * dx, a * dy, z + .3));
+  let z = .15;   // knapp vor der Blendenfläche, sonst flackern deckungsgleiche Flächen
+  if (d && !rear) { add(new THREE.BoxGeometry(26, 31, 2), 'panel', 0, 0, z + 1); screws(9.5, 12, z + 2); z += 2; }
+  if (rear) {
+    if (d) screws(9.5, 12, z);
+    const h = new THREE.Box3().setFromObject(P).max.z; if (h > 1.4) P.scale.z *= 1.4 / h;
+  }
+  if (!d && !rear) return w3Part(THREE, { ...map[n], t: map[n].model });   // eigener Flansch aus dem Modell
+  P.position.z = z; G.add(P);
+  return G;
 }
 /* Flächen mit 3D-Teilen: je Ansicht Ursprung, Tiefe und Blickrichtung (out = +1 nach vorn, −1 nach hinten) */
 function w3Details(THREE, group, faces) {
@@ -5346,7 +5360,7 @@ function w3Model(groups) {
     let z = P.z || 0;
     if (P.panel && P.con) {   // Einbaustecker: Körper aus der Library, Kabel setzt am Ende der Löt-/Klemm-/Steckseite an
       const B = conParts(P.con), zF = rear ? RR + T : -T, s = rear ? -1 : 1;   // Blendenvorderseite, Richtung „hinter die Blende“
-      cons.push({ id: P.item.id, k: P.con, x, y: p.y, zF, s, ...B });
+      cons.push({ id: P.item.id, k: P.con, mount: P.mount, x, y: p.y, zF, s, ...B });
       z = zF + s * (B.end + 2);
     } else if (P.panel) z += n * 22;
     else if (P.item.kind !== 'shelf' && ((n < 0 && !rear) || (n > 0 && rear))) z += n * T;   // vor der Frontplatte
@@ -5426,7 +5440,7 @@ function w3Route(R, s, t) {
   return path;
 }
 // Signaturen: Geometrie (Elemente, Case) und Verbindungen getrennt
-const w3Sig = () => JSON.stringify([state.case, state.items.map(i => [i.id, i.kind, i.pos, i.he, i.side, i.depth, i.dev, i.shelf, (i.devs || []).map(o => [o.dev, o.x]), (i.cons || []).map(c => [c.k, c.x, c.y]), i.slots, i.rows && i.rows.length, i.tray])]);
+const w3Sig = () => JSON.stringify([state.case, state.items.map(i => [i.id, i.kind, i.pos, i.he, i.side, i.depth, i.dev, i.shelf, (i.devs || []).map(o => [o.dev, o.x]), (i.cons || []).map(c => [c.k, c.x, c.y, c.mount]), i.mounts, i.slots, i.rows && i.rows.length, i.tray])]);
 const w3SigW = () => JSON.stringify(state.wires.map(w => [w.id, w.a, w.b]));
 // Ansicht als Canvas (Textur)
 async function w3Canvas(mode, inner) {
@@ -5502,14 +5516,15 @@ function w3Build(THREE, groups) {
     body: new THREE.MeshLambertMaterial({ color: 0x2a2e34 }), rear: new THREE.MeshLambertMaterial({ color: 0x5d6873 }),
     gen: new THREE.MeshLambertMaterial({ color: 0xc9ced4, transparent: true, opacity: .45, depthWrite: false }) };
   (M.cons || []).forEach(c => {
-    const P = w3ConModel(THREE, c.k);   // Vorderseite aus dem Modell der Library, hinter der Blende bleiben die Körpermaße
+    const P = w3ConModel(THREE, c.k, c.mount);   // Vorderseite aus dem Modell der Library, hinter der Blende bleiben die Körpermaße
     if (P) { P.position.set(w3X(c.x), Y(c.y), -c.zF); if (c.s < 0) P.rotation.y = Math.PI; P.userData = { item: c.id }; gI.add(P); }
     c.parts.forEach(q => {
-    const len = Math.abs(q.r1 - q.r0); if (len <= .05 || P && q.r1 <= 0) return;
+    const r0 = P ? Math.max(q.r0, 3.1) : q.r0;   // erst hinter der Blende (3 mm), sonst flackert die Körperfläche durch die Front
+    const len = q.r1 - r0; if (len <= .05 || P && q.r1 <= 0) return;
     const geo = q.d ? new THREE.CylinderGeometry(q.d / 2, q.d / 2, len, 28) : new THREE.BoxGeometry(q.w, q.h, len);
     if (q.d) geo.rotateX(Math.PI / 2);
     const m = new THREE.Mesh(geo, c.gen ? CM.gen : CM[q.m]);
-    m.position.set(w3X(c.x), Y(c.y), -(c.zF + c.s * (q.r0 + q.r1) / 2));
+    m.position.set(w3X(c.x), Y(c.y), -(c.zF + c.s * (r0 + q.r1) / 2));
     m.userData = { item: c.id, con: c.k }; gI.add(m);
   }); });
   w3Details(THREE, gI, M.details);
