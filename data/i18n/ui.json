@@ -1007,5 +1007,14 @@
  "Kabel löschen": "Delete cable",
  "ziehen verschiebt": "drag to move",
  "vorn": "front",
- "hinten": "rear"
+ "hinten": "rear",
+ "voll": "solid",
+ "durchsichtig": "see-through",
+ "aus": "off",
+ "Rollen": "Castors",
+ "vorn zu": "front closed",
+ "hinten zu": "rear closed",
+ "Tür": "Door",
+ "Deckel": "Lid",
+ "Hintere Schiene": "Rear rail"
 }

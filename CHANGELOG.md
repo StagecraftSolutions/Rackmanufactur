@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – ProCase cases in 3D
+
+- **The 3D view shows the ProCase cases as real cases:** QSD-Rack 2.0 with aluminium profiles, recessed handles, sliding doors, the rubber-mounted inner cage and blue-wheel castors; Pro rack modules with rounded side walls, lids and (560 mm) the castor board 1355RB2.
+- Switches in the 3D view: case solid / see-through / off, castors, front and rear door or lid. A slider moves the rear rail within the case's adjustment range.
+- Dimensions come from the Stagecraft Library (`cases.*.body`); other cases are still drawn as a see-through shell.
+
 ## 2026-12-30 – Interface in the look of StageCraft
 
 - **Colours, type and controls of the whole app follow StageCraft** (light and dark): white cards with fine lines, IBM Plex Sans for headings and figures, blue primary buttons, selected views and steps in soft blue. The wordmark with the yellow and black stripe stays.
