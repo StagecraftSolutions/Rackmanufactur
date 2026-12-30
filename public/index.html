@@ -5233,6 +5233,23 @@ function w3Prim(THREE, g, q, e) {
         return new THREE.LatheGeometry([[ri, z0], [ro, z0], [ro, z1 - c], [ro - c, z1], [ri + c, z1], [ri, z1 - c], [ri, z0]].map(([r, z]) => new THREE.Vector2(r, z)), 40).rotateX(Math.PI / 2); }), q.mat, x, y, 0);
       break;
     }
+    case 'round': {   // Platte mit gerundeten Ecken
+      const [w, hh] = q.size, c = Math.min(q.r, w / 2, hh / 2);
+      add(geo(`o${w}|${hh}|${c}|${len}`, () => { const s = new THREE.Shape(), a = w / 2, b = hh / 2;
+        s.moveTo(-a + c, -b); s.lineTo(a - c, -b); s.quadraticCurveTo(a, -b, a, -b + c); s.lineTo(a, b - c); s.quadraticCurveTo(a, b, a - c, b);
+        s.lineTo(-a + c, b); s.quadraticCurveTo(-a, b, -a, b - c); s.lineTo(-a, -b + c); s.quadraticCurveTo(-a, -b, -a + c, -b);
+        return new THREE.ExtrudeGeometry(s, { depth: len, bevelEnabled: false }).translate(0, 0, -len / 2); }), q.mat, x, y, zc);
+      break;
+    }
+    case 'text': {   // Aufschrift (PUSH, Lock) als durchsichtige Fläche mit Schrift, q.s = Schrifthöhe in mm
+      const color = ((D.materials || {})[q.mat] || ['#888888'])[0], key = `x${q.v}|${q.s}|${color}`;
+      const T = geo(key, () => { const cv = document.createElement('canvas'), c = cv.getContext('2d'), px = 64, font = `700 ${px}px sans-serif`;
+        c.font = font; cv.width = Math.ceil(c.measureText(q.v).width) + 8; cv.height = px + 16; c.font = font; c.fillStyle = color; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(q.v, cv.width / 2, cv.height / 2);
+        const map = new THREE.CanvasTexture(cv); map.encoding = THREE.sRGBEncoding; map.anisotropy = 4;
+        return { gm: new THREE.PlaneGeometry(q.s / px * cv.width, q.s / px * cv.height), m: new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false }) }; });
+      const o = new THREE.Mesh(T.gm, T.m); o.position.set(x, y, zc); g.add(o);
+      break;
+    }
     case 'torus': add(geo(`t${q.r}|${q.tube}`, () => new THREE.TorusGeometry(q.r, q.tube, 6, 48)), q.mat, x, y, zc); break;
     case 'contacts': {   // Kontaktbild eines Multipins: Ringe [Radiusanteil, Anzahl] je Polzahl
       const pins = String(q.pins || e.pins || 25), rings = (D.contacts || {})[pins] || [[0, 1]], d = q.span / .52 * (+pins >= 37 ? .045 : .058);
@@ -5243,7 +5260,10 @@ function w3Prim(THREE, g, q, e) {
   }
 }
 function w3Part(THREE, e) {
-  const { D, mat, geo } = w3Kit(THREE), g = new THREE.Group(), T = (D.models || {})[e.t];
+  const { D, mat, geo } = w3Kit(THREE), g = new THREE.Group();
+  // powerCON in Ansichten: TRUE1 oder die blaue/graue Buchse, je nach Beschriftung des Elements
+  const out = /\bout\b|thru|ausgang|link/i.test(e.l || ''), pc = e.t === 'powercon' && (/true1/i.test(e.l || '') ? (out ? 'true1_out' : 'true1_in') : (out ? 'pcon_b' : 'pcon_a'));
+  const T = (D.models || {})[pc] || (D.models || {})[e.t];
   if (T) {
     if (T.size && e[T.size] === undefined) return null;   // z. B. DIN-Schiene (w/h) statt DIN-Buchse (r)
     const inner = new THREE.Group(); g.add(inner);
@@ -5280,16 +5300,16 @@ function w3ConModel(THREE, k, mount) {
   const P = n ? w3Part(THREE, { ...map[n], t: map[n].model, noFlange: true }) : null;
   if (!P) return null;
   // Von vorn: Flansch liegt auf der Blende. Von hinten: Flansch hinter der Blende, vorn nur Loch mit Stecker bündig und Schrauben.
-  const rear = mount === 'r', d = C.fit === 'd' && !dDrill(C), G = new THREE.Group(), { mat } = w3Kit(THREE);
+  const rear = mount === 'r', d = C.fit === 'd' && !dDrill(C), own = ((WIRE.models3d.models || {})[map[n].model] || {}).own, G = new THREE.Group(), { mat } = w3Kit(THREE);
   const add = (gm, m, x, y, z) => { const o = new THREE.Mesh(gm, mat(m)); o.position.set(x, y, z); G.add(o); };
   const screws = (dx, dy, z) => [-1, 1].forEach(a => add(new THREE.CylinderGeometry(1.5, 1.5, .6, 14).rotateX(Math.PI / 2), 'metal', a * dx, a * dy, z + .3));
   let z = .15;   // knapp vor der Blendenfläche, sonst flackern deckungsgleiche Flächen
-  if (d && !rear) { add(new THREE.BoxGeometry(26, 31, 2), 'panel', 0, 0, z + 1); screws(9.5, 12, z + 2); z += 2; }
+  if (d && !own && !rear) { add(new THREE.BoxGeometry(26, 31, 2), 'panel', 0, 0, z + 1); screws(9.5, 12, z + 2); z += 2; }
   if (rear) {
     if (d) screws(9.5, 12, z);
     const h = new THREE.Box3().setFromObject(P).max.z; if (h > 1.4) P.scale.z *= 1.4 / h;
   }
-  if (!d && !rear) return w3Part(THREE, { ...map[n], t: map[n].model });   // eigener Flansch aus dem Modell
+  if ((!d || own) && !rear) return w3Part(THREE, { ...map[n], t: map[n].model });   // eigener Flansch aus dem Modell
   P.position.z = z; G.add(P);
   return G;
 }
