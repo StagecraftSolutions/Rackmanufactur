@@ -5245,9 +5245,10 @@ function w3Prim(THREE, g, q, e) {
 function w3Part(THREE, e) {
   const { D, mat, geo } = w3Kit(THREE), g = new THREE.Group(), T = (D.models || {})[e.t];
   if (T) {
+    if (T.size && e[T.size] === undefined) return null;   // z. B. DIN-Schiene (w/h) statt DIN-Buchse (r)
     const inner = new THREE.Group(); g.add(inner);
     T.parts.forEach(q => { if (!q.when || Object.entries(q.when).every(([k, v]) => (e[k] || 'm') === v)) w3Prim(THREE, inner, q, e); });
-    inner.scale.setScalar(((T.size === 'r' ? e.r : e.s) || T.ref) / T.ref);
+    inner.scale.setScalar((e[T.size || 's'] || T.ref) / T.ref);
     return g;
   }
   // Teile, deren Form aus Breite und Höhe des Elements folgt
