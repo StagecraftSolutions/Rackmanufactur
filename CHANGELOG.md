@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 – Interface in the look of StageCraft
+
+- **Colours, type and controls of the whole app follow StageCraft** (light and dark): white cards with fine lines, IBM Plex Sans for headings and figures, blue primary buttons, selected views and steps in soft blue. The wordmark with the yellow and black stripe stays.
+- Drawings of racks, panels and devices, label strips and exports are unchanged. `--f-display` and `--f-mono` are now meant for drawings; interface styles use the colour tokens in `:root`.
+- On phones all steps fit next to each other.
+
 ## 2026-12-30 – One editor for fitting and wiring, also in 3D
 
 - **Configurator and wiring are one step now ("Editor")** with the views front, rear, side and 3D. Every view can add, move and connect; ports and cables can be hidden.
