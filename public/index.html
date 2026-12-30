@@ -2048,6 +2048,35 @@ document.documentElement.lang = LANG;
   "Zum Tauschen auf ein anderes Loch ziehen": "Drag onto another hole to swap",
   "Wird gesendet …": "Sending …",
   "Bitte zuerst zustimmen": "Please agree first",
+  "{7} · {8} · vorn montiert": "{7} · {8} · front-mounted",
+  "{0} · {1} · vorn montiert": "{0} · {1} · front-mounted",
+  "← Editor": "← Editor",
+  "Editor": "Editor",
+  "Rack": "Rack",
+  "Anschlüsse und Kabel": "Ports and cables",
+  "alle Verbindungen aus dem Editor": "all connections from the editor",
+  "· laut Kabelliste": "· as in the cable list",
+  "Anschluss ist schon verbunden – Kabel löschen, um ihn neu zu verbinden": "Port is already connected – delete the cable to reconnect it",
+  "Anschluss wählen": "Choose port",
+  "Bestücken und verkabeln, 2D und 3D": "Fit out and wire, 2D and 3D",
+  "Die 3D-Ansicht mit verlegten Kabeln steht im Editor (Ansicht 3D).": "The 3D view with routed cables is in the editor (view 3D).",
+  "Diese Verbindungen passen nicht oder verweisen auf entfernte Anschlüsse – im Editor korrigieren, sie stehen nicht in der Stückliste.": "These connections do not fit or point to removed ports – fix them in the editor, they are not in the bill of materials.",
+  "Freie Stelle anklicken fügt ein, Ziehen verschiebt, zwei Punkte antippen verbindet. Gestrichelt: hinten montierte Module.": "Click a free slot to add, drag to move, tap two dots to connect. Dashed: rear-mounted modules.",
+  "Front links. Rot = Kollision zwischen vorn und hinten montierten Modulen. Punkte mit Zahl fassen mehrere Anschlüsse zusammen.": "Front on the left. Red = collision between front- and rear-mounted modules. Dots with a number stand for several ports.",
+  "Modul anklicken, dann ziehen: hoch und runter, von der Seite gesehen auch zwischen vorderer und hinterer Schiene. Freie Stelle anklicken fügt ein, zwei Punkte antippen verbindet. Neben dem Rack ziehen dreht, rechts ziehen verschiebt, Mausrad zoomt.": "Click a module, then drag it: up and down, seen from the side also between front and rear rail. Click a free slot to add, tap two dots to connect. Drag beside the rack to orbit, right drag to pan, mouse wheel to zoom.",
+  "Noch keine Verbindungen – im Editor verkabeln.": "No connections yet – wire in the editor.",
+  "Oder in einer der Ansichten auf eine freie Stelle im Rack klicken. Module per Ziehen verschieben, in 3D vorher anklicken.": "Or click a free slot in the rack in any view. Drag modules to move them; in 3D, click them first.",
+  "Verbindungen aus dem Editor. Kabel, Meterware und Kabelstecker stehen in der Stückliste, Lötarbeiten unter Fertigung.": "Connections from the editor. Cables, bulk cable and cable plugs are in the bill of materials, soldering is in the build notes.",
+  "Von hinten gesehen, seitenverkehrt. Auch vorn montierte Module (abgedunkelt) lassen sich ziehen. Neue Module hinten: an den Schienen auf + klicken.": "Seen from behind, mirrored. Front-mounted modules (dimmed) can be dragged too. New rear modules: click + at the rails.",
+  "Vordere Ebene ausgeblendet: Rückseiten der gegenüberliegenden Module, zum Verkabeln. Zum Verschieben wieder einblenden.": "Front layer hidden: backs of the modules on the other side, for wiring. Show it again to move modules.",
+  "Weiter zum Editor →": "Continue to the editor →",
+  "Zweiten Anschluss antippen": "Tap the second port",
+  "Kabel {1}:": "Cable {1}:",
+  "Kabel {0}:": "Cable {0}:",
+  "Kabel löschen": "Delete cable",
+  "ziehen verschiebt": "drag to move",
+  "vorn": "front",
+  "hinten": "rear",
   "110 Ω, 2 × 0,22 mm², geschirmt, für XLR 5-pol/AES3": "110 Ω, 2 × 0.22 mm², shielded, for XLR 5-pin/AES3",
   "12G-Eignung prüfen": "check 12G suitability",
   "2 × 0,22 mm², geschirmt, für XLR 3-pol": "2 × 0.22 mm², shielded, for XLR 3-pin",
@@ -5975,7 +6004,7 @@ function w3Draw() {
 function w3View(v, instant) {
   const M = W3.model; if (!M) return;
   const H = M.yBot - M.yTop + 2 * CW, D = M.zMax - M.zMin;
-  const fitR = Math.hypot(W_RV, H, D) / 2 / Math.sin(W3.cam.fov * Math.PI / 360) / Math.min(1, W3.cam.aspect) * .8;
+  const fitR = Math.hypot(W_RV, H, D) / 2 / Math.sin(W3.cam.fov * Math.PI / 360) / Math.min(1, W3.cam.aspect) * .88;
   const to = { f: [0, Math.PI / 2], b: [Math.PI, Math.PI / 2], r: [Math.PI / 2, Math.PI / 2], l: [-Math.PI / 2, Math.PI / 2], t: [0, .0001], u: [0, Math.PI - .0001], home: [.55, 1.05], fit: [W3.sph.th, W3.sph.ph] }[v];
   if (!to) return;
   W3.tgt.set(0, H / 2, -M.D / 2);

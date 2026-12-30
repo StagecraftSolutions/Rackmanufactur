@@ -6,12 +6,11 @@ Web configurator for 19″ rack cases with connector panels, devices and rack pa
 
 Cases: **ProCase Pro rack modules** and **ProCase QSD racks** (procaseshop.de) and **Thon** racks from Thomann. Connector panels, blank/vent panels, rack shelves and drawers from Adam Hall, D-size inserts from Seetronic and Neutrik. All product data (devices, views, connectors, cases, rack parts, weights) comes from the [Stagecraft Library](https://library.stagecraft.solutions/) – this repository holds no product data.
 
-## Four steps
+## Three steps
 
 1. **Project & case:** project name, client, note. Choose a rack case from cards (filter ProCase / Thomann / with rear rail), height, depth, rear rail, lids.
-2. **Configurator:** live view with front, side and rear view. Add elements via a popup with the tabs **Modules**, **Devices** (library folders, search, several devices with quantity at once) and **Custom elements**, or with the **+** that appears when hovering over a free spot. "In the rack" list, inspector on the right.
-3. **Wiring:** connect ports, choose cables, 3D view with routed cables.
-4. **Overview:** everything needed to build the rack yourself – finished front, rear and side view (no selection), **modules by panel** from top to bottom (view, parts, connectors with their rear connection: soldered, screwed, plugged …, DXF and drill template for custom panels), case, **devices by mounting location**, cables and small parts, sourcing per supplier with shop links, **build notes in chronological order** (order → build panels → prepare case → shelves and drawers → mount devices → wire → label → test, incl. testing by a qualified electrician for mains panels). Per panel: build yourself, request a kit or request it assembled; per device: procure yourself, request or owned. Requested items leave the sourcing list and appear under "Request" (price on request).
+2. **Editor:** fitting and wiring in one place, with front, rear, side and 3D view. In every view: click a free slot to add an element (popup with the tabs **Modules**, **Devices** and **Custom elements**), drag a module to move it, tap two ports to connect them. In 3D a module is clicked first, then dragged – seen from the side also between front and rear rail. Ports, connections and cables are listed below the rack.
+3. **Overview:** everything needed to build the rack yourself – finished front, rear and side view (no selection), **modules by panel** from top to bottom (view, parts, connectors with their rear connection: soldered, screwed, plugged …, DXF and drill template for custom panels), case, **devices by mounting location**, cables and small parts, sourcing per supplier with shop links, **build notes in chronological order** (order → build panels → prepare case → shelves and drawers → mount devices → wire → label → test, incl. testing by a qualified electrician for mains panels). Per panel: build yourself, request a kit or request it assembled; per device: procure yourself, request or owned. Requested items leave the sourcing list and appear under "Request" (price on request).
 
 ## Features
 

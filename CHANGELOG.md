@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-30 – One editor for fitting and wiring, also in 3D
+
+- **Configurator and wiring are one step now ("Editor")** with the views front, rear, side and 3D. Every view can add, move and connect; ports and cables can be hidden.
+- **3D is an editor:** click a free slot to add, click a module and drag it to another rack unit or, seen from the side, to the other rail (with a preview of the target), tap two ports to connect them.
+- **Rear view:** front-mounted modules can be selected and moved from behind; new rear modules are added at the rails. **Side view:** free slots at both rails, ports and cables; ports in one line of sight share a dot with a number and open a list.
+- The 3D viewer (`v3Events`: navigation, picking, dragging) is separate from the rack logic (`RACK3`), so other planners can use it.
+- Saved projects keep working: the format is unchanged, projects saved in the old step 3 open in the editor. The overview is step 3 in the navigation.
+
 ## 2026-12-30 – Device browser with folders
 
 - **Adding devices works like choosing from the inventory in StageCraft:** the tab "Devices" shows the folders of the Stagecraft Library (area › category, with counts) on the left, search and device list with front view, size, price and "in the rack" on the right. Pick several devices with a quantity, across folders and searches, and add them together with "Add" or Enter.
