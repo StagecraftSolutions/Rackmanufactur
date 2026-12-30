@@ -747,8 +747,9 @@ dialog.add.devdlg { width: min(1080px, calc(100vw - 32px)); }
 .dp-search input { padding-left: 32px; font-size: 14px; }
 .dp-tree { --in: 0px; overflow-y: auto; padding: 6px; border-right: 1px solid var(--line); font-size: 13px; scrollbar-width: thin; }
 .dp-tree ul { list-style: none; margin: 0; padding: 0; }
-.dp-tree ul ul { --in: 26px; --rail: 34px; position: relative; margin-bottom: 4px; }
+.dp-tree ul ul { --in: 26px; --rail: 12px; position: relative; margin-bottom: 4px; }
 .dp-tree ul ul ul { --in: 44px; --rail: 38px; }
+.dp-tree ul ul ul ul { --in: 62px; --rail: 56px; }
 .dp-tree ul ul::before { content: ""; position: absolute; top: 0; bottom: 4px; left: var(--rail); width: 1px; background: var(--line); }
 .dp-node { display: flex; align-items: center; min-height: 32px; border-radius: 4px; padding-left: var(--in); color: var(--fg); }
 .dp-node.all { margin-bottom: 6px; }
@@ -767,7 +768,8 @@ dialog.add.devdlg { width: min(1080px, calc(100vw - 32px)); }
 .dp-open .nm { flex: 1 1 auto; min-width: 0; padding: 6px 0; line-height: 1.4; overflow-wrap: break-word; }
 .dp-node .dp-open .ct { flex: none; font-family: var(--f-body); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--faint); }
 .dp-node.on svg, .dp-node.path .dp-open svg, .dp-node.on .ct { color: var(--accent); }
-@media (pointer: coarse) { .dp-node, .dp-tw, .dp-open { min-height: 40px; } .dp-tw { width: 32px; } .dp-tree ul ul { --rail: 42px; } }
+@media (pointer: coarse) { .dp-node, .dp-tw, .dp-open { min-height: 40px; } .dp-tw { width: 32px; } .dp-tree ul ul { --rail: 16px; } .dp-tree ul ul ul { --rail: 42px; } .dp-tree ul ul ul ul { --rail: 60px; } }
+.dp-fold { display: none; }
 .dp-list { overflow-y: auto; }
 .dp-list table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .dp-list th { position: sticky; top: 0; z-index: 1; background: var(--surface); box-shadow: inset 0 -1px var(--line); height: 38px; padding: 0 8px; text-align: left; font-family: inherit; font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; white-space: nowrap; color: var(--fg-2); }
@@ -788,11 +790,18 @@ dialog.add.devdlg { width: min(1080px, calc(100vw - 32px)); }
 .dp-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface-2); font-size: 13px; }
 .dp-foot .hint { flex: 1 1 200px; margin: 0; font-size: 12px; }
 .dp-foot .primary { margin-left: auto; }
-@media (max-width: 700px) {
+@media (max-width: 767px) {
   #addDlg .dlg-head .target { order: 3; width: 100%; margin: 0; white-space: nowrap; }
   #addDlg .dlg-close { margin-left: auto; }
-  .dlg-body.devpick { grid-template: auto minmax(0, 30%) minmax(0, 1fr) auto / minmax(0, 1fr); height: calc(100vh - 210px); }
-  .dp-tree { border-right: 0; border-bottom: 1px solid var(--line); }
+  .dlg-body.devpick { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); height: calc(100vh - 210px); }
+  /* the button "Ordner: …" swaps the list for the tree */
+  .dp-fold { flex: 1 1 100%; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); text-align: left; cursor: pointer; }
+  .dp-fold svg { flex: none; color: var(--faint); }
+  .dp-fold svg:last-child { margin-left: auto; transform: rotate(90deg); }
+  .dp-fold[aria-expanded="true"] svg:last-child { transform: rotate(-90deg); }
+  .dp-fold b { min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dp-tree { border-right: 0; }
+  .devpick:not(.folders) .dp-tree, .devpick.folders .dp-list { display: none; }
   .dp-foot .hint, .dp-list .opt-col { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .dp-tw svg { transition: none; } }
@@ -1659,6 +1668,7 @@ document.documentElement.lang = LANG;
   "optional": "optional",
   "Ordner": "Folders",
   "Ordner wieder verbinden": "Reconnect folder",
+  "Ordner:": "Folder:",
   "Ordnerzugriff ist hier nicht erlaubt": "Folder access is not allowed here",
   "Original {2} mm. In der Fertigung steht: mit Winkelschleifer kürzen.": "Original {2} mm. The build notes say: shorten with an angle grinder.",
   "passt": "fits",
@@ -6248,7 +6258,7 @@ function dpHtml(shIt) {
   const where = !shIt ? '' : Sh.mode === 'grid' ? (Sh.cells === 2 ? (x ? 'rechte Hälfte' : 'linke Hälfte') : `ab ${x + 1}/6`) : `ab ${x} mm von links`;
   return `<div class="dp-head"><div class="dp-search">${dpIco('search', 14, 2)}<input id="devSearch" type="search" autocomplete="off" value="${esc(DP.q)}" placeholder="Gerät suchen, z. B. Teranex, ULXD, UniFi …" aria-label="Gerät suchen"></div>`
     + (shIt ? `<span class="eyebrow">${esc(Sh.short)} · ${heRange(shIt)} · ${esc(where)}</span><button type="button" class="btn sm" data-shall>Alle Geräte zeigen</button>` : '')
-    + `</div><nav class="dp-tree" id="dpTree" aria-label="Ordner"></nav><div class="dp-list" id="dpList"></div><div class="dp-foot" id="dpFoot"></div>`;
+    + `<button type="button" class="dp-fold" id="dpFold" data-dpfold aria-expanded="false" aria-controls="dpTree"></button></div><nav class="dp-tree" id="dpTree" aria-label="Ordner"></nav><div class="dp-list" id="dpList"></div><div class="dp-foot" id="dpFoot"></div>`;
 }
 function dpDraw() {
   const M = dpModel(dpShelf());
@@ -6267,6 +6277,8 @@ function dpTree(M) {
   const list = nodes => `<ul>${nodes.filter(n => n.count).map(n => { const kids = n.kids.some(c => c.count); return `<li>${row(n.id, n.name, n.icon, n.count, kids)}${kids && DP.open.has(n.id) ? list(n.kids) : ''}</li>`; }).join('')}</ul>`;
   el.innerHTML = row('', 'Alle Geräte', 'alle', M.devs.length, false) + list(M.roots) + (M.loose ? row(DP_NONE, 'Ohne Ordner', 'folder', M.loose, false) : '');
   el.scrollTop = top;
+  const cur = DP.folder == null ? 'Alle Geräte' : DP.folder === DP_NONE ? 'Ohne Ordner' : M.nodes.get(DP.folder).name;
+  $('#dpFold').innerHTML = `${dpIco('folder')}<span>Ordner:</span><b>${esc(cur)}</b>${dpIco('chev', 14, 2.4)}`;
   if (had) { const b = [...el.querySelectorAll('button')].find(q => had[0] != null ? q.dataset.dpopen === had[0] : q.dataset.dptw === had[1]); if (b) b.focus(); }
 }
 let dpSeen = null;   // draws the front views only when a row scrolls into sight
@@ -6315,17 +6327,26 @@ function dpPick(k, v) {
   dpFoot();
 }
 function dpFocus() { const i = $('#devSearch'); if (i && window.matchMedia('(hover: hover)').matches) i.focus(); }
+function dpFolders(open) {   // phones: folder tree instead of the list
+  const b = $('#dpFold'), was = b.getAttribute('aria-expanded') === 'true';
+  b.closest('.devpick').classList.toggle('folders', open); b.setAttribute('aria-expanded', open);
+  if (was && !open && document.activeElement !== $('#devSearch')) b.focus();
+}
 function dpClick(t) {
+  const fo = t.closest('[data-dpfold]'); if (fo) { dpFolders(fo.getAttribute('aria-expanded') !== 'true'); return true; }
   const tw = t.closest('[data-dptw]'); if (tw) { const id = tw.dataset.dptw; DP.open.has(id) ? DP.open.delete(id) : DP.open.add(id); dpTree(dpModel(dpShelf())); return true; }
-  const op = t.closest('[data-dpopen]'); if (op) { const id = op.dataset.dpopen; DP.folder = id || null; if (id) DP.open.add(id); dpDraw(); return true; }
+  const op = t.closest('[data-dpopen]'); if (op) { const id = op.dataset.dpopen; DP.folder = id || null; if (id) DP.open.add(id); dpDraw(); dpFolders(false); return true; }
   if (t.closest('[data-dpclear]')) { DP.picked.clear(); dpDraw(); dpFocus(); return true; }
   if (t.closest('[data-dpadd]')) { dpAdd(); return true; }
   const row = t.closest('[data-dprow]');
-  if (row && !row.classList.contains('off') && !t.closest('[data-dpq]')) { const k = row.dataset.dprow; dpPick(k, DP.picked.has(k) ? null : '1'); return true; }
+  if (row && !row.classList.contains('off') && !t.closest('[data-dpq]')) { const k = row.dataset.dprow; dpPick(k, DP.picked.has(k) ? null : '1');
+    // a click on the row leads straight to the quantity; the checkbox keeps the focus for keyboard use
+    if (DP.picked.has(k) && !t.closest('[data-dpck]') && window.matchMedia('(hover: hover)').matches) { const q = row.querySelector('[data-dpq]'); q.focus(); q.select(); }
+    return true; }
   return false;
 }
 document.addEventListener('input', e => {
-  if (e.target.id === 'devSearch') { DP.q = e.target.value; dpList(dpModel(dpShelf())); return; }
+  if (e.target.id === 'devSearch') { DP.q = e.target.value; dpFolders(false); dpList(dpModel(dpShelf())); return; }
   if (e.target.dataset.dpq != null) { const v = e.target.value = e.target.value.replace(/\D/g, '').slice(0, 2); dpPick(e.target.dataset.dpq, v || null); }
 });
 $('#addDlg').addEventListener('keydown', e => {

@@ -5,6 +5,7 @@
 - **Adding devices works like choosing from the inventory in StageCraft:** the tab "Devices" shows the folders of the Stagecraft Library (area › category, with counts) on the left, search and device list with front view, size, price and "in the rack" on the right. Pick several devices with a quantity, across folders and searches, and add them together with "Add" or Enter.
 - The first device goes to the chosen rack unit, further ones into the next free gaps; devices without rack ears share a matching shelf or rack kit. A free slot in a shelf only lists devices that fit there.
 - The popup uses the colours and type of StageCraft (light and dark); the folder tree looks like the one of the Stagecraft Library, with an icon per area and a guide line for subfolders.
+- A click on a device row selects it and puts the cursor into the quantity. On phones a button "Folder: …" opens the tree in place of the list.
 - The loader also reads `rackmanufaktur/catalog.json` (category tree). Library states without it show the device groups as folders. An older browser cache still starts the app offline and is renewed once online.
 
 ## 2026-12-30 – Device views closer to the originals
