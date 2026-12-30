@@ -799,6 +799,7 @@ dialog.add.devdlg { width: min(1080px, calc(100vw - 32px)); }
 .dp-list td b { display: block; font-size: 13.5px; font-weight: 500; line-height: 1.3; }
 .dp-list td small { display: block; font-size: 11.5px; color: var(--muted); }
 .dp-list .qty { width: 58px; padding: 4px 6px; text-align: right; }
+.dp-more { display: none; }
 .dp-thumb { display: block; width: 128px; height: 34px; }
 .dp-thumb svg { display: block; width: 100%; height: 100%; }
 .dp-none { padding: 40px 16px; text-align: center; color: var(--muted); font-size: 13.5px; }
@@ -819,6 +820,7 @@ dialog.add.devdlg { width: min(1080px, calc(100vw - 32px)); }
   .dp-tree { border-right: 0; }
   .devpick:not(.folders) .dp-tree, .devpick.folders .dp-list { display: none; }
   .dp-foot .hint, .dp-list .opt-col { display: none; }
+  .dp-more { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) { .dp-tw svg { transition: none; } }
 .devcompact .opts { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px; }
@@ -1172,6 +1174,8 @@ document.documentElement.lang = LANG;
   ", in der Ansicht ziehen zum Tauschen": ", drag in the view to swap",
   ", Loch für TRUE1 Out aufbohren": ", drill out the hole for TRUE1 Out",
   ", von vorn": ", from the front",
+  "HE": "U",
+  "Höheneinheiten": "Rack units",
   "· {0} Projekte aktualisiert": "· {0} projects updated",
   "· {0} Projekte übernommen": "· {0} projects added",
   "· 1-mm-Schritte statt 0,5-HE-Raster": "· 1 mm steps instead of the 0.5 U grid",
@@ -7789,6 +7793,8 @@ const DP_ICON = {
   chev: '<path d="m9 6 6 6-6 6"/>',
 };
 const dpIco = (k, s = 17, w = 1.8) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DP_ICON[k] || DP_ICON.folder}</svg>`;
+// rack units a device takes up; devices without rack ears count with their shelf, desktop devices not at all
+const dpHE = d => d.fit === 'rack' ? d.he : d.fit === 'desk' ? null : d.fit === 'free' && devH(d) > HE - 4 ? 2 : 1;
 const dpShelf = () => (dlg.shelf && state.items.find(i => i.id === dlg.shelf.id && i.kind === 'shelf')) || null;
 const dpFold = s => String(s).toLowerCase().replace(/,(?=\d)/g, '.').replace(/(\d)\s+(?=(mm|cm|kg|he|u|w|v|a)(?![a-zäöü]))/g, '$1');
 const dpQty = k => Math.min(DP_MAX, Math.max(1, parseInt(DP.picked.get(k), 10) || 1));
@@ -7851,8 +7857,7 @@ function dpTree(M) {
 }
 let dpSeen = null;   // draws the front views only when a row scrolls into sight
 function dpList(M) {
-  const el = $('#dpList'), rows = dpMatches(M, DP.folder), used = new Map();
-  state.items.forEach(it => updOf(it).forEach(k => used.set(k, (used.get(k) || 0) + 1)));
+  const el = $('#dpList'), rows = dpMatches(M, DP.folder);
   if (dpSeen) dpSeen.disconnect();
   el.scrollTop = 0;
   if (!rows.length) {
@@ -7860,13 +7865,15 @@ function dpList(M) {
     el.innerHTML = `<div class="dp-none"><div>${M.devs.length ? 'Kein Gerät gefunden.' : 'An dieser Stelle passt kein Gerät aus der Datenbank.'}</div>${n ? `<button type="button" class="btn sm" data-dpopen=""><span>In allen Ordnern suchen</span> <b>${n}</b></button>` : ''}</div>`;
     return;
   }
-  el.innerHTML = `<table><colgroup><col style="width:36px"><col class="opt-col" style="width:144px"><col><col class="opt-col" style="width:96px"><col class="opt-col" style="width:104px"><col style="width:78px"></colgroup>
-    <thead><tr><th><span class="sr">Auswahl</span></th><th class="opt-col">Ansicht</th><th>Gerät</th><th class="r opt-col">Preis</th><th class="r opt-col">Im Rack</th><th class="r">Menge</th></tr></thead><tbody>${rows.map(({ k, d, c }) => {
+  el.innerHTML = `<table><colgroup><col style="width:36px"><col class="opt-col" style="width:144px"><col><col class="opt-col" style="width:60px"><col class="opt-col" style="width:84px"><col class="opt-col" style="width:84px"><col style="width:78px"></colgroup>
+    <thead><tr><th><span class="sr">Auswahl</span></th><th class="opt-col">Ansicht</th><th>Gerät</th><th class="r opt-col" title="Höheneinheiten">HE</th><th class="r opt-col">Tiefe</th><th class="r opt-col">Gewicht</th><th class="r">Menge</th></tr></thead><tbody>${rows.map(({ k, d, c }) => {
     const on = DP.picked.has(k), off = d.fit === 'desk', path = c !== DP_NONE && c !== DP.folder && M.names.get(c);
+    const he = dpHE(d), kg = d.kg != null && `${d.kg.toLocaleString(LOC, { maximumFractionDigits: 1 })} kg`;
+    const more = off ? '' : [d.fit !== 'rack' || he == null ? '' : fmtHE(he), d.d && `${d.d} mm tief`, kg].filter(Boolean).join(' · ');   // phones: instead of the columns
     return `<tr data-dprow="${esc(k)}" class="${off ? 'off' : on ? 'on' : ''}"><td>${off ? '' : `<input type="checkbox" data-dpck="${esc(k)}" aria-label="${esc(tr(d.n))}"${on ? ' checked' : ''}>`}</td>
       <td class="opt-col"><span class="dp-thumb" data-dpth="${esc(k)}" aria-hidden="true"></span></td>
-      <td><b>${esc(d.n)}</b><small>${esc(fitTxt(d))}${d.d && !off ? ` · ${d.d} mm tief` : ''}${d.ph ? ' · Platzhalter' : ''}</small>${path ? `<small>${path.map(p => `<span>${esc(p)}</span>`).join(' › ')}</small>` : ''}</td>
-      <td class="r opt-col">${d.price != null ? EUR.format(d.price) : '–'}</td><td class="r opt-col">${used.get(k) || ''}</td>
+      <td><b>${esc(d.n)}</b><small>${d.fit === 'rack' ? '19″' : esc(fitTxt(d))}${more ? `<span class="dp-more"> · ${esc(more)}</span>` : ''}${d.ph ? ' · Platzhalter' : ''}</small>${path ? `<small>${path.map(p => `<span>${esc(p)}</span>`).join(' › ')}</small>` : ''}</td>
+      <td class="r opt-col">${he ? fmtN(he) : '–'}</td><td class="r opt-col">${d.d ? `${d.d} mm` : '–'}</td><td class="r opt-col">${kg || '–'}</td>
       <td class="r">${off ? '' : `<input class="qty" type="text" inputmode="numeric" data-dpq="${esc(k)}" aria-label="${esc(`${tr('Menge')} ${tr(d.n)}`)}" value="${esc(DP.picked.get(k) ?? '')}">`}</td></tr>`; }).join('')}</tbody></table>`;
   dpSeen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { dpSeen.unobserve(e.target); dpThumb(e.target); } }), { root: el, rootMargin: '200px' });
   el.querySelectorAll('[data-dpth]').forEach(t => dpSeen.observe(t));
@@ -7946,7 +7953,7 @@ function dpAdd() {
   if (!list.length) return;
   const side = dlg.side, made = []; let last = null, pos = dlg.pos, used = !!dlg.shelf;
   list.forEach(k => {
-    const d = DEVDB[k], he = d.fit === 'rack' ? d.he : devH(d) > HE - 4 && d.fit === 'free' ? 2 : 1, n = state.items.length;
+    const d = DEVDB[k], he = dpHE(d), n = state.items.length;
     last = putDev(k, side, used ? nextFree(side, he, pos) : pos, made);
     if (state.items.length > n) { made.push(last); used = true; pos = last.pos + last.he; }
   });
