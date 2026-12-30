@@ -107,7 +107,7 @@ node scripts/i18n.mjs import
 | `public/` | the site: `index.html`, `impressum.html`, `datenschutz.html` (German legal pages), `.htaccess`, `assets/` |
 | `public/assets/fonts/` | Barlow Condensed, IBM Plex Sans/Mono as WOFF2 (OFL 1.1) |
 | `public/assets/vendor/` | jsPDF 2.5.1 (MIT) |
-| `scripts/` | translation tools |
+| `scripts/` | translation tools, `look.mjs` (checks the uniform look, see `AGENTS.md`) |
 
 The public instance runs as a Docker container on its own server; the deployment setup is not part of this repository. The old address td-media.eu/rackwerk redirects (301) to rack.stagecraft.solutions; that redirect lives in the td-media.eu website repository.
 

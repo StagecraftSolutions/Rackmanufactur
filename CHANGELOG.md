@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 – Shared source for the look
+
+- Colours and type are taken from StageCraft as a generated block instead of being typed in twice; nothing looks different.
+- New check `node scripts/look.mjs` (also in CI) reports new own colours, fonts, font sizes and corner radii.
+
 ## 2026-12-30 – Free arrangement of devices
 
 - **Devices in a free rack shelf can be placed anywhere inside it:** drag them in 3D across the shelf floor (also in depth), turn them (R / Shift+R, buttons or an angle) and put them on top of each other. Shift-drag (or dragging in a level view) changes the height.

@@ -40,6 +40,12 @@ If `import` stops with ERROR, fix the dictionary – do not force anything.
 3. Do not reintroduce built-in fallbacks for product data (e.g. views or devices "defined in code"). If the library lacks something, add it to the library.
 4. The app must keep working offline with the cached catalog and the project snapshot.
 
+## Look
+
+Colours and type come from StageCraft (`apps/web/src/tokens.css`) as the `LOOK` block in `public/index.html`; the names in the first `:root` are aliases. Do not edit the block or `scripts/look.mjs` here, both are written by `node scripts/look.mjs sync ../Rackmanufactur` in StageCraft. The block must stay **after** the first `:root`: `scripts/sync-renderer.mjs` in the Library reads the `--hw-*` values from there.
+
+Run `node scripts/look.mjs` before a commit (CI does too). It reports new own colours, fonts, font sizes and corner radii in the CSS; existing ones are listed in `look.json` and may only become fewer. Material in drawings: use or add a `--hw-*` variable. Justified exception: comment `look-ok: reason` on the same line.
+
 ## Translations (`data/i18n/`)
 
 Keys are the German UI texts, values the English translation. Keep placeholders `{0}`, `{1}` …; keep the tone short and neutral. New texts appear with an empty value after `node scripts/i18n-extract.mjs`. Device names and groups (`n`, `g`) are German in the library and are translated through `catalog.json`; connector texts (`io`, labels `l`) are English already.
