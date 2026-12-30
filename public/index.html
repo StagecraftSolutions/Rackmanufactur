@@ -1135,6 +1135,9 @@ const LANG = (() => { try { const l = localStorage.getItem('rm-lang'); if (l ===
 const LOC = LANG === 'en' ? 'en-GB' : 'de-DE';
 document.documentElement.lang = LANG;
 /* DATA:I18N */ const I18N_EN = {
+  "Zum Verkabeln oben „Anschlüsse und Kabel“ anhaken.": "To wire, tick “Ports and cables” above.",
+  "Zwei Punkte antippen verbindet.": "Tap two dots to connect.",
+  "Zwei Punkte antippen verbindet. Punkte mit Zahl fassen mehrere Anschlüsse zusammen.": "Tap two dots to connect. Dots with a number stand for several ports.",
   "– bleibt beim Umschalten der Ansicht gewählt. Jetzt den zweiten Anschluss antippen.": "– stays selected when switching the view. Now tap the second port.",
   "– Maße prüfen": "– check dimensions",
   "– Stecker nicht enthalten": "– connector not included",
@@ -2044,9 +2047,9 @@ document.documentElement.lang = LANG;
   "Bestücken und verkabeln, 2D und 3D": "Fit out and wire, 2D and 3D",
   "Die 3D-Ansicht mit verlegten Kabeln steht im Editor (Ansicht 3D).": "The 3D view with routed cables is in the editor (view 3D).",
   "Diese Verbindungen passen nicht oder verweisen auf entfernte Anschlüsse – im Editor korrigieren, sie stehen nicht in der Stückliste.": "These connections do not fit or point to removed ports – fix them in the editor, they are not in the bill of materials.",
-  "Freie Stelle anklicken fügt ein, Ziehen verschiebt, zwei Punkte antippen verbindet. Gestrichelt: hinten montierte Module.": "Click a free slot to add, drag to move, tap two dots to connect. Dashed: rear-mounted modules.",
-  "Front links. Rot = Kollision zwischen vorn und hinten montierten Modulen. Punkte mit Zahl fassen mehrere Anschlüsse zusammen.": "Front on the left. Red = collision between front- and rear-mounted modules. Dots with a number stand for several ports.",
-  "Modul anklicken, dann ziehen: hoch und runter, von der Seite gesehen auch zwischen vorderer und hinterer Schiene. Freie Stelle anklicken fügt ein, zwei Punkte antippen verbindet. Neben dem Rack ziehen dreht, rechts ziehen verschiebt, Mausrad zoomt.": "Click a module, then drag it: up and down, seen from the side also between front and rear rail. Click a free slot to add, tap two dots to connect. Drag beside the rack to orbit, right drag to pan, mouse wheel to zoom.",
+  "Freie Stelle anklicken fügt ein, Ziehen verschiebt. Gestrichelt: hinten montierte Module.": "Click a free slot to add, drag to move. Dashed: rear-mounted modules.",
+  "Front links. Rot = Kollision zwischen vorn und hinten montierten Modulen.": "Front on the left. Red = collision between front- and rear-mounted modules.",
+  "Modul anklicken, dann ziehen: hoch und runter, von der Seite gesehen auch zwischen vorderer und hinterer Schiene. Freie Stelle anklicken fügt ein. Neben dem Rack ziehen dreht, rechts ziehen verschiebt, Mausrad zoomt.": "Click a module, then drag it: up and down, seen from the side also between front and rear rail. Click a free slot to add. Drag beside the rack to orbit, right drag to pan, mouse wheel to zoom.",
   "Noch keine Verbindungen – im Editor verkabeln.": "No connections yet – wire in the editor.",
   "Oder in einer der Ansichten auf eine freie Stelle im Rack klicken. Module per Ziehen verschieben, in 3D vorher anklicken.": "Or click a free slot in the rack in any view. Drag modules to move them; in 3D, click them first.",
   "Verbindungen aus dem Editor. Kabel, Meterware und Kabelstecker stehen in der Stückliste, Lötarbeiten unter Fertigung.": "Connections from the editor. Cables, bulk cable and cable plugs are in the bill of materials, soldering is in the build notes.",
@@ -5100,15 +5103,15 @@ function renderNotes() {
   $('#labelPdfAll').disabled = !state.items.some(i => i.kind === 'label');
 }
 const HINTS = {
-  front: 'Freie Stelle anklicken fügt ein, Ziehen verschiebt, zwei Punkte antippen verbindet. Gestrichelt: hinten montierte Module.',
+  front: 'Freie Stelle anklicken fügt ein, Ziehen verschiebt. Gestrichelt: hinten montierte Module.',
   rear: 'Von hinten gesehen, seitenverkehrt. Auch vorn montierte Module (abgedunkelt) lassen sich ziehen. Neue Module hinten: an den Schienen auf + klicken.',
-  side: 'Front links. Rot = Kollision zwischen vorn und hinten montierten Modulen. Punkte mit Zahl fassen mehrere Anschlüsse zusammen.',
-  '3d': 'Modul anklicken, dann ziehen: hoch und runter, von der Seite gesehen auch zwischen vorderer und hinterer Schiene. Freie Stelle anklicken fügt ein, zwei Punkte antippen verbindet. Neben dem Rack ziehen dreht, rechts ziehen verschiebt, Mausrad zoomt.',
+  side: 'Front links. Rot = Kollision zwischen vorn und hinten montierten Modulen.',
+  '3d': 'Modul anklicken, dann ziehen: hoch und runter, von der Seite gesehen auch zwischen vorderer und hinterer Schiene. Freie Stelle anklicken fügt ein. Neben dem Rack ziehen dreht, rechts ziehen verschiebt, Mausrad zoomt.',
 };
 /* ---------- Editor stage: one view for fitting and wiring ----------
    All four views offer the same actions: add into a free slot, move a module, connect two ports. The 2D views draw the
    ports and cables on top of the rack (wireOverlay), 3D uses RACK3 on top of the generic viewer (v3Events). */
-let WSHOW = true;   // ports and cables visible
+let WSHOW = false;   // ports and cables visible: only while wiring, so the plain rack stays readable
 const hasWireData = () => !!(WIRE.ioFaces && WIRE.faces);
 function wireCtx() {
   state.wires = state.wires || [];   // new projects start without a list
@@ -5130,7 +5133,8 @@ function renderStage(L) {
     const svg = view === 'side' ? sideSVG(L) : rackSVG(L, view, { inner });
     st.innerHTML = WSHOW && !sbxEditing() ? svg.slice(0, -6) + wireOverlay(ctx) + '</svg>' : svg;
   }
-  $('#stageHint').textContent = inner ? 'Vordere Ebene ausgeblendet: Rückseiten der gegenüberliegenden Module, zum Verkabeln. Zum Verschieben wieder einblenden.' : HINTS[view];
+  const wire = !WSHOW ? 'Zum Verkabeln oben „Anschlüsse und Kabel“ anhaken.' : view === 'side' ? 'Zwei Punkte antippen verbindet. Punkte mit Zahl fassen mehrere Anschlüsse zusammen.' : 'Zwei Punkte antippen verbindet.';
+  $('#stageHint').innerHTML = `<span>${inner ? 'Vordere Ebene ausgeblendet: Rückseiten der gegenüberliegenden Module, zum Verkabeln. Zum Verschieben wieder einblenden.' : HINTS[view]}</span> <span>${wire}</span>`;
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
   $('#wshow').checked = WSHOW; $('#whide').checked = WHIDE; $('#whideBox').hidden = !flat;
   renderEdSel(ctx);
@@ -6188,6 +6192,7 @@ $('#wiring').addEventListener('click', e => {
 // Anschluss antippen (Liste, 2D- oder 3D-Ansicht): erster wählt, zweiter verbindet
 function wirePort(k) {
   const { idx } = wireCtx(), w = state.wires.find(x => x.a === k || x.b === k);
+  WSHOW = true;   // also when picked in the list
   if (WSEL === k) { WSEL = null; renderWire(); return; }
   if (w) { WHI = w.id; toast('Anschluss ist schon verbunden – Kabel löschen, um ihn neu zu verbinden'); renderWire(); return; }
   if (!WSEL) { WSEL = k; WHI = null; renderWire(); return; }
@@ -6198,7 +6203,7 @@ function wirePort(k) {
   const ck = wireCheck(A, B); if (ck.st === 'bad') toast(`Verbunden, aber: ${ck.msg}`);
   renderSoft();
 }
-const wireMark = id => { WHI = WHI === id ? null : id; WSEL = null; renderWire(); };
+const wireMark = id => { WHI = WHI === id ? null : id; WSEL = null; if (WHI) WSHOW = true; renderWire(); };
 // Actions on the editor card (all views): ports, cables, view switch, display options
 $('.stage-card').addEventListener('click', e => {
   const t = e.target, pop = $('#portPop');
@@ -6217,7 +6222,7 @@ $('.stage-card').addEventListener('click', e => {
   if (!t.closest('#portPop')) pop.hidden = true;
 });
 $('.stage-card').addEventListener('change', e => {
-  if (e.target.id === 'wshow') WSHOW = e.target.checked; else if (e.target.id === 'whide') WHIDE = e.target.checked; else return;
+  if (e.target.id === 'wshow') { WSHOW = e.target.checked; if (!WSHOW) WSEL = WHI = null; } else if (e.target.id === 'whide') WHIDE = e.target.checked; else return;
   renderStage(layout());
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && (WSEL || WHI) && !sbxEditing() && !document.querySelector('dialog[open]')) { WSEL = WHI = null; if (state.step === 2) renderWire(); } });

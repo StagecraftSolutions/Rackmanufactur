@@ -5,6 +5,7 @@
 - **Colours, type and controls of the whole app follow StageCraft** (light and dark): white cards with fine lines, IBM Plex Sans for headings and figures, blue primary buttons, selected views and steps in soft blue. The wordmark with the yellow and black stripe stays.
 - Drawings of racks, panels and devices, label strips and exports are unchanged. `--f-display` and `--f-mono` are now meant for drawings; interface styles use the colour tokens in `:root`.
 - On phones all steps fit next to each other.
+- **Editor:** the dots of the ports and the cables only show while "Ports and cables" is ticked; it is off at the start. Highlighting a cable in the list ticks it.
 
 ## 2026-12-30 – One editor for fitting and wiring, also in 3D
 
