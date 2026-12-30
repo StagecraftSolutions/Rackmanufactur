@@ -2186,6 +2186,7 @@ document.documentElement.lang = LANG;
   "{0} Kabel · {1} von {2} verbunden": "{0} cables · {1} of {2} connected",
   "Noch keine Verbindungen. In der Ansicht den ersten Anschluss anklicken, dann den zweiten.": "No connections yet. Click the first port in the view, then the second.",
   "Zwei Punkte antippen oder von einem zum anderen ziehen verbindet, Esc hebt die Auswahl auf.": "Tap two dots or drag from one to the other to connect, Esc clears the selection.",
+  "Handsender {0}": "Handheld {0}",
   "110 Ω, 2 × 0,22 mm², geschirmt, für XLR 5-pol/AES3": "110 Ω, 2 × 0.22 mm², shielded, for XLR 5-pin/AES3",
   "12G-Eignung prüfen": "check 12G suitability",
   "2 × 0,22 mm², geschirmt, für XLR 3-pol": "2 × 0.22 mm², shielded, for XLR 3-pin",
@@ -3031,6 +3032,10 @@ const ioTxt = s => parseIO(s).map(p => p.n > 1 ? `${p.n}× ${p.txt || p.t}` : (p
 const DRAWERS = Object.fromEntries(Object.entries(PARTS.drawers).map(([k, o]) => [k, partDrawer(o)]));
 // Schubladen-Inlays (parts.json: inlays): Form und Taschen kommen aus der Library
 const INLAYS = { ...(PARTS.inlays || {}) };
+// Handsender für die Plätze im Inlay; ohne eigene Wahl liegt das zum Inlay passende Modell drin
+const HANDHELDS = { ...(PARTS.handhelds || {}) };
+const micOf = (it, I, n) => { const v = it.mics && it.mics[n]; return v == null ? I.mic || '' : v; };
+const micSlots = I => (I.gear || []).filter(g => g.t === 'handheld').length;
 const inlayFits = (it, I) => { const i = drawerInner(it); return !!I && !!I.inlay && i.w >= I.inlay.w - 5 && i.d >= I.inlay.d - 3 && i.h >= I.inlay.h; };
 const inlayInfo = it => it.kind === 'drawer' && INLAYS[it.inlay] && inlayFits(it, INLAYS[it.inlay]) ? INLAYS[it.inlay] : null;
 const inlayOf = it => { const I = inlayInfo(it); return I ? I.inlay : null; };
@@ -4949,7 +4954,9 @@ function bom() {
       case 'loose': it.devs.forEach(o => { const d = devOf(o.dev); add('sdev_' + (o.id || it.id + '_' + o.x), { n: `${o.owned ? 'Gerät (vorhanden): ' : ''}${d.n} (frei im Case)`, art: d.art ? d.mk + ' ' + d.art : '', price: d.price ?? null, src: d.price != null ? 'web' : 'check', q: d.price != null ? 'UVP/Webpreis Hersteller' : 'Preis eintragen', shop: d.mk, own: !!o.owned, kg: d.kg ?? null, url: d.url || '' }, 1); }); break;
       case 'label': add('label', withKg(ART.label, 'art:label'), 1); break;
       case 'brush': add('brush', withKg(ART.brush, 'art:brush'), 1); break;
-      case 'drawer': { const D = drawerOf(it), k = D.key(it.he); add(k, withKg(ART[k], 'art:' + k), 1); const I = inlayInfo(it); if (I) add('inlay_' + it.inlay, withKg(I, 'inlay:' + it.inlay), 1); if (it.foam && !I && D.foam) add('foam' + it.he, withKg(ART['foam' + it.he], 'art:foam' + it.he), 1); if (it.kind === 'drawer') it.devs.forEach(o => { const d = devOf(o.dev); add('sdev_' + (o.id || it.id + '_' + o.x), { n: `${o.owned ? 'Gerät (vorhanden): ' : ''}${d.n} (in der Schublade)`, art: d.art ? d.mk + ' ' + d.art : '', price: d.price ?? null, src: d.price != null ? 'web' : 'check', q: d.price != null ? 'UVP/Webpreis Hersteller' : 'Preis eintragen', shop: d.mk, own: !!o.owned, kg: d.kg ?? null, url: d.url || '' }, 1); }); break; }
+      case 'drawer': { const D = drawerOf(it), k = D.key(it.he); add(k, withKg(ART[k], 'art:' + k), 1); const I = inlayInfo(it); if (I) add('inlay_' + it.inlay, withKg(I, 'inlay:' + it.inlay), 1);
+        if (I) Array.from({ length: micSlots(I.inlay) }, (_, n) => { const k = micOf(it, I.inlay, n), H = HANDHELDS[k]; if (!H) return; const own = !(it.micBuy || []).includes(n);
+          add('mic_' + k + (own ? '_o' : ''), { n: own ? `Gerät (vorhanden): ${H.n}` : H.n, art: H.mk + ' ' + H.art, price: H.price ?? null, src: H.price != null ? 'web' : 'check', q: H.price != null ? 'Webpreis' : 'Preis eintragen', shop: H.mk, own, kg: H.kg ?? null, url: H.url || '' }, 1); }); if (it.foam && !I && D.foam) add('foam' + it.he, withKg(ART['foam' + it.he], 'art:foam' + it.he), 1); if (it.kind === 'drawer') it.devs.forEach(o => { const d = devOf(o.dev); add('sdev_' + (o.id || it.id + '_' + o.x), { n: `${o.owned ? 'Gerät (vorhanden): ' : ''}${d.n} (in der Schublade)`, art: d.art ? d.mk + ' ' + d.art : '', price: d.price ?? null, src: d.price != null ? 'web' : 'check', q: d.price != null ? 'UVP/Webpreis Hersteller' : 'Preis eintragen', shop: d.mk, own: !!o.owned, kg: d.kg ?? null, url: d.url || '' }, 1); }); break; }
       case 'device': { const d = it.dev && devOf(it.dev); add('dev_' + it.id, { n: `${it.owned ? 'Gerät (vorhanden): ' : ''}${it.name || 'Gerät'} (${fmtHE(it.he)}, ${sideTxt(it)})`, art: d && d.art ? d.mk + ' ' + d.art : '', price: d ? d.price ?? null : null, src: d && d.price != null ? 'web' : 'check', q: d ? (d.price != null ? 'UVP/Webpreis Hersteller' : 'Preis eintragen') : 'Platzhalter · Preis eintragen', shop: d ? d.mk : '', own: !!it.owned, kg: d ? d.kg ?? null : it.kg ?? null, url: d ? d.url : '' }, 1); break; }
       case 'custom': add('cus_' + (it.art ? it.art + '|' + it.name : it.id), { n: `${it.name || 'Eigenes Element'} (${fmtHE(it.he)})`, art: it.art, price: it.price, src: it.price != null ? 'user' : 'check', shop: it.shop, kg: it.kg ?? null }, 1); break;
     }
@@ -5168,7 +5175,9 @@ function renderInsp() {
       const fits = Object.entries(INLAYS).filter(([, x]) => inlayFits(it, x)), I = inlayInfo(it);
       if (fits.length && !it.devs.length) h += `<div class="field"><label for="f_inlay">Inlay</label><select id="f_inlay" data-f="inlay"><option value="">ohne</option>${fits.map(([k, x]) => `<option value="${k}" ${k === it.inlay ? 'selected' : ''}>${esc(x.mk + ' ' + x.short)}${x.price != null ? ' · ' + EUR.format(x.price) : ''}</option>`).join('')}</select></div>`;
       else if (!fits.length && Object.keys(INLAYS).length) h += `<p class="hint">Inlays passen in 2-HE-Schubladen und höher mit mindestens 373 mm Innentiefe.</p>`;
-      if (I) h += [...new Set((I.inlay.gear || []).map(g => g.t))].filter(t => GEAR_N[t]).map(t => `<label class="check"><input type="checkbox" data-f="gear" data-gear="${t}" ${(it.gearOff || []).includes(t) ? '' : 'checked'}> ${GEAR_N[t]} eingelegt</label>`).join('') + `<p class="hint">${esc(I.info || '')} <a href="${I.url}" target="_blank" rel="noopener">Produktseite</a></p>`;
+      if (I) h += Array.from({ length: Object.keys(HANDHELDS).length ? micSlots(I.inlay) : 0 }, (_, n) => { const v = micOf(it, I.inlay, n), H = HANDHELDS[v]; return `<div class="field"><label for="f_mic${n}">Handsender ${n + 1}</label><select id="f_mic${n}" data-f="mic" data-mic="${n}"><option value="">leer</option>${Object.entries(HANDHELDS).map(([k, x]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${esc(x.mk + ' ' + x.short)}</option>`).join('')}</select></div>`
+        + (H ? `<label class="check" style="font-size:11.5px"><input type="checkbox" data-f="micOwn" data-mic="${n}" ${(it.micBuy || []).includes(n) ? '' : 'checked'}> vorhanden</label>` : ''); }).join('')
+        + [...new Set((I.inlay.gear || []).map(g => g.t))].filter(t => t !== 'handheld' && GEAR_N[t]).map(t => `<label class="check"><input type="checkbox" data-f="gear" data-gear="${t}" ${(it.gearOff || []).includes(t) ? '' : 'checked'}> ${GEAR_N[t]} eingelegt</label>`).join('') + `<p class="hint">${esc(I.info || '')} <a href="${I.url}" target="_blank" rel="noopener">Produktseite</a></p>`;
       else if (D.foam) h += `<label class="check"><input type="checkbox" id="f_foam" data-f="foam" ${it.foam ? 'checked' : ''}> Schaumstoffeinlage dazu</label>`;
       if (!I) h += shelfListHTML(it);
       h += `<button type="button" class="btn sm" data-drawer="${it.id}">${w3Opened().has(it.id) && view === '3d' ? 'Schublade schließen' : 'In 3D öffnen'}</button>`;
@@ -6302,7 +6311,7 @@ function w3Route(R, s, t) {
   return path;
 }
 // Signaturen: Geometrie (Elemente, Case) und Verbindungen getrennt
-const w3Sig = () => JSON.stringify([state.case, state.items.map(i => [i.id, i.kind, i.pos, i.he, i.side, i.depth, i.dev, i.shelf, i.dw, i.foam, i.inlay, i.gearOff, i.cut, i.cutLen, (i.devs || []).map(o => [o.dev, o.x, o.z, o.r, o.on, o.gap]), (i.cons || []).map(c => [c.k, c.x, c.y, c.mount]), i.mounts, i.slots, i.rows && i.rows.length, i.tray])]);
+const w3Sig = () => JSON.stringify([state.case, state.items.map(i => [i.id, i.kind, i.pos, i.he, i.side, i.depth, i.dev, i.shelf, i.dw, i.foam, i.inlay, i.gearOff, i.mics, i.cut, i.cutLen, (i.devs || []).map(o => [o.dev, o.x, o.z, o.r, o.on, o.gap]), (i.cons || []).map(c => [c.k, c.x, c.y, c.mount]), i.mounts, i.slots, i.rows && i.rows.length, i.tray])]);
 const w3SigW = () => JSON.stringify(state.wires.map(w => [w.id, w.a, w.b, w.route, w.via]));
 // Ansicht als Canvas (Textur)
 async function w3Canvas(mode, inner) {
@@ -6558,9 +6567,13 @@ function w3PartKit(THREE, hot) {
 const RACK_X = 232.55;   // halber Lochabstand der 19″-Schiene (465,1 mm)
 // Langlöcher in den Rackohren (side: -1 links, 1 rechts, 0 beide) und die Käfigmutter-Schrauben darin
 const earHoles = (h, side = 0) => { const out = []; for (let u = 0; u * HE < h - 10; u++) [6.35, Math.min(38.1, h - u * HE - 5.5)].forEach(y => (side ? [side] : [-1, 1]).forEach(s => out.push([s * RACK_X, u * HE + y, 10, 6.6, 3.3]))); return out; };
-function w3Screws(K, p, h, d = -3) {
-  const washer = K.mat(0x9ba1a8, 50, 0x666a70), head = K.mat(0x17181a, 30, 0x44474c), hex = K.mat(0x050506);
-  earHoles(h).forEach(([x, y]) => { K.cylZ(p, 6, 1, washer, x, y, d - .5); K.cylZ(p, 4.4, 2.6, head, x, y, d - 2.2); K.cylZ(p, 1.9, .5, hex, x, y, d - 3.6, 6); });
+function w3Screws(K, p, h, d = -3) {   // schwarze Linsenkopfschrauben mit Kreuzschlitz und schwarzer Unterlegscheibe
+  const washer = K.mat(0x141518, 30, 0x3a3d42), head = K.mat(0x17181a, 45, 0x55585e), slot = K.mat(0x020203, 2);
+  const lens = new W3.THREE.SphereGeometry(4.6, 24, 8, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(-Math.PI / 2).scale(1, 1, .5);
+  earHoles(h).forEach(([x, y]) => {
+    K.cylZ(p, 6.2, 1.2, washer, x, y, d - .6); K.cylZ(p, 4.6, .8, head, x, y, d - 1.6); K.add(p, lens, head, x, y, d - 2);
+    K.box(p, x - 2.3, x + 2.3, y - .45, y + .45, d - 4.55, d - 4.1, slot, false); K.box(p, x - .45, x + .45, y - 2.3, y + 2.3, d - 4.55, d - 4.1, slot, false);
+  });
 }
 // Blende: Frontblech mit Rackohren, oben und unten 14 mm abgekantet (U-Profil); Gitter- und Bürstenblende mit echten Öffnungen
 function w3Cover(THREE, K, G, it, h) {
@@ -6632,42 +6645,62 @@ function w3Drawer(THREE, K, G, it, h) {
     for (let d = 29; d < end - 12; d += 25) K.box(T, -iw + 1, iw - 1, floor + fh, floor + fh + .2, d, d + .8, K.mat(0x3a3d42), false);
   }
 }
-// Schaumstoff aus den Taschen des Inlays: Höhenraster (1,25 mm), oben schwarz, tiefer als die Deckschicht farbig
+// Schaumstoff aus den Taschen des Inlays: exakte Flächen aus den Umrissen (Trapeze zwischen allen Ecken und Schnittpunkten),
+// oben schwarz, tiefer als die Deckschicht farbig
 const INLAY_GEO = new Map(), INLAY_SKIN = 15;
+const inlayOutline = q => {
+  if (!q.r) return q.p;
+  const [x, y, w, h] = q.r, r = Math.min(q.rr || 0, w / 2, h / 2), P = [];
+  [[x + w - r, y + r, -90], [x + w - r, y + h - r, 0], [x + r, y + h - r, 90], [x + r, y + r, 180]].forEach(([cx, cy, a0]) => { for (let k = 0; k <= 12; k++) { const a = (a0 + k * 7.5) * Math.PI / 180; P.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } });
+  return P;
+};
 function inlayGeo(THREE, I) {
   const sig = JSON.stringify(I); if (INLAY_GEO.has(sig)) return INLAY_GEO.get(sig);
-  const res = 1.25, nx = Math.round(I.w / res), ny = Math.round(I.d / res), cw = I.w / nx, ch = I.d / ny, dep = new Float32Array(nx * ny);
-  (I.pockets || []).forEach(q => {
-    let P = q.p;
-    if (q.r) { const [x, y, w, h] = q.r, r = Math.min(q.rr || 0, w / 2, h / 2); P = []; [[x + w - r, y + r, -90], [x + w - r, y + h - r, 0], [x + r, y + h - r, 90], [x + r, y + r, 180]].forEach(([cx, cy, a0]) => { for (let k = 0; k <= 6; k++) { const a = (a0 + k * 15) * Math.PI / 180; P.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } }); }
-    for (let j = 0; j < ny; j++) {
-      const y = (j + .5) * ch, xs = [];
-      P.forEach((a, i) => { const b = P[(i + 1) % P.length]; if (a[1] > y !== b[1] > y) xs.push(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0])); });
-      xs.sort((a, b) => a - b);
-      for (let k = 0; k + 1 < xs.length; k += 2) for (let i = Math.max(0, Math.round(xs[k] / cw)); i < Math.min(nx, Math.round(xs[k + 1] / cw)); i++) dep[j * nx + i] = Math.max(dep[j * nx + i], Math.min(I.h - .5, q.d));
-    }
-  });
+  const polys = [{ P: [[0, 0], [I.w, 0], [I.w, I.d], [0, I.d]], d: 0 }, ...(I.pockets || []).map(q => ({ P: inlayOutline(q), d: Math.min(I.h - .5, q.d) }))];
+  const edges = [];
+  polys.forEach(q => q.P.forEach((a, i) => { const b = q.P[(i + 1) % q.P.length]; if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 1e-6) edges.push({ a, b, q }); }));
+  // jede Kante an allen Schnittpunkten teilen
+  edges.forEach(e => { e.cut = [0, 1]; });
+  for (let i = 0; i < edges.length; i++) for (let j = i + 1; j < edges.length; j++) {
+    const e = edges[i], f = edges[j], rx = e.b[0] - e.a[0], ry = e.b[1] - e.a[1], sx = f.b[0] - f.a[0], sy = f.b[1] - f.a[1], den = rx * sy - ry * sx;
+    if (Math.abs(den) < 1e-9) continue;
+    const qx = f.a[0] - e.a[0], qy = f.a[1] - e.a[1], t = (qx * sy - qy * sx) / den, u = (qx * ry - qy * rx) / den;
+    if (t > -1e-9 && t < 1 + 1e-9 && u > -1e-9 && u < 1 + 1e-9) { e.cut.push(t); f.cut.push(u); }
+  }
+  const depthAt = (x, y) => {
+    let d = 0;
+    polys.forEach(q => { let ins = false; q.P.forEach((a, i) => { const b = q.P[(i + 1) % q.P.length]; if (a[1] > y !== b[1] > y && x < a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0])) ins = !ins; }); if (ins) d = Math.max(d, q.d); });
+    return d;
+  };
   const pos = [], nor = [], col = [], lin = c => new THREE.Color(c).convertSRGBToLinear(), black = lin(0x1b1c1f), core = lin(0x12997f);
   const quad = (v, n, c) => { [0, 1, 2, 0, 2, 3].forEach(k => { pos.push(...v[k]); nor.push(...n); col.push(c.r, c.g, c.b); }); };
-  const X = i => i * cw - I.w / 2, Z = j => j * ch - I.d / 2;   // Zeichnung: y nach unten = nach vorn (+z)
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx;) {
-    const v = dep[j * nx + i]; let k = i + 1; while (k < nx && dep[j * nx + k] === v) k++;
-    const y = I.h - v; quad([[X(i), y, Z(j)], [X(i), y, Z(j + 1)], [X(k), y, Z(j + 1)], [X(k), y, Z(j)]], [0, 1, 0], v > INLAY_SKIN ? core : black); i = k;
+  const X = x => x - I.w / 2, Z = y => y - I.d / 2;   // Zeichnung: y nach unten = nach vorn (+z)
+  // Deckfläche: Streifen zwischen allen y-Werten, darin kreuzt sich keine Kante
+  const ys = [...new Set(edges.flatMap(e => e.cut.map(t => Math.round((e.a[1] + (e.b[1] - e.a[1]) * t) * 1e4) / 1e4)))].sort((a, b) => a - b);
+  for (let k = 0; k + 1 < ys.length; k++) {
+    const y0 = ys[k], y1 = ys[k + 1], ym = (y0 + y1) / 2; if (y1 - y0 < 1e-3) continue;
+    const xAt = (e, y) => e.a[0] + (y - e.a[1]) / (e.b[1] - e.a[1]) * (e.b[0] - e.a[0]);
+    const act = edges.filter(e => (e.a[1] - ym) * (e.b[1] - ym) < 0).sort((a, b) => xAt(a, ym) - xAt(b, ym));
+    for (let n = 0; n + 1 < act.length; n++) {
+      const l = act[n], r = act[n + 1], xm = (xAt(l, ym) + xAt(r, ym)) / 2; if (xAt(r, ym) - xAt(l, ym) < 1e-4 || xm < 0 || xm > I.w) continue;
+      const d = depthAt(xm, ym), y = I.h - d;
+      quad([[X(xAt(l, y0)), y, Z(y0)], [X(xAt(l, y1)), y, Z(y1)], [X(xAt(r, y1)), y, Z(y1)], [X(xAt(r, y0)), y, Z(y0)]], [0, 1, 0], d > INLAY_SKIN ? core : black);
+    }
   }
-  // Wände: von der höheren zur tieferen Zelle, Außenkanten bis zum Boden
-  const wall = (a, b, v0, v1, n) => {
-    const top = I.h - v0, bot = I.h - v1, cut = I.h - INLAY_SKIN;
-    [[Math.max(bot, cut), top, black], [bot, Math.min(top, cut), core]].forEach(([y0, y1, c]) => { if (y1 - y0 > .01) quad([[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]], n, c); });
-  };
-  const at = (i, j) => i < 0 || j < 0 || i >= nx || j >= ny ? I.h : dep[j * nx + i];
-  for (let i = 0; i <= nx; i++) for (let j = 0; j < ny;) {
-    const a = at(i - 1, j), b = at(i, j); let k = j + 1; while (k < ny && at(i - 1, k) === a && at(i, k) === b) k++;
-    if (a !== b) wall([X(i), Z(j)], [X(i), Z(k)], Math.min(a, b), Math.max(a, b), [a < b ? 1 : -1, 0, 0]); j = k;
-  }
-  for (let j = 0; j <= ny; j++) for (let i = 0; i < nx;) {
-    const a = at(i, j - 1), b = at(i, j); let k = i + 1; while (k < nx && at(k, j - 1) === a && at(k, j) === b) k++;
-    if (a !== b) wall([X(i), Z(j)], [X(k), Z(j)], Math.min(a, b), Math.max(a, b), [0, 0, a < b ? 1 : -1]); i = k;
-  }
+  // Wände: an jedem Kantenstück mit verschiedenen Tiefen links und rechts
+  const done = new Set();
+  edges.forEach(e => {
+    const t = [...e.cut].sort((a, b) => a - b), dx = e.b[0] - e.a[0], dy = e.b[1] - e.a[1], len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len;
+    for (let k = 0; k + 1 < t.length; k++) {
+      if ((t[k + 1] - t[k]) * len < .01) continue;
+      const p = [e.a[0] + dx * t[k], e.a[1] + dy * t[k]], q = [e.a[0] + dx * t[k + 1], e.a[1] + dy * t[k + 1]], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+      const key = Math.round(mx * 100) + ':' + Math.round(my * 100); if (done.has(key)) continue; done.add(key);
+      const side = s => { const x = mx + nx * s * .02, y = my + ny * s * .02; return x < 0 || x > I.w || y < 0 || y > I.d ? I.h : depthAt(x, y); };
+      const a = side(1), b = side(-1); if (Math.abs(a - b) < .01) continue;
+      const top = I.h - Math.min(a, b), bot = I.h - Math.max(a, b), cut = I.h - INLAY_SKIN, s = a > b ? 1 : -1;   // Normale zeigt in die tiefere Seite
+      [[Math.max(bot, cut), top, black], [bot, Math.min(top, cut), core]].forEach(([y0, y1, c]) => { if (y1 - y0 > .01) quad([[X(p[0]), y0, Z(p[1])], [X(q[0]), y0, Z(q[1])], [X(q[0]), y1, Z(q[1])], [X(p[0]), y1, Z(p[1])]], [nx * s, 0, ny * s], c); });
+    }
+  });
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   INLAY_GEO.set(sig, g); return g;
@@ -6675,31 +6708,94 @@ function inlayGeo(THREE, I) {
 function w3Inlay(THREE, K, T, it, I, floor, lead) {
   const G = new THREE.Group(); T.add(G); G.position.set(0, floor, -(lead + I.d / 2));
   const foam = new THREE.Mesh(inlayGeo(THREE, I).clone(), new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })); G.add(foam);
-  const off = it.gearOff || [];
+  const off = it.gearOff || []; let slot = 0;
   (I.gear || []).forEach(o => {
     if (off.includes(o.t)) return;
+    let spec = null;
+    if (o.t === 'handheld') { const H = HANDHELDS[micOf(it, I, slot++)]; if (!H) return; spec = H.handheld; o = { ...o, len: spec.len }; }
     const g = new THREE.Group(); G.add(g); g.position.set(o.x - I.w / 2, I.h, o.y - I.d / 2); g.rotation.y = -(o.a || 0) * Math.PI / 180;
-    W3GEAR[o.t] && W3GEAR[o.t](THREE, K, g, o);
+    W3GEAR[o.t] && W3GEAR[o.t](THREE, K, g, o, spec);
   });
+}
+/* Funkmikrofon-Handsender nach den Maßen aus der Library (extra.handheld): Drehkörper mit gewebtem Korb,
+   Display, Taster und Beschriftung; Metall spiegelt eine gemalte Studio-Umgebung */
+const MIC_TEX = new Map();
+const micTex = (THREE, key, w, h, draw, srgb = true) => {
+  let t = MIC_TEX.get(key);
+  if (!t) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); t = new THREE.CanvasTexture(c); if (srgb) t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; MIC_TEX.set(key, t); }
+  return t;
+};
+const micEnv = THREE => {
+  const t = micTex(THREE, 'env', 512, 256, (x, w, h) => {
+    const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#f4f6f8'); g.addColorStop(.45, '#8d949c'); g.addColorStop(.55, '#3a3d42'); g.addColorStop(1, '#111214'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.fillStyle = '#fff'; x.filter = 'blur(5px)'; [[30, 30, 80, 60], [210, 20, 40, 110], [370, 45, 100, 40]].forEach(r => x.fillRect(...r));
+  });
+  t.mapping = THREE.EquirectangularReflectionMapping; return t;
+};
+// Drahtgewebe des Korbs: zwei schräge Drahtscharen, dahinter dunkel
+const micMesh = (THREE, black) => {
+  const t = micTex(THREE, 'mesh' + black, 512, 256, (x, w, h) => {
+    x.fillStyle = black ? '#050506' : '#1c1f22'; x.fillRect(0, 0, w, h);
+    const step = 16;
+    [1, -1].forEach(dir => { for (let k = -h; k < w + h; k += step) {
+      [[5.5, black ? '#17181a' : '#70767d', 0], [3, black ? '#3b3e43' : '#c9ced4', -.6], [1, black ? '#6a6f76' : '#ffffff', -1.3]].forEach(([lw, c, off]) => { x.strokeStyle = c; x.lineWidth = lw; x.beginPath(); x.moveTo(k + off, 0); x.lineTo(k + off + dir * h, h); x.stroke(); });
+    } });
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+};
+function w3Mic(THREE, K, g, S) {
+  const env = micEnv(THREE), L = S.len, at = l => l - L / 2, lin = c => new THREE.Color(c).convertSRGBToLinear();
+  const std = (c, metalness, roughness, extra) => new THREE.MeshStandardMaterial({ color: lin(c), metalness, roughness, envMap: env, side: THREE.DoubleSide, ...extra });
+  const MAT = { body: std(0x1b1c1f, .55, .42), cap: std(0x101113, .2, .6), rubber: std(0x0d0e0f, 0, .85), ring: std(0xaab0b7, 1, .28) };
+  const silver = S.head.grille !== 'black', y0 = -21;
+  const lathe = (pts, mat) => { const geo = new THREE.LatheGeometry(pts.map(([l, d]) => new THREE.Vector2(d / 2, at(l))), 64); K.add(g, geo.rotateZ(-Math.PI / 2), mat, 0, y0); };
+  const P = S.profile;
+  for (let i = 0; i + 1 < P.length; i++) lathe([[P[i][0], P[i][1]], [P[i + 1][0], P[i + 1][1]]], MAT[P[i + 1][2]] || MAT.body);
+  const R = l => { let i = 1; while (i < P.length - 1 && P[i][0] < l) i++; const [a, da] = P[i - 1], [b, db] = P[i]; return (da + (db - da) * Math.min(1, Math.max(0, (l - a) / (b - a || 1)))) / 2; };
+  // Korb: kurzer Hals, dann Kugel mit Trennring
+  const H = S.head, hr = H.d / 2, neck = R(H.from), c = L - hr, a0 = -Math.asin(Math.min(.95, (c - H.from - 3) / hr)), ball = [[H.from, neck * 1.9]];
+  for (let k = 0; k <= 24; k++) { const a = a0 + (Math.PI / 2 - a0) * k / 24; ball.push([c + hr * Math.sin(a), Math.max(0, 2 * hr * Math.cos(a))]); }
+  const tex = micMesh(THREE, !silver).clone(); tex.needsUpdate = true; tex.repeat.set(3, 1.6);
+  lathe(ball, std(silver ? 0xffffff : 0xbfc3c8, silver ? .85 : .6, .34, { map: tex, bumpMap: tex, bumpScale: .55 }));
+  if (H.band) { const r = Math.sqrt(Math.max(1, hr * hr - (H.band - c) ** 2)); K.add(g, new THREE.TorusGeometry(r + .2, 1.3, 12, 64).rotateY(Math.PI / 2), MAT.ring, at(H.band), y0); }
+  // Aufkleber auf der Oberseite: gebogene Fläche, Breite = Umfang, Höhe = Längsachse
+  const decal = (l0, l1, wide, mat, lift = .25) => {
+    const r = Math.max(R(l0), R((l0 + l1) / 2), R(l1)) + lift, th = wide / r;
+    const geo = new THREE.CylinderGeometry(r, r, l1 - l0, 24, 1, true, -Math.PI / 2 - th / 2, th).rotateZ(-Math.PI / 2);
+    K.add(g, geo, mat, at((l0 + l1) / 2), y0);
+  };
+  const label = (text, l, h, wide, weight) => {
+    const t = micTex(THREE, 'txt' + text + wide + h, Math.round(wide * 16), Math.round(h * 16), (x, w, hh) => { x.fillStyle = '#e9ebee'; x.font = `${weight} ${hh * .82}px "Barlow Condensed", "Arial Narrow", sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, w / 2, hh / 2, w * .96); });
+    decal(l - h / 2, l + h / 2, wide, new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide }), .35);
+  };
+  if (S.logo) label(S.brand, S.logo.at, S.logo.h, 30, 'italic 700');
+  const D = S.display;
+  if (D) {
+    decal(D.from - 2, D.to + 2, D.w + 4, std(0x050506, .3, .15), .2);
+    const lh = D.to - D.from, t = micTex(THREE, 'lcd' + S.brand + D.lines.join() + lh, D.w * 16, lh * 16, (x, w, h) => {
+      x.fillStyle = D.oled ? '#05070a' : '#b9c7bd'; x.fillRect(0, 0, w, h);
+      x.fillStyle = D.oled ? '#d9f1ff' : '#17221c'; x.textBaseline = 'top';
+      const row = (h - 26) / Math.max(3, D.lines.length);
+      D.lines.forEach((s, i) => { x.font = `${i ? 500 : 700} ${row * .8}px "Barlow Condensed", "Arial Narrow", sans-serif`; x.fillText(s, 10, 26 + i * row, w - 20); });
+      [0, 1, 2, 3, 4].forEach(i => x.fillRect(10 + i * 9, 16 - i * 2.4, 6, 4 + i * 2.4));   // Empfang
+      x.lineWidth = 2; x.strokeStyle = x.fillStyle; x.strokeRect(w - 46, 6, 32, 14); x.fillRect(w - 43, 9, 20, 8); x.fillRect(w - 13, 10, 4, 6);   // Akku
+    });
+    decal(D.from, D.to, D.w, new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide }), .45);
+  }
+  if (S.button) decal(S.button[0], S.button[1], 9, std(0x2b2e33, .5, .3), 1.2);
+  label(S.model, D ? D.from - (S.button ? D.from - S.button[0] + 9 : 9) : L * .45, 5.5, 26, '600');
+  if (S.series) label(S.series, L * .33, 4.5, 28, '500');
 }
 // Inhalt der Taschen: lokal y = 0 an der Schaumoberfläche, x = Längsachse (a = 0)
 const W3GEAR = {
-  handheld(THREE, K, g, o) {   // Funkmikrofon-Handsender, Kopf in +x
-    const L = o.len || 252, body = K.mat(0x34363b, 40, 0x55585e), grille = K.mat(0x8a9097, 70, 0x9a9ea4), y = -20;
-    const prof = [[0, 0], [12.5, 0], [13.5, 6], [13.5, 40], [15, 48], [17.5, L - 92], [19, L - 70], [19, L - 62], [0, L - 62]].map(([r, l]) => new THREE.Vector2(r, l - L / 2));
-    K.add(g, new THREE.LatheGeometry(prof, 28).rotateZ(-Math.PI / 2), body, 0, y);
-    const head = [[0, L - 62], [21, L - 62], [25, L - 46], [25.5, L - 30], [23.5, L - 16], [17, L - 5], [8, L], [0, L]].map(([r, l]) => new THREE.Vector2(r, l - L / 2));
-    K.add(g, new THREE.LatheGeometry(head, 28).rotateZ(-Math.PI / 2), grille, 0, y);
-    K.add(g, new THREE.TorusGeometry(25.4, 1.1, 6, 36).rotateY(Math.PI / 2), K.mat(0x55595f, 50), L / 2 - 32, y);
-    K.box(g, -30, 2, y + 15.5, y + 17.6, -7, 7, K.mat(0x17384c, 60), false);   // Anzeige
-  },
+  handheld(THREE, K, g, o, S) { w3Mic(THREE, K, g, S); },   // Form aus der Library, Kopf in +x
   bodypack(THREE, K, g) {   // Taschensender auf der Kante, Antenne in −x
     const body = K.mat(0x2d2f34, 30, 0x4a4d53), metal = K.mat(0x9ba1a8, 60, 0x70747a);
     K.box(g, -42, 40, -50, 13, -11, 11, body);
     K.box(g, -22, 24, 13, 14.2, -8, 8, K.mat(0x17384c, 60), false);
     K.add(g, new THREE.CylinderGeometry(6, 6, 9, 20), metal, 30, 17, 0);
     K.add(g, new THREE.CylinderGeometry(4.5, 4.5, 14, 16).rotateZ(Math.PI / 2), metal, -49, -7, 0);
-    K.add(g, new THREE.CylinderGeometry(2.6, 2.6, 82, 10).rotateZ(Math.PI / 2), K.mat(0x121214, 10), -92, -7, 0);
+    K.add(g, new THREE.CylinderGeometry(2.6, 2.6, 34, 10).rotateZ(Math.PI / 2), K.mat(0x121214, 10), -68, -7, 0);
   },
   battery(THREE, K, g) {   // zwei AA-Zellen aufrecht im Langloch
     [-7.6, 7.6].forEach(x => {
@@ -8605,6 +8701,8 @@ document.addEventListener('change', e => {
     else if (f === 'trayhe') it.tray.he = +t.value;
     else if (f === 'foam') it.foam = t.checked;
     else if (f === 'inlay') it.inlay = t.value;
+    else if (f === 'mic') { const n = +t.dataset.mic, I = inlayInfo(it); if (!I) return; it.mics = Array.from({ length: micSlots(I.inlay) }, (_, i) => micOf(it, I.inlay, i)); it.mics[n] = t.value; }
+    else if (f === 'micOwn') { const n = +t.dataset.mic; it.micBuy = [...(it.micBuy || []).filter(x => x !== n), ...(t.checked ? [] : [n])]; }
     else if (f === 'gear') it.gearOff = [...(it.gearOff || []).filter(x => x !== t.dataset.gear), ...(t.checked ? [] : [t.dataset.gear])];
     else if (f === 'cpname') it.name = t.value.trim();
     else if (f === 'sbxhe') { const before = it.rows.flat().length; it.he = +t.value; sbxFix(it); const lost = before - it.rows.flat().length; sbxSel = null; sbxHole = null; place(it, it.pos); if (lost > 0) toast(`${lost} Frontblech${lost > 1 ? 'e' : ''} aus den entfallenen Reihen entfernt`); }
@@ -9114,8 +9212,8 @@ const RML = window.__RMLIB || { cat: null, online: false, check: async () => { t
 const LT = (de, en) => LANG === 'en' ? en : de;
 const RMS = { cur: null, upd: [], updKeys: new Set(), timer: null, busy: false, appliedViews: new Set() };
 const CASE_CUSTOM = CASES.custom;   // input form for an own case, not a part
-const PSECT = ['panels', 'art', 'shelves', 'drawers', 'inlays', 'cases'], PWHOLE = ['acc', 'railRear'];
-const PNAME = { panels: ['Steckerfeld-Bleche', 'Connector panels'], art: ['Blenden und Teile', 'Panels and parts'], shelves: ['Rackwannen und Kits', 'Shelves and kits'], drawers: ['Schubladen', 'Drawers'], inlays: ['Inlays', 'Inlays'], cases: ['Cases', 'Cases'], acc: ['Zubehör', 'Accessories'], railRear: ['Hintere Rackschiene', 'Rear rail'] };
+const PSECT = ['panels', 'art', 'shelves', 'drawers', 'inlays', 'handhelds', 'cases'], PWHOLE = ['acc', 'railRear'];
+const PNAME = { panels: ['Steckerfeld-Bleche', 'Connector panels'], art: ['Blenden und Teile', 'Panels and parts'], shelves: ['Rackwannen und Kits', 'Shelves and kits'], drawers: ['Schubladen', 'Drawers'], handhelds: ['Handsender', 'Handheld transmitters'], inlays: ['Inlays', 'Inlays'], cases: ['Cases', 'Cases'], acc: ['Zubehör', 'Accessories'], railRear: ['Hintere Rackschiene', 'Rear rail'] };
 // stripped() drops keys starting with '_' – snapshot view keys like _ma_fp2 are stored as ~ma_fp2
 const VK = k => k[0] === '_' ? '~' + k.slice(1) : k, KV = k => k[0] === '~' ? '_' + k.slice(1) : k;
 const libViews = L => Object.fromEntries(Object.entries((L && L.view) || {}).map(([k, v]) => [KV(k), v]));
@@ -9159,7 +9257,7 @@ function libApply(s) {
   const P = RMS.parts = RML.mergeParts(C.part, L.parts);
   libRefill(PANELS, P.panels); libRefill(ART, P.art); libRefill(SHELVES, P.shelves); libRefill(RAIL_REAR, P.railRear);
   libRefill(DRAWERS, Object.fromEntries(Object.entries(P.drawers).map(([k, o]) => [k, partDrawer(o)])));
-  libRefill(INLAYS, P.inlays || {});
+  libRefill(INLAYS, P.inlays || {}); libRefill(HANDHELDS, P.handhelds || {});
   libRefill(CASES, { ...Object.fromEntries(Object.entries(P.cases).map(([k, o]) => [k, partCase(o)])), custom: CASE_CUSTOM });
   ACC_DEFAULT.splice(0, ACC_DEFAULT.length, ...P.acc);
   DEV_GROUPS.splice(0, DEV_GROUPS.length, ...new Set(Object.values(DEVDB).map(d => d.g)));
@@ -9581,7 +9679,7 @@ LIB.init();
   const check = (cat, ms = 10000, ask = false) => R.mode === 'folder' ? checkFolder(cat, ask) : checkWeb(cat, ms);
 
   // rack parts: object sections merge (snapshot wins), acc and railRear are taken as a whole
-  const PSECT = ['panels', 'art', 'shelves', 'drawers', 'inlays', 'cases'];
+  const PSECT = ['panels', 'art', 'shelves', 'drawers', 'inlays', 'handhelds', 'cases'];
   const mergeParts = (c, s) => { c = c || {}; s = s || {}; const o = {}; PSECT.forEach(k => { o[k] = { ...(c[k] || {}), ...(s[k] || {}) }; }); o.acc = s.acc || c.acc || []; o.railRear = s.railRear || c.railRear || {}; return o; };
   const R = window.__RMLIB = { BASE, DEF, mode: ls.get(SRCKEY) === 'folder' ? 'folder' : 'web', folder: null, check, pickFolder, useWeb, canPick, mergeParts, cat: null, online: null, checked: null, error: '', needs: null };
 

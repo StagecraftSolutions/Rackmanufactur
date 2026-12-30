@@ -1102,5 +1102,6 @@
  "Verbindung auswählen": "Select connection",
  "{0} Kabel · {1} von {2} verbunden": "{0} cables · {1} of {2} connected",
  "Noch keine Verbindungen. In der Ansicht den ersten Anschluss anklicken, dann den zweiten.": "No connections yet. Click the first port in the view, then the second.",
- "Zwei Punkte antippen oder von einem zum anderen ziehen verbindet, Esc hebt die Auswahl auf.": "Tap two dots or drag from one to the other to connect, Esc clears the selection."
+ "Zwei Punkte antippen oder von einem zum anderen ziehen verbindet, Esc hebt die Auswahl auf.": "Tap two dots or drag from one to the other to connect, Esc clears the selection.",
+ "Handsender {0}": "Handheld {0}"
 }
