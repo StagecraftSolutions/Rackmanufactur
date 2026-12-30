@@ -1055,5 +1055,21 @@
  "Von vorn (mm)": "From front (mm)",
  "hoch": "high",
  "auf": "on",
- "ziehen verschiebt · Umschalt: Höhe · R dreht": "drag to move · Shift: height · R turns"
+ "ziehen verschiebt · Umschalt: Höhe · R dreht": "drag to move · Shift: height · R turns",
+ "Inlays passen in 2-HE-Schubladen und höher mit mindestens 373 mm Innentiefe.": "Inlays fit drawers of 2 U and up with at least 373 mm inside depth.",
+ "Klick öffnet": "click to open",
+ "Klick schließt": "click to close",
+ "ohne": "none",
+ "Inlay": "Inlay",
+ "Schublade schließen": "Close drawer",
+ "In 3D öffnen": "Open in 3D",
+ "Handsender eingelegt": "Handheld transmitters inside",
+ "Taschensender eingelegt": "Bodypacks inside",
+ "Batterien eingelegt": "Batteries inside",
+ "{0} MM ZU TIEF": "{0} MM TOO DEEP",
+ "Schubladenboden": "Drawer floor",
+ "Herausnehmen (frei im Case)": "Take out (loose in case)",
+ "Kein Platz mehr in der Schublade": "No room left in the drawer",
+ "Schublade": "Drawer",
+ "{0}{1} (in der Schublade)": "{0}{1} (in the drawer)"
 }
