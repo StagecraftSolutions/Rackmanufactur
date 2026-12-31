@@ -4133,7 +4133,8 @@ function mpContacts(pins) {   // Kontaktbild in Ringen (25: 1+8+16, 37: 1+6+12+1
 }
 const FINISH = {   // Blechfarbe einer Ansicht (plate.c): Verlauf oben/Mitte/unten, Gehäusefarbe in 3D
   anth: { g: ['#4b4d52', '#3d3f44', '#313337'], body: 0x3a3c40 }, slate: { g: ['#3d4451', '#323945', '#282e38'], body: 0x303641 },
-  silver: { g: ['#dadee2', '#c7ccd1', '#b2b8be'], body: 0xc3c8cd }, black: { g: ['#2c2e31', '#222427', '#17181a'], body: 0x24262a } };
+  silver: { g: ['#dadee2', '#c7ccd1', '#b2b8be'], body: 0xc3c8cd }, black: { g: ['#2c2e31', '#222427', '#17181a'], body: 0x24262a },
+  blue: { g: ['#34449c', '#2b3a8f', '#222f78'], body: 0x2b3a8f }, red: { g: ['#7d3335', '#6b282b', '#551e21'], body: 0x6b282b } };
 const rearCut = (e, x, y, r, fl) => e.fm ? fl : rc(x, y + .25, r * 1.07, '#8a9096', 'opacity=".32"') + rc(x, y, r * 1.04, '#08090a');   // Ausschnitt im Blech
 function realGlyph(e, x, y, u) {
   const P = (ang, d) => [x + Math.cos(ang * Math.PI / 180) * d, y + Math.sin(ang * Math.PI / 180) * d];
@@ -4199,15 +4200,15 @@ function realGlyph(e, x, y, u) {
       if (e.c === 'chrome') { const v = e.h > e.w, R = Math.min(e.w, e.h) / 2;
       return rr_(x + 1.2, y + 2.4, e.w, e.h, '#000', R, 'opacity=".45"') + rr_(x, y, e.w, e.h, `url(#${u}metal)`, R, 'stroke="#5a5f66" stroke-width=".3"') + (v ? rr_(x + e.w * .2, y + 2.5, e.w * .2, e.h - 5, '#fff', .5, 'opacity=".75"') : rr_(x + 2.5, y + e.h * .2, e.w - 5, e.h * .2, '#fff', .5, 'opacity=".75"')); }
       return rr_(x + 1, y + 2, e.w, e.h, '#000', Math.min(e.w, e.h) / 2, 'opacity=".45"') + rr_(x, y, e.w, e.h, `url(#${u}shell)`, Math.min(e.w, e.h) / 2) + (e.w < e.h ? rr_(x + e.w * .22, y + 2, e.w * .16, e.h - 4, '#8a9097', .4, 'opacity=".6"') : rr_(x + 2, y + e.h * .22, e.w - 4, e.h * .16, '#8a9097', .4, 'opacity=".6"'));
-    case 'xlr': case 'xlrf': {
-      const r = (e.s || 11) * .875, f = e.t === 'xlrf', w = Math.min(2 * r + 3, 23);
+    case 'xlr': case 'xlrf': case 'xlr5': case 'xlr5f': {
+      const r = (e.s || 11) * .875, f = e.t.endsWith('f'), five = e.t.includes('5'), pins = five ? [150, 210, 270, 330, 30] : [210, 330, 90], w = Math.min(2 * r + 3, 23);
       let g = rearCut(e, x, y, r, rr_(x - w / 2 + .4, y - r - 2.4, w, 2 * r + 5, '#000', 1.6, 'opacity=".4"') + rr_(x - w / 2, y - r - 3, w, 2 * r + 5.4, `url(#${u}plate)`, 1.6, 'stroke="#44484e" stroke-width=".25"'))
         + rScrew(x - w / 2 + 2.2, y + r + .2, 1.15, u) + rScrew(x + w / 2 - 2.2, y - r - .8, 1.15, u)
         + rc(x, y, r, `url(#${u}shell)`) + rc(x, y, r * .85, `url(#${u}lip)`) + rc(x, y, r * .74, f ? `url(#${u}insert)` : `url(#${u}cav)`);
       if (f) {
-        [210, 330, 90].forEach(a => { const [a0, b0] = P(a, r * .38); g += rc(a0, b0, r * .17, '#4b4f55') + rc(a0, b0, r * .12, '#000'); });
+        pins.forEach(a => { const [a0, b0] = P(a, r * (five ? .46 : .38)); g += rc(a0, b0, r * .17, '#4b4f55') + rc(a0, b0, r * .12, '#000'); });
         g += rr_(x - r * .36, y - r - 1.6, r * .72, r * .42, `url(#${u}metal)`, .5) + `<text x="${RN(x)}" y="${RN(y - r - .75)}" text-anchor="middle" dominant-baseline="central" fill="#3b4046" font-weight="700" style="font-family:var(--f-display);font-size:${RN(r * .26)}px">PUSH</text>`;
-      } else [210, 330, 90].forEach(a => { const [a0, b0] = P(a, r * .34); g += rc(a0 + .5, b0 + .7, r * .13, '#000', 'opacity=".8"') + rc(a0, b0, r * .12, `url(#${u}gold)`); });
+      } else pins.forEach(a => { const [a0, b0] = P(a, r * (five ? .42 : .34)); g += rc(a0 + .5, b0 + .7, r * .13, '#000', 'opacity=".8"') + rc(a0, b0, r * .12, `url(#${u}gold)`); });
       return g;
     }
     case 'ethercon': {
