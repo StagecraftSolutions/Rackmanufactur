@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 – Full-extension drawers
+
+- **Adam Hall drawers look and move like the real ones:** the housing is an upside-down U, open at the bottom and rear, and the tray slides out on ball-bearing runners. Full-extension models come out completely, so an inlay is fully visible; the 1 U Eco model stops at three quarters.
+- Small latch with the lock next to it, 1 U with a grip edge, in 3D and in the front view.
+- Shape, travel and front come from the Library (`body`, `travel`, `front` in the drawer data). Without them drawers look as before.
+
 ## 2026-12-31 – Undo and redo
 
 - **Undo and redo** with the two arrows above the rack or Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z (also Ctrl+Y). Covers adding, moving, deleting and wiring in the front, rear, side and 3D view, devices in shelves and drawers, hand-laid cable routes, custom connector panels, case and project details.
