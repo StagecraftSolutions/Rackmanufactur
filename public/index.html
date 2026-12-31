@@ -6237,10 +6237,10 @@ function w3Part(THREE, e) {
       cyl(Math.min(a * .42, T2 * .14), .6, 'metal', cx + (v ? T2 * .24 : 0), cy - (v ? 0 : T2 * .24), 6.3); }
   }
   else if (e.t === 'sw') { box(e.w + 2, e.h + 2, 0, 1.6, 'shell'); box(e.w - 1.6, e.h - 1.6, 1.6, 3.4, 'black').rotation.x = -.14; }
-  else if (e.t === 'bar') {   // Griffbügel: Stange auf zwei Stegen
-    const v = e.h > e.w, len = v ? e.h : e.w, t = v ? e.w : e.h, d = e.d || 14;
-    const hm = e.c === 'chrome' ? 'metal' : 'shell', rod = cyl(t / 2, len, hm, 0, 0, d); if (v) rod.rotation.x = Math.PI / 2; else rod.rotation.y = Math.PI / 2;
-    [-1, 1].forEach(s => cyl(t / 2.4, d, hm, v ? 0 : s * (len / 2 - t / 2), v ? s * (len / 2 - t / 2) : 0, d / 2));
+  else if (e.t === 'bar') {   // Griffbügel: Stange auf zwei Stegen; x/y = linke obere Ecke wie in der Zeichnung
+    const v = e.h > e.w, len = v ? e.h : e.w, t = v ? e.w : e.h, d = e.d || 14, mx = e.w / 2, my = -e.h / 2;
+    const hm = e.c === 'chrome' ? 'metal' : 'shell', rod = cyl(t / 2, len, hm, mx, my, d); if (v) rod.rotation.x = Math.PI / 2; else rod.rotation.y = Math.PI / 2;
+    [-1, 1].forEach(s => cyl(t / 2.4, d, hm, mx + (v ? 0 : s * (len / 2 - t / 2)), my + (v ? s * (len / 2 - t / 2) : 0), d / 2));
   } else if (e.t === 'mcb' || e.t === 'rcd') {   // Reiheneinbaugeräte: x/y = linke obere Ecke, Teile je Teilungseinheit
     const h = e.h, at = (w, bh, cx, cy, z0, z1, m) => box(w, bh, z0, z1, m).position.set(cx, -cy, (z0 + z1) / 2);
     const lever = (cx, w) => { at(w * 1.3, h * .3, cx, h * .47, 3.5, 4.2, 'dark'); at(w, h * .13, cx, h * .41, 4.2, 13, e.t === 'rcd' ? 'blue' : 'black'); };
