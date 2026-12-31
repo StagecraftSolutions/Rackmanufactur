@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 – Undo and redo
+
+- **Undo and redo** with the two arrows above the rack or Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z (also Ctrl+Y). Covers adding, moving, deleting and wiring in the front, rear, side and 3D view, devices in shelves and drawers, hand-laid cable routes, custom connector panels, case and project details.
+- A short message names what was taken back; the affected module is selected and brought into view.
+- Up to 100 steps per project, until the page is reloaded or another project is opened. Typing in one field counts as one step. Data taken over from the Stagecraft Library is not undone.
+
 ## 2026-12-30 – Shared source for the look
 
 - Colours and type are taken from StageCraft as a generated block instead of being typed in twice; nothing looks different.

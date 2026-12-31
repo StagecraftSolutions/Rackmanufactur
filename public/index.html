@@ -678,6 +678,8 @@ button.opt:hover, .opt .chip:hover { border-color: var(--accent); }
 .wsel .wend small { display: block; color: var(--muted); font-size: 11.5px; }
 .wsel .wacts { display: flex; gap: 8px; flex-wrap: wrap; }
 .edbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 8px 14px; border-top: 1px solid var(--line); font-size: 13px; min-height: 44px; }
+.hist { display: flex; gap: 4px; }
+.hist .btn { display: grid; place-items: center; min-width: 32px; min-height: 28px; }
 .edsel { flex: 1 1 260px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; color: var(--accent); font-size: 12.5px; }
 .edsel > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .stage.is3d { padding: 0; }
@@ -1121,6 +1123,10 @@ dialog.add.reqdlg { width: min(680px, calc(100vw - 32px)); }
           </div>
         </header>
         <div class="edbar">
+          <div class="hist" role="group" aria-label="Verlauf">
+            <button type="button" class="btn sm" data-hist="undo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig" disabled><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10"/><path d="M2.5 6.5H9a4 4 0 0 1 0 8H6.5"/></svg></button>
+            <button type="button" class="btn sm" data-hist="redo" title="Wiederholen (Strg+Umschalt+Z)" aria-label="Wiederholen" disabled><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l3.500 3.500L10 10"/><path d="M13.500 6.500H7a4 4 0 0 0 0 8h2.500"/></svg></button>
+          </div>
           <label class="check"><input type="checkbox" id="wshow" checked> Anschlüsse und Kabel</label>
           <label class="check" id="whideBox"><input type="checkbox" id="whide"> Vordere Ebene ausblenden</label>
           <div class="edsel" id="edSel" role="status"></div>
@@ -1283,6 +1289,16 @@ const LANG = (() => { try { const l = localStorage.getItem('rm-lang'); if (l ===
 const LOC = LANG === 'en' ? 'en-GB' : 'de-DE';
 document.documentElement.lang = LANG;
 /* DATA:I18N */ const I18N_EN = {
+  "Ändern": "Change",
+  "Nichts mehr rückgängig zu machen": "Nothing left to undo",
+  "Nichts zu wiederholen": "Nothing to redo",
+  "Rückgängig": "Undo",
+  "Rückgängig (Strg+Z)": "Undo (Ctrl+Z)",
+  "Verlauf": "History",
+  "Verschieben": "Move",
+  "Wiederholen": "Redo",
+  "Wiederholen (Strg+Umschalt+Z)": "Redo (Ctrl+Shift+Z)",
+  "Wiederholt": "Redone",
   "Zum Verkabeln oben „Anschlüsse und Kabel“ anhaken.": "To wire, tick “Ports and cables” above.",
   "Zwei Punkte antippen verbindet.": "Tap two dots to connect.",
   "Zwei Punkte antippen verbindet. Punkte mit Zahl fassen mehrere Anschlüsse zusammen.": "Tap two dots to connect. Dots with a number stand for several ports.",
@@ -3748,7 +3764,80 @@ function empty() {
 }
 const KEY = 'rackwerk-v1';
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.items && s.case) return normalize(s); } catch (e) {} return null; }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(stripped())); } catch (e) {} LIB.queue(); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(stripped())); } catch (e) {} LIB.queue(); HIST.note(); }
+/* ---------- Undo and redo ----------
+   save() runs after every change, so comparing the project there catches all of them, in every view and dialog.
+   Selection, view, step and the library snapshot (state.lib) are not part of the history. */
+const HIST = (() => {
+  const H = { past: [], future: [] }, MAX = 100, SKIP = ['lib', 'id', 'step', 'created', 'updated', 'example', 'v'];
+  let id = null, cur = '', lock = false, typed = null, last = null, focus = null;
+  const snap = () => { const d = { ...state, wires: state.wires || [], req: reqOf() }; SKIP.forEach(k => delete d[k]); return JSON.stringify(d, (k, v) => k.startsWith('_') ? undefined : v); };
+  const isText = el => !!el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !['checkbox', 'radio', 'range', 'color', 'button', 'file'].includes(el.type)));
+  // what a step did, by comparing both sides
+  const PLACE = ['pos', 'side', 'rearFix', 'x', 'z', 'r', 'gap', 'on'];
+  const bare = it => JSON.stringify(it, (k, v) => PLACE.includes(k) ? undefined : v);
+  const parts = d => d.items.reduce((n, i) => n + (isLoose(i) ? 0 : 1) + (i.devs || []).length, 0);
+  function diff(a, b) {
+    const A = new Map(a.items.map(i => [i.id, i])), B = new Map(b.items.map(i => [i.id, i]));
+    const ids = [...new Set([...A.keys(), ...B.keys()])].filter(k => JSON.stringify(A.get(k)) !== JSON.stringify(B.get(k)));
+    const n = parts(b) - parts(a), same = k => JSON.stringify(a[k]) === JSON.stringify(b[k]);
+    const what = n > 0 ? 'Hinzufügen' : n < 0 ? 'Löschen'
+      : ids.length ? (ids.every(k => !A.has(k) || !B.has(k) || bare(A.get(k)) === bare(B.get(k)) || isLoose(A.get(k))) || ids.some(k => !A.has(k) || !B.has(k)) ? 'Verschieben' : 'Ändern')
+      : !same('wires') ? 'Verkabelung' : !same('case') ? 'Case' : 'Ändern';
+    return { what, ids };
+  }
+  H.reset = () => { H.past = []; H.future = []; id = null; };
+  H.note = () => {
+    if (lock) return;
+    if (id !== state.id) { H.reset(); id = state.id; cur = snap(); H.ui(); return; }
+    const now = snap(); if (now === cur) return;
+    // typing in one field is one step until there is a pause
+    const t = Date.now(), join = typed && last && last.el === typed && t - last.t < 1500 && H.past.length && !H.future.length;
+    if (!join) { H.past.push({ d: cur, sel }); if (H.past.length > MAX) H.past.shift(); }
+    H.future = []; last = typed ? { el: typed, t } : null; cur = now; H.ui();
+  };
+  H.go = back => {
+    const from = back ? H.past : H.future, to = back ? H.future : H.past;
+    if (drag || sbxDrag || CP.drag) return;
+    if (!from.length) { toast(back ? 'Nichts mehr rückgängig zu machen' : 'Nichts zu wiederholen'); return; }
+    if (W3.stop) W3.stop();   // drop a half-finished 3D drag first
+    const e = from.pop(), a = JSON.parse(cur), b = JSON.parse(e.d), D = back ? diff(b, a) : diff(a, b);
+    const name = k => { const it = state.items.find(i => i.id === k); return it ? title(it) : ''; };
+    const pick = D.ids.includes(e.sel) ? e.sel : D.ids.find(k => b.items.some(i => i.id === k)) || D.ids[0];
+    const old = pick ? name(pick) : '';
+    to.push({ d: cur, sel: e.sel });
+    lock = true;
+    try {
+      Object.keys(state).forEach(k => { if (!SKIP.includes(k) && !(k in b)) delete state[k]; });
+      Object.assign(state, b);
+      const hit = b.items.find(i => i.id === pick) || b.items.find(i => i.id === sel);
+      sel = hit ? hit.id : null; if (!hit || !(hit.devs || []).some(o => o.id === SELDEV)) SELDEV = null;
+      selSlot = null; sbxSel = null; sbxHole = null; sbxRow = 0; WSEL = WHI = null; last = null;
+      if (sbxEdit && !sbxEditing()) sbxEdit = null;
+      if (hit && D.ids.length && !isLoose(hit)) lookAt(hit.side);
+      if (D.what === 'Verkabelung') WSHOW = true;   // otherwise the change could not be seen
+      const f = document.activeElement; if (f && f.dataset && f.dataset.proj) f.blur();
+      if ($('#cpDlg').open) { if (cpIt()) { renderCP(); render(); } else closeCP(); } else render();
+    } finally { lock = false; }
+    cur = snap(); H.ui(); renderSwitch();
+    const n = old || (pick ? name(pick) : '');
+    toast(`${tr(back ? 'Rückgängig' : 'Wiederholt')}: ${tr(D.what)}${n && D.ids.length ? ` · ${tr(n)}` : ''}`);
+  };
+  H.ui = () => { [['undo', H.past], ['redo', H.future]].forEach(([k, l]) => { const b = document.querySelector(`[data-hist="${k}"]`); if (b) b.disabled = !l.length; }); };
+  document.addEventListener('focusin', e => { focus = isText(e.target) ? { el: e.target, v: e.target.value } : null; }, true);
+  document.addEventListener('input', e => { typed = isText(e.target) ? e.target : null; }, true);
+  ['change', 'click', 'pointerup', 'keydown'].forEach(n => document.addEventListener(n, e => { if (n !== 'change' || e.target !== typed) typed = null; }, true));
+  document.addEventListener('click', e => { const b = e.target.closest('[data-hist]'); if (b) H.go(b.dataset.hist === 'undo'); });
+  document.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    const k = e.key.toLowerCase(), back = k === 'z' && !e.shiftKey; if (!back && k !== 'y' && k !== 'z') return;
+    const dl = document.querySelector('dialog[open]'); if (dl && dl.id !== 'cpDlg') return;
+    const el = document.activeElement;   // a field with fresh typing keeps the undo of the browser
+    if (isText(el) && !(focus && focus.el === el && focus.v === el.value)) return;
+    e.preventDefault(); H.go(back);
+  });
+  return H;
+})();
 /* ---------- Projektbibliothek (IndexedDB) und Projektordner (File System Access) ---------- */
 const LIB = (() => {
   const L = { off: false, count: 0, dir: null, dirOk: false, dirName: '', fs: typeof window.showDirectoryPicker === 'function' && (() => { try { return window.top === window.self; } catch (e) { return false; } })(), sig: {}, busy: false };
@@ -3835,7 +3924,7 @@ const LIB = (() => {
       } catch (e) {}
     }
     L.count = await rq('projects', 'readonly', s => s.count()); updateBadge();
-    if (cur) { state = cur; L.mark(cur); sel = state.items[0]?.id ?? null; selSlot = null; render(); toast('Neuere Fassung dieses Projekts aus dem Projektordner geladen'); }
+    if (cur) { HIST.reset(); state = cur; L.mark(cur); sel = state.items[0]?.id ?? null; selSlot = null; render(); toast('Neuere Fassung dieses Projekts aus dem Projektordner geladen'); }
     return n;
   };
   // Bibliothek → Ordner: alles schreiben, was im Ordner fehlt
@@ -7398,7 +7487,7 @@ function v3Events(THREE, V, A, draw, fit) {
   let nav = null, obj = null;
   const cast = e => { const r = el.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), V.cam); return ray; };
   const say = (t, e) => { const r = wrap.getBoundingClientRect(); tip.textContent = t || ''; tip.hidden = !t; tip.style.left = Math.min(r.width - 200, e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; };
-  const stop = () => { if (obj) A.cancel(obj); obj = nav = null; tip.hidden = true; };
+  const stop = V.stop = () => { if (obj) A.cancel(obj); obj = nav = null; tip.hidden = true; };
   el.addEventListener('contextmenu', e => e.preventDefault());
   el.addEventListener('pointerdown', e => {
     if (nav) return;   // second finger or button
